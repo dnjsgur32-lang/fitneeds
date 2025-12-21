@@ -6,7 +6,8 @@ public enum PassActionType {
     REFUND("REFUND"),
     EXPIRE("EXPIRE"),
     SUSPEND("SUSPEND"),
-    ACTIVATE("ACTIVATE");
+    ACTIVATE("ACTIVATE"),
+    BUY("BUY");
     
     private final String value;
     
