@@ -7,7 +7,8 @@ public enum PassActionType {
     EXPIRE("EXPIRE"),
     SUSPEND("SUSPEND"),
     ACTIVATE("ACTIVATE"),
-    BUY("BUY");
+    BUY("BUY"),
+    SELL("SELL"); // 이용권 거래 판매 액션 추가
     
     private final String value;
     

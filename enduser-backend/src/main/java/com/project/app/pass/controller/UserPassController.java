@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+// 이용권 기본 기능 컨트롤러
+// 이용권 생성/사용/조회 API 제공
+// pass 도메인의 핵심 진입점
 @RestController
 @RequestMapping("/api/pass/passes")
 @RequiredArgsConstructor
@@ -17,14 +20,8 @@ public class UserPassController {
 
     private final UserPassService userPassService;
 
-    /**
-     * 이용권 생성 (구매)
-     *
-     * 흐름:
-     * 1. 클라이언트가 구매 요청
-     * 2. DTO로 요청 데이터 수신
-     * 3. Service에 그대로 전달
-     */
+    // 이용권 생성 (구매)
+    // 클라이언트가 구매 요청 시 호출
     @PostMapping
     public ResponseEntity<UserPass> createUserPass(
             @RequestBody UserPassCreateRequest request
@@ -38,9 +35,7 @@ public class UserPassController {
         return ResponseEntity.ok(userPass);
     }
 
-    /**
-     * 내 이용권 전체 조회
-     */
+    // 내 이용권 전체 조회
     @GetMapping
     public ResponseEntity<List<UserPass>> getUserPasses(
             @RequestParam String userId
@@ -50,9 +45,7 @@ public class UserPassController {
         );
     }
 
-    /**
-     * 활성 이용권 조회
-     */
+    // 활성 이용권 조회
     @GetMapping("/active")
     public ResponseEntity<List<UserPass>> getActiveUserPasses(
             @RequestParam String userId
@@ -62,9 +55,7 @@ public class UserPassController {
         );
     }
 
-    /**
-     * 이용권 단건 조회
-     */
+    // 이용권 단건 조회
     @GetMapping("/{userPassId}")
     public ResponseEntity<UserPass> getUserPass(
             @PathVariable Long userPassId,
@@ -75,9 +66,7 @@ public class UserPassController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    /**
-     * 이용권 사용 (1회 차감)
-     */
+    // 이용권 사용 (1회 차감)
     @PostMapping("/{userPassId}/use")
     public ResponseEntity<UserPass> useUserPass(
             @PathVariable Long userPassId,
@@ -87,9 +76,7 @@ public class UserPassController {
         return ResponseEntity.ok(userPass);
     }
 
-    /**
-     * 이용권 로그 조회 (이용권 기준)
-     */
+    // 이용권 로그 조회 (이용권 기준)
     @GetMapping("/{userPassId}/logs")
     public ResponseEntity<List<PassLog>> getPassLogs(
             @PathVariable Long userPassId

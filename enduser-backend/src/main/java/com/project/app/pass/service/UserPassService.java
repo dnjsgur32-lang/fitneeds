@@ -16,6 +16,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+// 이용권 핵심 비즈니스 로직 서비스
+// 이용권 생성/사용/조회 및 로그 기록 담당
+// pass_trade에서 거래 시 이용권 조작을 위해 호출됨
 @Service
 @RequiredArgsConstructor
 public class UserPassService {
@@ -23,10 +26,8 @@ public class UserPassService {
     private final UserPassRepository userPassRepository;
     private final PassLogRepository passLogRepository;
 
-    /**
-     * 이용권 생성 (구매)
-     * DB 기준: 상품 기반 이용권 생성
-     */
+    // 이용권 생성 (구매)
+    // 상품 기반 이용권 생성 및 구매 로그 기록
     @Transactional
     public UserPass createUserPass(String userId, Long productId, Integer initialCount) {
 
@@ -51,9 +52,8 @@ public class UserPassService {
         return savedUserPass;
     }
 
-    /**
-     * 이용권 1회 사용
-     */
+    // 이용권 1회 사용
+    // 잔여 수량 차감 및 사용 로그 기록
     @Transactional
     public UserPass useUserPass(Long userPassId, String userId) {
 
@@ -90,33 +90,26 @@ public class UserPassService {
         return savedUserPass;
     }
 
-    /**
-     * 사용자 보유 이용권 전체 조회
-     */
+    // 사용자 보유 이용권 전체 조회
     @Transactional(readOnly = true)
     public List<UserPass> getUserPasses(String userId) {
         return userPassRepository.findByUserId(userId);
     }
 
-    /**
-     * 사용자 활성 이용권 조회
-     */
+    // 사용자 활성 이용권 조회
     @Transactional(readOnly = true)
     public List<UserPass> getActiveUserPasses(String userId) {
         return userPassRepository.findByUserIdAndStatus(userId, PassStatus.ACTIVE);
     }
 
-    /**
-     * 이용권 단건 조회
-     */
+    // 이용권 단건 조회
     @Transactional(readOnly = true)
     public Optional<UserPass> getUserPass(Long userPassId, String userId) {
         return userPassRepository.findByUserPassIdAndUserId(userPassId, userId);
     }
 
-    /**
-     * PASS_LOG 생성
-     */
+    // PASS_LOG 생성
+    // 이용권 증감 이력 기록용 (구매/사용/판매 등)
     @Transactional
     public void createPassLog(
             Long userPassId,
@@ -135,17 +128,13 @@ public class UserPassService {
         passLogRepository.save(passLog);
     }
 
-    /**
-     * 사용자 기준 로그 조회
-     */
+    // 사용자 기준 로그 조회
     @Transactional(readOnly = true)
     public List<PassLog> getUserPassLogs(String userId) {
         return passLogRepository.findByUserIdOrderByRegDtDesc(userId);
     }
 
-    /**
-     * 이용권 기준 로그 조회
-     */
+    // 이용권 기준 로그 조회
     @Transactional(readOnly = true)
     public List<PassLog> getPassLogs(Long userPassId) {
         return passLogRepository.findByUserPassId(userPassId);

@@ -5,6 +5,9 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
+// 사용자 보유 이용권 엔티티
+// 이용권 구매/사용/상태 관리의 핵심 도메인 객체
+// pass_trade에서 거래 대상으로 참조됨
 @Entity
 @Table(name = "user_pass")
 @Data
@@ -15,11 +18,11 @@ public class UserPass {
     @Column(name = "user_pass_id")
     private Long userPassId;
 
-    // USER.user_id
+    // 이용권 소유자 ID
     @Column(name = "usr_id", nullable = false)
     private String userId;
 
-    // TICKET_PRODUCT.prod_id
+    // 이용권 상품 ID
     @Column(name = "prod_id", nullable = false)
     private Long productId;
 
@@ -27,7 +30,7 @@ public class UserPass {
     @Column(name = "init_cnt", nullable = false)
     private Integer initialCount;
 
-    // 현재 잔여 수량
+    // 현재 잔여 수량 (사용/판매 시 차감)
     @Column(name = "rmn_cnt", nullable = false)
     private Integer remainingCount;
 
