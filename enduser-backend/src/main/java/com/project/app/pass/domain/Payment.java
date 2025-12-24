@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
  * 결제 내역 엔티티
  * 이용권 거래 시 결제 정보 저장
  */
-@Entity
+@Entity(name = "passpayment")
 @Table(name = "payment")
 @Data
 @NoArgsConstructor

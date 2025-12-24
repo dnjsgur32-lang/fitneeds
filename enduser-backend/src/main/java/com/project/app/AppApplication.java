@@ -47,7 +47,8 @@ public class AppApplication {
 		return args -> {
 
 			// 일반 사용자 계정 생성 (아이디: user, 비밀번호: user)
-			if (!userRepository.existsByUserId("user1")) {
+			//if (!userRepository.existsByUserId("user1"))
+                if (!userRepository.existsByEmail("user1@naver.com")) {
 				User testUser = new User();
 				testUser.setUserId(generator.generateUniqueUserId());
 				testUser.setEmail("user1@naver.com");
@@ -65,7 +66,8 @@ public class AppApplication {
 				System.out.println("[테스트 계정 생성] 아이디: user1, 비밀번호: user1");
 			}
 
-			if (!userRepository.existsByUserId("user2")) {
+			//if (!userRepository.existsByUserId("user2"))
+            if (!userRepository.existsByEmail("user2@naver.com")){
 				User testUser = new User();
 				testUser.setUserId(generator.generateUniqueUserId());
 				testUser.setEmail("user2@naver.com");

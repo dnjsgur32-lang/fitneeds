@@ -13,6 +13,30 @@ DEFAULT COLLATE utf8mb4_general_ci;
 SHOW COLUMNS FROM USER;
 DROP TABLE IF EXISTS `USER`;
 
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+DELETE FROM user
+WHERE user_id IN ('user1', 'seller1', 'admin');
+
+DROP TABLE IF EXISTS pass_trade_transaction;
+DROP TABLE IF EXISTS pass_trade_post;
+DROP TABLE IF EXISTS pass_log;
+DROP TABLE IF EXISTS user_pass;
+DROP TABLE IF EXISTS payment;
+DROP TABLE IF EXISTS product;
+DROP TABLE IF EXISTS sport_type;
+DROP TABLE IF EXISTS branch;
+DROP TABLE IF EXISTS user;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+SELECT user_id FROM user
+WHERE user_id IN ('user1', 'seller1', 'admin');
+DELETE FROM user
+WHERE user_id IN ('user1', 'seller1', 'admin');
+
+
 -- =========================
 -- 1) USER (사용자)
 -- =========================
@@ -91,7 +115,7 @@ CREATE TABLE IF NOT EXISTS USER_PASS (
   KEY idx_userpass_prod (prod_id),
   CONSTRAINT fk_userpass_user
     FOREIGN KEY (usr_id)
-    REFERENCES `USER` (user_id),
+    REFERENCES `USERs` (user_id),
   CONSTRAINT fk_userpass_prod
     FOREIGN KEY (prod_id)
     REFERENCES TICKET_PRODUCT (prod_id)
@@ -102,6 +126,12 @@ COMMENT='보유 이용권';
 ALTER TABLE user_pass
 ADD COLUMN reg_dt DATETIME,
 ADD COLUMN upd_dt DATETIME;
+
+ALTER TABLE user_pass
+DROP FOREIGN KEY fk_userpass_user;
+
+SHOW CREATE TABLE user_pass;
+DESCRIBE users;
 
 -- =========================
 -- 6) PAYMENT (결제 내역)
@@ -155,6 +185,10 @@ CREATE TABLE IF NOT EXISTS PASS_TRADE_POST (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COMMENT='이용권 거래 게시글';
+
+ALTER TABLE pass_trade_post
+ADD COLUMN title VARCHAR(255) NOT NULL COMMENT '게시글 제목';
+
 
 -- =========================
 -- 8) PASS_TRADE_TRANSACTION (이용권 거래 기록)
@@ -250,3 +284,19 @@ CREATE TABLE IF NOT EXISTS PASS_LOG (
 ) ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COMMENT='이용권 로그';
+
+
+
+INSERT INTO SPORT_TYPE (sport_type_id, name)
+VALUES (1, '헬스');
+
+INSERT INTO TICKET_PRODUCT
+(sport_type_id, prod_nm, prod_amt, prv_cnt)
+VALUES
+(1, '헬스 10회권', 100000, 10);
+
+INSERT INTO user (user_id, user_name, password)
+VALUES
+('user1', '유저1', 'pw'),
+('seller1', '판매자', 'pw'),
+('admin', '관리자', 'pw');

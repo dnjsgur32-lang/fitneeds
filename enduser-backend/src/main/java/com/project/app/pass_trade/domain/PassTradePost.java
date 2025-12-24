@@ -12,43 +12,77 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class PassTradePost {
 
+    /* =========================
+     * PK
+     * ========================= */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "post_id")
     private Long postId;
 
-    @Column(name = "seller_id", nullable = false)
+    /* =========================
+     * FK / 식별자
+     * ========================= */
+    @Column(name = "seller_id", nullable = false, length = 50)
     private String sellerId;
 
     @Column(name = "user_pass_id", nullable = false)
     private Long userPassId;
 
-    @Column(name = "sell_count", nullable = false)
+    /* =========================
+     * 거래 정보
+     * ========================= */
+
+    // 판매 수량
+    @Column(name = "sell_qty", nullable = false)
     private Integer sellCount;
 
-    @Column(name = "price_per_unit", nullable = false)
-    private Integer pricePerUnit;
+    // 판매 금액 (총 판매 금액 기준)
+    @Column(name = "sale_amt", nullable = false)
+    private Integer saleAmount;
 
-    @Column(name = "title", nullable = false)
+    /* =========================
+     * 게시글 정보
+     * ========================= */
+
+    @Column(name = "title", nullable = false, length = 255)
     private String title;
 
-    @Column(name = "content")
+    @Column(name = "cntnt", nullable = false, columnDefinition = "TEXT")
     private String content;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "trade_status", nullable = false)
-    private TradeStatus tradeStatus = TradeStatus.ACTIVE;
+    // 상태 코드 (SELLING / SOLD / CANCELED)
+    @Column(name = "stts_cd", nullable = false, length = 20)
+    private String statusCode;
 
-    @Column(name = "reg_dt", updatable = false)
+    // 판매 사유
+    @Column(name = "reason", nullable = false, length = 300)
+    private String reason;
+
+    /* =========================
+     * 삭제 여부
+     * ========================= */
+    @Column(name = "del_yn", nullable = false)
+    private Boolean deleted;
+
+    /* =========================
+     * 날짜
+     * ========================= */
+    @Column(name = "reg_dt")
     private LocalDateTime regDt;
 
     @Column(name = "upd_dt")
     private LocalDateTime updDt;
 
+    /* =========================
+     * LifeCycle
+     * ========================= */
     @PrePersist
     protected void onCreate() {
         this.regDt = LocalDateTime.now();
         this.updDt = LocalDateTime.now();
+        this.deleted = false;
+        this.statusCode = "SELLING";
     }
 
     @PreUpdate
