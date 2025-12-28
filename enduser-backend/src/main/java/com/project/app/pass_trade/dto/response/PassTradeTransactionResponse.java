@@ -1,9 +1,10 @@
 package com.project.app.pass_trade.dto.response;
 
-import com.project.app.pass_trade.domain.TransactionStatus;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import com.project.app.pass_trade.domain.TransactionStatus;
+
 
 @Data
 public class PassTradeTransactionResponse {

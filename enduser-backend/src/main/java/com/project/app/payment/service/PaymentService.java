@@ -8,6 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 // 결제 처리 전용 서비스
 // PG사 연동 및 결제 상태 관리 담당
 // pass_trade에서 거래 완료 시 호출됨
+// ⚠️ pass_trade 즉시구매 흐름에서는 사용하지 않음
+// 외부 결제 연동 시 사용 예정
 @Service
 @Transactional
 public class PaymentService {

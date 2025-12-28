@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 // 거래 게시글 응답 DTO
 // 거래 게시글 정보를 클라이언트에 전송하는 데이터
-// 목록 조회 및 상세 조회에서 사용
+// saleAmount(총 판매 금액) 기준 사용, pricePerUnit 제거
 @Data
 public class PassTradePostResponse {
     
@@ -23,8 +23,8 @@ public class PassTradePostResponse {
     // 판매 수량
     private Integer sellCount;
     
-    // 개당 가격
-    private Integer pricePerUnit;
+    // 전체 판매 금액 (pricePerUnit 제거)
+    private Integer saleAmount;
     
     // 게시글 제목
     private String title;
@@ -32,7 +32,7 @@ public class PassTradePostResponse {
     // 게시글 내용
     private String content;
     
-    // 거래 상태
+    // 거래 상태 (SELLING, SOLD, CANCELED)
     private TradeStatus tradeStatus;
     
     // 등록일시

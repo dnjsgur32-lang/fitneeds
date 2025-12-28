@@ -1,6 +1,6 @@
 package com.project.app.pass_trade_transaction.repository;
 
-import com.project.app.pass_trade_transaction.dto.PassTradeTransactionResponse;
+import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;

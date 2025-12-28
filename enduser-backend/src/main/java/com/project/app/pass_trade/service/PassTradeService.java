@@ -4,6 +4,7 @@ import com.project.app.pass.domain.PassActionType;
 import com.project.app.pass.domain.PassStatus;
 import com.project.app.pass.domain.Payment;
 import com.project.app.pass.domain.UserPass;
+import com.project.app.pass.repository.PaymentRepository;
 import com.project.app.pass.repository.UserPassRepository;
 import com.project.app.pass.service.UserPassService;
 import com.project.app.pass_trade.domain.PassTradePost;
@@ -11,19 +12,22 @@ import com.project.app.pass_trade.domain.PassTradeTransaction;
 import com.project.app.pass_trade.domain.TradeStatus;
 import com.project.app.pass_trade.domain.TransactionStatus;
 import com.project.app.pass_trade.dto.request.PassTradePostCreateRequest;
-import com.project.app.pass_trade.dto.request.PassTradeRequest;
+import com.project.app.pass_trade.dto.request.PassTradeBuyRequest;
 import com.project.app.pass_trade.dto.response.PassTradePostResponse;
-import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade.repository.PassTradePostRepository;
 import com.project.app.pass_trade.repository.PassTradeTransactionRepository;
+import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// 이용권 거래 핵심 비즈니스 서비스
+// 거래 게시글 등록, 즉시 구매 처리 담당
+// 총 금액 기준 설계, pricePerUnit 개념 제거
 @Service
 @RequiredArgsConstructor
 public class PassTradeService {
@@ -32,11 +36,12 @@ public class PassTradeService {
     private final PassTradeTransactionRepository passTradeTransactionRepository;
     private final UserPassRepository userPassRepository;
     private final UserPassService userPassService;
+    private final PaymentRepository paymentRepository;
 
     // 거래 게시글 등록
     @Transactional
     public PassTradePostResponse createTradePost(String sellerId, PassTradePostCreateRequest request) {
-
+        
         UserPass userPass = userPassRepository
                 .findByUserPassIdAndUserId(request.getUserPassId(), sellerId)
                 .orElseThrow(() -> new RuntimeException("보유하지 않은 이용권입니다."));
@@ -53,160 +58,144 @@ public class PassTradeService {
         post.setSellerId(sellerId);
         post.setUserPassId(request.getUserPassId());
         post.setSellCount(request.getSellCount());
-        post.setSaleAmount(request.getPricePerUnit());
+        post.setSaleAmount(request.getSaleAmount()); // 전체 판매 금액
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
-        post.setStatusCode("SELLING");
+        post.setTradeStatus(TradeStatus.SELLING);
 
-        return convertToPostResponse(passTradePostRepository.save(post));
+        PassTradePost savedPost = passTradePostRepository.save(post);
+        
+        return convertToPostResponse(savedPost);
     }
 
     // 활성 거래 게시글 목록 조회
     @Transactional(readOnly = true)
     public List<PassTradePostResponse> getActiveTradePosts() {
-        return passTradePostRepository
-                .findByStatusCodeOrderByRegDtDesc("SELLING")
-                .stream()
+        List<PassTradePost> posts = passTradePostRepository
+                .findByTradeStatusOrderByRegDtDesc(TradeStatus.SELLING);
+        
+        return posts.stream()
                 .map(this::convertToPostResponse)
                 .collect(Collectors.toList());
     }
 
-    // 거래 요청
+    // 즉시 구매 처리 (총 금액 기준 설계)
     @Transactional
-    public PassTradeTransactionResponse requestTrade(Long postId, String buyerId, PassTradeRequest request) {
-
+    public PassTradeTransactionResponse buyTrade(Long postId, String buyerId, PassTradeBuyRequest request) {
+        
+        // 1) PassTradePost 비관적 락 조회
         PassTradePost post = passTradePostRepository
                 .findByIdWithLock(postId)
                 .orElseThrow(() -> new RuntimeException("존재하지 않는 거래 게시글입니다."));
 
-        if (!"SELLING".equals(post.getStatusCode())) {
-            throw new RuntimeException("거래할 수 없는 상태입니다.");
+        // 2) 게시글 상태 SELLING 검증
+        if (post.getTradeStatus() != TradeStatus.SELLING) {
+            throw new RuntimeException("판매 중이 아닌 게시글입니다.");
         }
 
+        // 3) 판매자 ≠ 구매자 검증
         if (post.getSellerId().equals(buyerId)) {
             throw new RuntimeException("본인의 게시글은 구매할 수 없습니다.");
         }
 
-        if (request.getTradeCount() > post.getSellCount()) {
-            throw new RuntimeException("요청 수량이 판매 수량을 초과합니다.");
-        }
-
-        passTradeTransactionRepository
-                .findByPostIdAndTransactionStatusIn(
-                        postId,
-                        Arrays.asList(TransactionStatus.REQUESTED, TransactionStatus.PAID)
-                )
-                .ifPresent(tx -> {
-                    throw new RuntimeException("이미 진행 중인 거래가 있습니다.");
-                });
-
-        post.setStatusCode("RESERVED");
-        passTradePostRepository.save(post);
-
-        PassTradeTransaction transaction = new PassTradeTransaction();
-        transaction.setPostId(postId);
-        transaction.setBuyerId(buyerId);
-        transaction.setSellerId(post.getSellerId());
-        transaction.setTradeCount(request.getTradeCount());
-        transaction.setTotalAmount(request.getTradeCount() * post.getSaleAmount());
-        transaction.setTransactionStatus(TransactionStatus.REQUESTED);
-
-        return convertToTransactionResponse(
-                passTradeTransactionRepository.save(transaction)
-        );
-    }
-
-    // 거래 완료
-    @Transactional
-    public PassTradeTransactionResponse completeTrade(Long postId, String buyerId) {
-
-        PassTradeTransaction transaction = passTradeTransactionRepository
-                .findByPostIdAndTransactionStatusIn(
-                        postId,
-                        Arrays.asList(TransactionStatus.REQUESTED, TransactionStatus.PAID)
-                )
-                .orElseThrow(() -> new RuntimeException("진행 중인 거래가 없습니다."));
-
-        if (!transaction.getBuyerId().equals(buyerId)) {
-            throw new RuntimeException("거래 권한이 없습니다.");
-        }
-
-        PassTradePost post = passTradePostRepository
-                .findByIdWithLock(postId)
-                .orElseThrow(() -> new RuntimeException("존재하지 않는 거래 게시글입니다."));
-
+        // 4) tradeCount 기준 판매자 USER_PASS 수량 검증
         UserPass sellerPass = userPassRepository
                 .findByUserPassIdAndUserId(post.getUserPassId(), post.getSellerId())
                 .orElseThrow(() -> new RuntimeException("판매자의 이용권을 찾을 수 없습니다."));
 
-        if (sellerPass.getRemainingCount() < transaction.getTradeCount()) {
+        Integer tradeCount = request.getTradeCount();
+        if (sellerPass.getRemainingCount() < tradeCount) {
             throw new RuntimeException("판매자의 이용권 수량이 부족합니다.");
         }
 
-        Payment payment = createPayment(transaction);
-        transaction.setPaymentId(payment.getPaymentId());
-        transaction.setTransactionStatus(TransactionStatus.PAID);
+        // 1️⃣ 구매 수량 기본 검증
+        if (tradeCount == null || tradeCount <= 0) {
+            throw new IllegalArgumentException("구매 수량은 1 이상이어야 합니다.");
+        }
 
-        sellerPass.setRemainingCount(
-                sellerPass.getRemainingCount() - transaction.getTradeCount()
-        );
+        if (tradeCount > post.getSellCount()) {
+            throw new RuntimeException("구매 수량이 판매 수량을 초과합니다.");
+        }
+
+       // 3️⃣ 0 나눗셈 방어 (중요)
+        if (post.getSellCount() == 0) {
+            throw new IllegalStateException("판매 수량이 0인 게시글입니다.");
+        }
+
+        // 5) tradeAmount 계산: (saleAmount / sellCount) × tradeCount
+        Integer tradeAmount = (post.getSaleAmount() / post.getSellCount()) * tradeCount;
+
+        // 6) Payment 생성 및 DB 저장 (@GeneratedValue 사용)
+        Payment payment = new Payment();
+        payment.setUserId(buyerId);
+        payment.setAmount(tradeAmount);
+        payment.setPaymentMethod("CARD");
+        payment.setPaymentStatus("SUCCESS");
+        payment.setDescription("이용권 구매");
+        
+        Payment savedPayment = paymentRepository.save(payment);
+
+        // 7) PassTradeTransaction 생성 (COMPLETED)
+        PassTradeTransaction transaction = new PassTradeTransaction();
+        transaction.setPostId(postId);
+        transaction.setBuyerId(buyerId);
+        transaction.setSellerId(post.getSellerId());
+        transaction.setTradeCount(tradeCount);
+        transaction.setTotalAmount(tradeAmount); // 실제 거래 총액
+        transaction.setTransactionStatus(TransactionStatus.COMPLETED);
+        transaction.setPaymentId(savedPayment.getPaymentId());
+
+        PassTradeTransaction savedTransaction = passTradeTransactionRepository.save(transaction);
+
+        // 8) 판매자 USER_PASS 차감 (tradeCount 기준)
+        sellerPass.setRemainingCount(sellerPass.getRemainingCount() - tradeCount);
         if (sellerPass.getRemainingCount() == 0) {
             sellerPass.setStatus(PassStatus.USED_UP);
         }
         userPassRepository.save(sellerPass);
 
+        // 9) 구매자 USER_PASS 증가 (없으면 신규 생성)
         UserPass buyerPass = userPassService.createUserPass(
-                buyerId,
-                sellerPass.getProductId(),
-                transaction.getTradeCount()
+                buyerId, 
+                sellerPass.getProductId(), 
+                tradeCount
         );
 
+        // 10) PASS_LOG (SELL / BUY) 생성
         userPassService.createPassLog(
                 sellerPass.getUserPassId(),
                 post.getSellerId(),
                 PassActionType.SELL,
-                -transaction.getTradeCount(),
-                "이용권 판매 (거래ID: " + transaction.getTransactionId() + ")"
+                -tradeCount,
+                "이용권 판매 (거래ID: " + savedTransaction.getTransactionId() + ")"
         );
 
         userPassService.createPassLog(
                 buyerPass.getUserPassId(),
                 buyerId,
                 PassActionType.BUY,
-                transaction.getTradeCount(),
-                "이용권 구매 (거래ID: " + transaction.getTransactionId() + ")"
+                tradeCount,
+                "이용권 구매 (거래ID: " + savedTransaction.getTransactionId() + ")"
         );
 
-        transaction.setTransactionStatus(TransactionStatus.COMPLETED);
-        post.setStatusCode("SOLD");
-
+        // 11) 게시글 상태 SELLING → SOLD 변경
+        post.setTradeStatus(TradeStatus.SOLD);
         passTradePostRepository.save(post);
-        return convertToTransactionResponse(
-                passTradeTransactionRepository.save(transaction)
-        );
+
+        return convertToTransactionResponse(savedTransaction);
     }
 
-    private Payment createPayment(PassTradeTransaction transaction) {
-        Payment payment = new Payment();
-        payment.setUserId(transaction.getBuyerId());
-        payment.setAmount(transaction.getTotalAmount());
-        payment.setPaymentMethod("CARD");
-        payment.setPaymentStatus("SUCCESS");
-        payment.setDescription("이용권 구매 (거래ID: " + transaction.getTransactionId() + ")");
-        payment.setPaymentId(System.currentTimeMillis());
-        return payment;
-    }
-
+    // DTO 변환 메서드
     private PassTradePostResponse convertToPostResponse(PassTradePost post) {
         PassTradePostResponse response = new PassTradePostResponse();
         response.setPostId(post.getPostId());
         response.setSellerId(post.getSellerId());
         response.setUserPassId(post.getUserPassId());
         response.setSellCount(post.getSellCount());
-        response.setPricePerUnit(post.getSaleAmount());
+        response.setSaleAmount(post.getSaleAmount()); // saleAmount 사용
         response.setTitle(post.getTitle());
         response.setContent(post.getContent());
-        response.setTradeStatus(TradeStatus.valueOf(post.getStatusCode()));
+        response.setTradeStatus(post.getTradeStatus());
         response.setRegDt(post.getRegDt());
         response.setUpdDt(post.getUpdDt());
         return response;

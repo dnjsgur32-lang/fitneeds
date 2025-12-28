@@ -52,8 +52,18 @@ public class PassTradePost {
     private String content;
 
     // 상태 코드 (SELLING / SOLD / CANCELED)
+    @Enumerated(EnumType.STRING)
     @Column(name = "stts_cd", nullable = false, length = 20)
-    private String statusCode;
+    private TradeStatus tradeStatus;
+
+    @PrePersist
+    protected void onCreate() {
+        this.regDt = LocalDateTime.now();
+        this.updDt = LocalDateTime.now();
+        this.deleted = false;
+        this.tradeStatus = TradeStatus.SELLING;
+    }
+
 
     // 판매 사유
     @Column(name = "reason", nullable = false, length = 300)
@@ -77,13 +87,7 @@ public class PassTradePost {
     /* =========================
      * LifeCycle
      * ========================= */
-    @PrePersist
-    protected void onCreate() {
-        this.regDt = LocalDateTime.now();
-        this.updDt = LocalDateTime.now();
-        this.deleted = false;
-        this.statusCode = "SELLING";
-    }
+
 
     @PreUpdate
     protected void onUpdate() {

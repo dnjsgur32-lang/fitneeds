@@ -1,21 +1,22 @@
 package com.project.app.pass_trade.repository;
 
 import com.project.app.pass_trade.domain.PassTradePost;
+import com.project.app.pass_trade.domain.TradeStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
 public interface PassTradePostRepository extends JpaRepository<PassTradePost, Long> {
 
-    // 상태 코드 기준 게시글 목록 조회 (최신순)
-    List<PassTradePost> findByStatusCodeOrderByRegDtDesc(String statusCode);
+    // 상태 기준 게시글 목록 조회 (최신순)
+    List<PassTradePost> findByTradeStatusOrderByRegDtDesc(TradeStatus tradeStatus);
 
     // 비관적 락 조회
     @Lock(LockModeType.PESSIMISTIC_WRITE)
