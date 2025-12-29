@@ -13,29 +13,28 @@
     <select id="selectNoticeList"
             resultType="com.project.app.notice.dto.NoticeDto">
 
-        SELECT
-            cp.post_id,
-            cp.post_type,
-            cp.title,
-            cp.content,
-            cp.writer_id,
-            cp.writer_type,
-            cp.branch_id,
-            cp.views,
-            cp.is_visible,
-            cp.display_end,
-            cp.created_at,
-            cp.updated_at,
+        SELECT cp.post_id,
+               cp.post_type,
+               cp.title,
+               cp.content,
+               cp.writer_id,
+               cp.writer_type,
+               cp.branch_id,
+               cp.views,
+               cp.is_visible,
+               cp.display_end,
+               cp.created_at,
+               cp.updated_at,
 
-            -- 작성자 / 지점 표시용
-            s.staff_nm   AS writerName,
-            b.brch_nm    AS branchName
+               -- 작성자 / 지점 표시용
+               s.staff_nm AS writerName,
+               b.brch_nm  AS branchName
 
         FROM community_post cp
-        LEFT JOIN staff s
-               ON cp.writer_id = s.staff_id
-        LEFT JOIN branch b
-               ON cp.branch_id = b.brch_id
+                 LEFT JOIN staff s
+                           ON cp.writer_id = s.staff_id
+                 LEFT JOIN branch b
+                           ON cp.branch_id = b.brch_id
 
         WHERE cp.post_type = 'NOTICE'
         ORDER BY cp.created_at DESC
@@ -49,29 +48,28 @@
             parameterType="long"
             resultType="com.project.app.notice.dto.NoticeDto">
 
-        SELECT
-            cp.post_id,
-            cp.post_type,
-            cp.title,
-            cp.content,
-            cp.writer_id,
-            cp.writer_type,
-            cp.branch_id,
-            cp.views,
-            cp.is_visible,
-            cp.display_end,
-            cp.created_at,
-            cp.updated_at,
+        SELECT cp.post_id,
+               cp.post_type,
+               cp.title,
+               cp.content,
+               cp.writer_id,
+               cp.writer_type,
+               cp.branch_id,
+               cp.views,
+               cp.is_visible,
+               cp.display_end,
+               cp.created_at,
+               cp.updated_at,
 
-            -- 작성자 / 지점 표시용
-            s.staff_nm   AS writerName,
-            b.brch_nm    AS branchName
+               -- 작성자 / 지점 표시용
+               s.staff_nm AS writerName,
+               b.brch_nm  AS branchName
 
         FROM community_post cp
-        LEFT JOIN staff s
-               ON cp.writer_id = s.staff_id
-        LEFT JOIN branch b
-               ON cp.branch_id = b.brch_id
+                 LEFT JOIN staff s
+                           ON cp.writer_id = s.staff_id
+                 LEFT JOIN branch b
+                           ON cp.branch_id = b.brch_id
 
         WHERE cp.post_id = #{postId}
           AND cp.post_type = 'NOTICE'
@@ -88,33 +86,28 @@
             keyProperty="postId">
 
         INSERT INTO community_post
-        (
-            post_type,
-            title,
-            content,
-            writer_id,
-            writer_type,
-            branch_id,
-            views,
-            is_visible,
-            display_end,
-            created_at,
-            updated_at
-        )
-        VALUES
-        (
-            #{postType},
-            #{title},
-            #{content},
-            #{writerId},
-            #{writerType},
-            #{branchId},
-            #{views},
-            #{isVisible},
-            #{displayEnd},
-            NOW(),
-            NOW()
-        )
+        (post_type,
+         title,
+         content,
+         writer_id,
+         writer_type,
+         branch_id,
+         views,
+         is_visible,
+         display_end,
+         created_at,
+         updated_at)
+        VALUES (#{postType},
+                #{title},
+                #{content},
+                #{writerId},
+                #{writerType},
+                #{branchId},
+                #{views},
+                #{isVisible},
+                #{displayEnd},
+                NOW(),
+                NOW())
 
     </insert>
 
@@ -126,12 +119,11 @@
             parameterType="com.project.app.notice.dto.NoticeDto">
 
         UPDATE community_post
-        SET
-            title = #{title},
-            content = #{content},
-            branch_id = #{branchId},
+        SET title       = #{title},
+            content     = #{content},
+            branch_id   = #{branchId},
             display_end = #{displayEnd},
-            updated_at = NOW()
+            updated_at  = NOW()
         WHERE post_id = #{postId}
           AND post_type = 'NOTICE'
 
@@ -144,8 +136,7 @@
     <update id="updateVisible">
 
         UPDATE community_post
-        SET
-            is_visible = #{visible},
+        SET is_visible = #{visible},
             updated_at = NOW()
         WHERE post_id = #{postId}
           AND post_type = 'NOTICE'
@@ -158,7 +149,8 @@
     ========================= -->
     <delete id="deleteNotice">
 
-        DELETE FROM community_post
+        DELETE
+        FROM community_post
         WHERE post_id = #{postId}
           AND post_type = 'NOTICE'
 

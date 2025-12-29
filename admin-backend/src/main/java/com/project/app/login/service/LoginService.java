@@ -1,13 +1,11 @@
 package com.project.app.login.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import com.project.app.login.dto.LoginRequestDto;
 import com.project.app.login.dto.LoginResponseDto;
 import com.project.app.user.repository.UserRepository;
-
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
@@ -15,7 +13,7 @@ public class LoginService {
 
     @Autowired
     private UserRepository userRepository;
-    
+
     public LoginResponseDto login(LoginRequestDto loginRequestDto) {
         return userRepository.findByUserId(loginRequestDto.getUserId())
                 .filter(user -> user.getPassword().equals(loginRequestDto.getPassword()))

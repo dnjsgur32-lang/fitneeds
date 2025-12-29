@@ -3,7 +3,6 @@ package com.project.app.community.controller;
 import com.project.app.community.dto.CommunityPostDto;
 import com.project.app.community.service.AdminCommunityService;
 import com.project.app.community.service.AdminCommunityService.AdminPagedResult;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

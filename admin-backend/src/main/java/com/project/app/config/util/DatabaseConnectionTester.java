@@ -14,14 +14,14 @@ public class DatabaseConnectionTester implements CommandLineRunner {
 
     @Autowired
     private DataSource dataSource;
-    
+
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
     @Override
     public void run(String... args) throws Exception {
         System.out.println("=============== 데이터베이스 연결 테스트 시작 ===============");
-        
+
         try (Connection connection = dataSource.getConnection()) {
             // 연결 정보 출력
             DatabaseMetaData metaData = connection.getMetaData();
@@ -32,7 +32,7 @@ public class DatabaseConnectionTester implements CommandLineRunner {
             System.out.println("데이터베이스 제품 버전: " + metaData.getDatabaseProductVersion());
             System.out.println("URL: " + metaData.getURL());
             System.out.println("사용자명: " + metaData.getUserName());
-            
+
             // 간단한 쿼리 실행 테스트
             try {
                 Integer result = jdbcTemplate.queryForObject("SELECT 1 FROM DUAL", Integer.class);
@@ -44,7 +44,7 @@ public class DatabaseConnectionTester implements CommandLineRunner {
             System.err.println("데이터베이스 연결 실패: " + e.getMessage());
             e.printStackTrace();
         }
-        
+
         System.out.println("=============== 데이터베이스 연결 테스트 완료 ===============");
     }
 }

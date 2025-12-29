@@ -1,8 +1,9 @@
-package com.project.app.schedule.entity;
+package com.project.app.reservation.entity;
 
+import com.project.app.schedule.entity.Schedule;
+import com.project.app.ticket.entity.UserPass;
 import com.project.app.user.entity.User;
 import com.project.app.userAdmin.entity.Branch;
-import com.project.app.ticket.entity.UserPass;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
@@ -67,6 +68,19 @@ public class Reservation {
     @Column(name = "upd_id", length = 50)
     private String updId; // 수정자
 
+    public static Reservation create(User user, Schedule schedule, UserPass pass, String adminId) {
+        return Reservation.builder()
+                .user(user)
+                .schedule(schedule)
+                .branch(schedule.getBranch())
+                .pass(pass)
+                .rsvDt(schedule.getStrtDt())
+                .rsvTime(schedule.getStrtTm())
+                .sttsCd("RESERVED")
+                .updId(adminId)
+                .build();
+    }
+
     /**
      * 예약 상태 업데이트
      */
@@ -77,7 +91,7 @@ public class Reservation {
     /**
      * 예약 시간 업데이트
      */
-    public void updateReservationTime(LocalDateTime reservationTime) {
+    public void updateReservationTime(LocalTime reservationTime) {
         if (reservationTime != null) {
             this.rsvTime = reservationTime;
         }
@@ -89,6 +103,16 @@ public class Reservation {
     public void cancel(String cancelReason, String updatedBy) {
         this.sttsCd = "CANCELED";
         this.cnclRsn = cancelReason;
+        this.updId = updatedBy;
+    }
+
+    /**
+     * 스케줄 변경
+     */
+    public void changeSchedule(Schedule newSchedule, String updatedBy) {
+        this.schedule = newSchedule;
+        this.rsvDt = newSchedule.getStrtDt();
+        this.rsvTime = newSchedule.getStrtTm();
         this.updId = updatedBy;
     }
 }

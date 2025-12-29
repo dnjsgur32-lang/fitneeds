@@ -18,6 +18,7 @@ public class SecurityHelper {
 
     /**
      * 현재 인증된 관리자의 userId를 반환
+     *
      * @return 인증된 관리자의 userId (없으면 null)
      */
     public String getCurrentAdminUserId() {
@@ -30,6 +31,7 @@ public class SecurityHelper {
 
     /**
      * 현재 인증된 관리자의 UserAdmin 엔티티를 반환
+     *
      * @return UserAdmin 엔티티 (없으면 null)
      */
     public UserAdmin getCurrentAdminOrNull() {
@@ -42,6 +44,7 @@ public class SecurityHelper {
 
     /**
      * 현재 인증된 관리자의 UserAdmin 엔티티를 반환 (필수)
+     *
      * @return UserAdmin 엔티티
      * @throws IllegalStateException 인증되지 않았거나 관리자를 찾을 수 없는 경우
      */

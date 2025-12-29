@@ -1,9 +1,5 @@
 package com.project.app.userAdmin.entity; // 패키지 변경
 
-import java.time.LocalDateTime;
-
-import org.hibernate.annotations.ColumnDefault;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -13,6 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "BRANCH") //USER는 예약어이므로 'USERS' 사용
 @Data // @Getter, @Setter, @ToString, @EqualsAndHashCode, @RequiredArgsConstructor 포함
@@ -21,7 +19,7 @@ import lombok.NoArgsConstructor;
 @Builder // Builder 패턴 제공
 public class Branch {
 
-	// brch_id (BIGINT, PRIMARY KEY)
+    // brch_id (BIGINT, PRIMARY KEY)
     @Id // 기본 키로 지정
     @Column(name = "brch_id", nullable = false) // 컬럼 이름 명시, NULL 허용 안함
     private Long brchId;
@@ -39,7 +37,7 @@ public class Branch {
     @Column(name = "reg_dt", nullable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime regDt;
 
-    @Column(name = "upd_dt") 
+    @Column(name = "upd_dt")
     private LocalDateTime updDt;
- 
+
 }

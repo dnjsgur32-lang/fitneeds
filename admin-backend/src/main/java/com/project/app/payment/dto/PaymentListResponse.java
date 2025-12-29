@@ -12,4 +12,5 @@ public record PaymentListResponse(
         BigDecimal payAmt,       // 결제 금액
         String status,        // 상태 (PENDING 등)
         LocalDateTime regDt   // 신청 일시
-) {}
+) {
+}

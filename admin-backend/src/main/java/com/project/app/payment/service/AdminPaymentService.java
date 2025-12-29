@@ -7,11 +7,11 @@ import com.project.app.payment.entity.Payment;
 import com.project.app.payment.mapper.PaymentMapper;
 import com.project.app.payment.repository.PaymentRepository;
 import com.project.app.product.entity.PassProduct;
-import com.project.app.product.repository.TicketProductRepository;
-import com.project.app.ticket.entity.UserPass;
+import com.project.app.product.repository.PassProductRepository;
 import com.project.app.ticket.entity.PassLog;
-import com.project.app.ticket.repository.UserPassRepository;
+import com.project.app.ticket.entity.UserPass;
 import com.project.app.ticket.repository.PassLogRepository;
+import com.project.app.ticket.repository.UserPassRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,8 +25,8 @@ public class AdminPaymentService {
 
     private final PaymentMapper paymentMapper;
     private final PaymentRepository paymentRepository;
-    private final TicketProductRepository productRepository;
-    private final UserPassRepository ticketRepository;
+    private final PassProductRepository passProductRepository;
+    private final UserPassRepository userPassRepository;
     private final PassLogRepository passLogRepository;
     private final SecurityHelper securityHelper;
 
@@ -45,19 +45,19 @@ public class AdminPaymentService {
 
         payment.updateStatus("PAID");
 
-        PassProduct product = productRepository.findById(payment.getRefId())
+        PassProduct product = passProductRepository.findById(payment.getRefId())
                 .orElseThrow(() -> new IllegalArgumentException("상품 정보를 찾을 수 없습니다."));
 
         UserPass newUserPass = UserPass.builder()
                 .user(payment.getUser())
                 .sport(product.getSport())
                 .passStatusCode("ACTIVE")
-                .RemainingCount(product.getPrvCnt())
+                .remainingCount(product.getPrvCnt())
                 .initCount(product.getPrvCnt())
                 .lastProdId(product.getProdId())
                 .build();
 
-        ticketRepository.save(newUserPass);
+        userPassRepository.save(newUserPass);
 
         PassLog passLog = PassLog.builder()
                 .userPass(newUserPass)
@@ -82,5 +82,3 @@ public class AdminPaymentService {
         payment.updateStatus("CANCELED");
     }
 }
-
-

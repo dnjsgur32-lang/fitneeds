@@ -30,8 +30,8 @@ public class AdminNoticeService {
         for (NoticeDto notice : list) {
             // 🔥 종료 날짜가 있고, 현재 시간보다 과거면 자동 숨김
             if (
-                notice.getDisplayEnd() != null
-                && notice.getDisplayEnd().isBefore(now)
+                    notice.getDisplayEnd() != null
+                            && notice.getDisplayEnd().isBefore(now)
             ) {
                 notice.setIsVisible(false);
             }

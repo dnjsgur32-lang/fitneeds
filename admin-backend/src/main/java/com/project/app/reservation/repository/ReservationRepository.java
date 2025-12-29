@@ -1,6 +1,6 @@
-package com.project.app.schedule.repository;
+package com.project.app.reservation.repository;
 
-import com.project.app.schedule.entity.Reservation;
+import com.project.app.reservation.entity.Reservation;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

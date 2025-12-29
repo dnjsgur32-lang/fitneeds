@@ -4,11 +4,11 @@ import com.project.app.product.dto.ProductCreateRequest;
 import com.project.app.product.dto.ProductResponse;
 import com.project.app.product.dto.ProductSearchRequest;
 import com.project.app.product.dto.ProductUpdateRequest;
-import com.project.app.product.entity.SportType;
 import com.project.app.product.entity.PassProduct;
-import com.project.app.product.mapper.TicketProductMapper;
+import com.project.app.product.entity.SportType;
+import com.project.app.product.mapper.PassProductMapper;
+import com.project.app.product.repository.PassProductRepository;
 import com.project.app.product.repository.SportTypeRepository;
-import com.project.app.product.repository.TicketProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,8 +20,8 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class AdminProductService {
 
-    private final TicketProductRepository productRepository;
-    private final TicketProductMapper productMapper;
+    private final PassProductRepository productRepository;
+    private final PassProductMapper productMapper;
     private final SportTypeRepository sportTypeRepository;
 
     //리스트조회
@@ -31,19 +31,7 @@ public class AdminProductService {
 
     // 2. 상세 조회 (JPA -> DTO 변환)
     public ProductResponse getProductDetail(Long productId) {
-        PassProduct product = findProductById(productId);
-
-        return new ProductResponse(
-                product.getProdId(),
-                product.getSport().getSportId(),
-                product.getSport().getSportNm(),
-                product.getProdNm(),
-                product.getProdAmt(),
-                product.getPrvCnt(),
-                product.getUseYn(),
-                product.getRegDt(),
-                product.getUpdDt()
-        );
+        return ProductResponse.from(findProductById(productId));
     }
 
     @Transactional
@@ -52,7 +40,7 @@ public class AdminProductService {
                 .orElseThrow(() -> new IllegalArgumentException("스포츠 종목 정보를 찾을 수 없습니다."));
 
         PassProduct product = PassProduct.builder()
-                .sportType(sportType)
+                .sport(sportType)
                 .prodNm(request.prodNm())
                 .prodAmt(request.prodAmt())
                 .prvCnt(request.prvCnt())

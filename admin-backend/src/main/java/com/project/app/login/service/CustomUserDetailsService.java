@@ -1,7 +1,8 @@
 package com.project.app.login.service;
 
-import java.util.Collections;
-
+import com.project.app.userAdmin.entity.UserAdmin;
+import com.project.app.userAdmin.repository.UserAdminRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -9,11 +10,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import com.project.app.user.entity.User;
-import com.project.app.userAdmin.entity.UserAdmin;
-import com.project.app.userAdmin.repository.UserAdminRepository;
-
-import lombok.extern.slf4j.Slf4j;
+import java.util.Collections;
 
 @Slf4j
 @Service

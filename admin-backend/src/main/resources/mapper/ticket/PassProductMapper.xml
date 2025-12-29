@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.project.app.product.mapper.PassProductMapper">
+    <select id="selectProductList"
+            parameterType="com.project.app.product.dto.ProductSearchRequest"
+            resultType="com.project.app.product.dto.ProductResponse">
+        SELECT
+        p.prod_id AS prodId,
+        p.sport_id AS sportId,
+        s.sport_nm AS sportName,
+        p.prod_nm AS prodNm,
+        p.prod_amt AS prodAmt,
+        p.prv_cnt AS prvCnt,
+        p.use_yn AS useYn,
+        p.reg_dt AS regDt,
+        p.upd_dt AS updDt
+        FROM PASS_PRODUCT p
+        INNER JOIN SPORT_TYPE s ON p.sport_id = s.sport_id
+        <where>
+            <if test="sportId != null">
+                AND p.sport_id = #{sportId}
+            </if>
+            <if test="useYn != null">
+                AND p.use_yn = #{useYn}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND p.prod_nm LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+        ORDER BY p.prod_id DESC
+        <if test="paging != null">
+            LIMIT #{paging.size} OFFSET #{paging.offset}
+        </if>
+    </select>
+
+    <select id="countProductList"
+            parameterType="com.project.app.product.dto.ProductSearchRequest"
+            resultType="int">
+        SELECT COUNT(*)
+        FROM PASS_PRODUCT p
+        INNER JOIN SPORT_TYPE s ON p.sport_id = s.sport_id
+        <where>
+            <if test="sportId != null">
+                AND p.sport_id = #{sportId}
+            </if>
+            <if test="useYn != null">
+                AND p.use_yn = #{useYn}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND p.prod_nm LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>
+

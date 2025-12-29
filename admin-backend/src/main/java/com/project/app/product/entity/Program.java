@@ -3,7 +3,10 @@ package com.project.app.product.entity;
 import com.project.app.global.entity.BaseTimeEntity;
 import com.project.app.userAdmin.entity.Branch;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.ColumnDefault;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 

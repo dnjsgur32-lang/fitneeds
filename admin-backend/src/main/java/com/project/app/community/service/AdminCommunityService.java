@@ -1,8 +1,8 @@
 package com.project.app.community.service;
 
 import com.project.app.community.dto.CommunityPostDto;
-import com.project.app.community.mapper.AdminCommunityMapper;
 import com.project.app.community.mapper.AdminCommunityCommentMapper;
+import com.project.app.community.mapper.AdminCommunityMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -124,7 +124,7 @@ public class AdminCommunityService {
         adminCommunityMapper.deleteCommunityPost(postId);
         return true;
     }
-    
+
     /**
      * ✅ ADMIN 모집 참여자 목록 조회
      */
@@ -141,7 +141,6 @@ public class AdminCommunityService {
     }
 
 
-
     public static class AdminPagedResult<T> {
         private List<T> list;
         private int currentPage;
@@ -155,9 +154,20 @@ public class AdminCommunityService {
             this.totalCount = totalCount;
         }
 
-        public List<T> getList() { return list; }
-        public int getCurrentPage() { return currentPage; }
-        public int getTotalPages() { return totalPages; }
-        public int getTotalCount() { return totalCount; }
+        public List<T> getList() {
+            return list;
+        }
+
+        public int getCurrentPage() {
+            return currentPage;
+        }
+
+        public int getTotalPages() {
+            return totalPages;
+        }
+
+        public int getTotalCount() {
+            return totalCount;
+        }
     }
 }

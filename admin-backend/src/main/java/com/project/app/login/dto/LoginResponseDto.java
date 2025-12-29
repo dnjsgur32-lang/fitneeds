@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data                   // getter, setter, equals, hashCode, toString 자동 생성
 @NoArgsConstructor      // 파라미터 없는 기본 생성자
 @AllArgsConstructor     // 모든 필드를 파라미터로 받는 생성자
-@Builder      
+@Builder
 public class LoginResponseDto {
     private String userId;
     private String email;

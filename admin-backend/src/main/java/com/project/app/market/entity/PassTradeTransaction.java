@@ -1,7 +1,7 @@
 package com.project.app.market.entity;
 
-import com.project.app.user.entity.User;
 import com.project.app.payment.entity.Payment;
+import com.project.app.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
@@ -60,7 +60,7 @@ public class PassTradeTransaction {
      * 거래 금액 업데이트
      */
     public void updateAmount(BigDecimal amount) {
-        if (amount != null && amount > 0) {
+        if (amount != null && amount.compareTo(BigDecimal.ZERO) > 0) {
             this.tradeAmt = amount;
         }
     }

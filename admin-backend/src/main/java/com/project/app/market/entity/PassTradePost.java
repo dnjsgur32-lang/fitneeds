@@ -1,21 +1,24 @@
 package com.project.app.market.entity;
 
 
-import com.project.app.ticket.entity.UserPass;
 import com.project.app.global.entity.BaseTimeEntity;
+import com.project.app.ticket.entity.UserPass;
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "PassTradePost")
+@Table(name = "PASS_TRADE_POST")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PassTradePost extends BaseTimeEntity {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "post_id")
     private Long postId;
 
@@ -45,5 +48,32 @@ public class PassTradePost extends BaseTimeEntity {
     @ColumnDefault("0")
     private Boolean delYn;
 
+    /**
+     * 게시글 정보 업데이트
+     */
+    public void updateInfo(String title, String content, BigDecimal saleAmt) {
+        if (title != null) {
+            this.title = title;
+        }
+        if (content != null) {
+            this.content = content;
+        }
+        if (saleAmt != null) {
+            this.saleAmt = saleAmt;
+        }
+    }
 
+    /**
+     * 게시글 상태 업데이트
+     */
+    public void updateStatus(String statusCode) {
+        this.statusCode = statusCode;
+    }
+
+    /**
+     * 게시글 삭제
+     */
+    public void delete() {
+        this.delYn = true;
+    }
 }

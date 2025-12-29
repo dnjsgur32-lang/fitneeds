@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface PassTradeTransactionRepository extends JpaRepository<PassTradeTransaction, Long> {
+public interface MarketTradeRepository extends JpaRepository<PassTradeTransaction, Long> {
 
     /**
      * 특정 게시물의 거래 목록 조회

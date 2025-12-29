@@ -1,11 +1,11 @@
 package com.project.app.config.security;
 
-import java.nio.charset.StandardCharsets; // getBytes()를 위해 추가
-import java.security.Key; // java.security.Key 임포트
-import java.util.Base64;
-import java.util.Date;
-import java.util.List;
-
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -13,12 +13,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Component;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys; // Keys 유틸리티 클래스 임포트
-import jakarta.annotation.PostConstruct;
-import lombok.extern.slf4j.Slf4j;
+import java.security.Key;
+import java.util.Base64;
+import java.util.Date;
+import java.util.List;
 
 /**
  * JWT (JSON Web Token) 토큰 처리 클래스
@@ -28,14 +26,11 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 public class JwtTokenProvider {
 
+    private final long tokenValidTime = 30 * 60 * 1000L;
+    private final UserDetailsService userDetailsService;
     @Value("${jwt.secret}")
     private String secretKeySource; // 원본 문자열 비밀 키
-
     private Key secretKey;
-
-    private final long tokenValidTime = 30 * 60 * 1000L;
-
-    private final UserDetailsService userDetailsService;
 
     public JwtTokenProvider(UserDetailsService userDetailsService) {
         this.userDetailsService = userDetailsService;
@@ -49,7 +44,7 @@ public class JwtTokenProvider {
         secretKey = Keys.hmacShaKeyFor(keyBytes);
     }
 
-	public String createToken(String userPk, List<String> roles) {
+    public String createToken(String userPk, List<String> roles) {
         Claims claims = Jwts.claims().setSubject(userPk);
         claims.put("roles", roles);
         Date now = new Date();
@@ -67,19 +62,19 @@ public class JwtTokenProvider {
         return new UsernamePasswordAuthenticationToken(userDetails, "", userDetails.getAuthorities());
     }
 
-	public String getUserPk(String token) {
+    public String getUserPk(String token) {
         return Jwts.parserBuilder()
-        		.setSigningKey(secretKey)
+                .setSigningKey(secretKey)
                 .build()
                 .parseClaimsJws(token)
                 .getBody()
                 .getSubject();
     }
 
-	public boolean validateToken(String jwtToken) {
+    public boolean validateToken(String jwtToken) {
         try {
             Jws<Claims> claims = Jwts.parserBuilder()
-            		.setSigningKey(secretKey)
+                    .setSigningKey(secretKey)
                     .build()
                     .parseClaimsJws(jwtToken);
             return !claims.getBody().getExpiration().before(new Date());
