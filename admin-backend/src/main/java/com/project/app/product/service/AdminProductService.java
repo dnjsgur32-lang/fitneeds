@@ -1,5 +1,6 @@
 package com.project.app.product.service;
 
+import com.project.app.global.dto.PagedResponse;
 import com.project.app.product.dto.ProductCreateRequest;
 import com.project.app.product.dto.ProductResponse;
 import com.project.app.product.dto.ProductSearchRequest;
@@ -23,6 +24,18 @@ public class AdminProductService {
     private final PassProductRepository productRepository;
     private final PassProductMapper productMapper;
     private final SportTypeRepository sportTypeRepository;
+
+    // 페이징 처리된 리스트 조회
+    public PagedResponse<ProductResponse> getPagedProductList(ProductSearchRequest request) {
+        // 1. 전체 데이터 개수 조회
+        int total = productMapper.countProductList(request);
+
+        // 2. 현재 페이지 데이터 조회
+        List<ProductResponse> list = productMapper.selectProductList(request);
+
+        // 3. PagedResponse로 반환
+        return PagedResponse.of(list, total, request.paging());
+    }
 
     //리스트조회
     public List<ProductResponse> getProductList(ProductSearchRequest request) {

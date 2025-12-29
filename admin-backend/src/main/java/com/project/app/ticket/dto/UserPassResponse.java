@@ -11,13 +11,14 @@ public record UserPassResponse(
         String sportName,     // 스포츠 종목 이름 (Join)
         String passStatusCode,   // 상태
         Integer remainingCount,       // 잔여 횟수
-        LocalDateTime regDt,   // 등록일
+        LocalDateTime regDt,
+        LocalDateTime lastChgDt,// 등록일
         List<PassLogResponse> histories  // 변동 이력 목록 (상세 조회 시)
 ) {
     // 목록 조회용 생성자 (histories 없이)
     public UserPassResponse(Long passId, String userName, String sportName,
-                            String passStatusCode, Integer remainingCount, LocalDateTime regDt) {
-        this(passId, userName, sportName, passStatusCode, remainingCount, regDt, null);
+                            String passStatusCode, Integer remainingCount, LocalDateTime regDt, LocalDateTime lastChgDt) {
+        this(passId, userName, sportName, passStatusCode, remainingCount, regDt, lastChgDt,null);
     }
 
     //DTO 변환 팩토리 메서드
@@ -29,6 +30,7 @@ public record UserPassResponse(
                 userPass.getPassStatusCode(),
                 userPass.getRemainingCount(),
                 userPass.getRegDt(),
+                userPass.getUpdDt(),
                 histories
         );
     }

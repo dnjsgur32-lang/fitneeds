@@ -12,7 +12,8 @@
         st.sport_nm AS sportName,
         up.pass_status_cd AS passStatusCode,
         up.rmn_cnt AS remainingCount,
-        up.reg_dt AS regDt
+        up.reg_dt AS regDt,
+        up.upd_dt AS lastChgDt
         FROM USER_PASS up
         INNER JOIN USERS u ON up.usr_id = u.user_id
         INNER JOIN SPORT_TYPE st ON up.sport_id = st.sport_id

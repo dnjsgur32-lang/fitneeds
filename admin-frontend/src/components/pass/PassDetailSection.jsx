@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import passApi from "../api/passApi";
+import passApi from "../../api/passApi";
 
 const PassDetailModal = ({ passId, onRefresh, onClose }) => {
   const [pass, setPass] = useState(null);

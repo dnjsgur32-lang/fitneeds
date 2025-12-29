@@ -1,5 +1,7 @@
 package com.project.app.product.controller;
 
+import com.project.app.global.dto.BasePagingRequest;
+import com.project.app.global.dto.PagedResponse;
 import com.project.app.product.dto.ProductCreateRequest;
 import com.project.app.product.dto.ProductResponse;
 import com.project.app.product.dto.ProductSearchRequest;
@@ -25,11 +27,23 @@ public class AdminProductController {
 
     @Operation(summary = "이용권 상품 목록 조회", description = "검색조건(종목, 사용여부, 상품명)에 따라 목록 반환")
     @GetMapping
-    public ResponseEntity<List<ProductResponse>> getProducts(
-            @ModelAttribute ProductSearchRequest searchRequest
+    public ResponseEntity<PagedResponse<ProductResponse>> getProducts(
+            @RequestParam(required = false) Long sportId,
+            @RequestParam(required = false) Boolean useYn,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false, defaultValue = "1") Integer page,
+            @RequestParam(required = false, defaultValue = "10") Integer size,
+            @RequestParam(required = false) String sortField,
+            @RequestParam(required = false, defaultValue = "DESC") String sortOrder
     ) {
-        List<ProductResponse> list = productService.getProductList(searchRequest);
-        return ResponseEntity.ok(list);
+        // BasePagingRequest 생성
+        BasePagingRequest paging = new BasePagingRequest(page, size, sortField, sortOrder);
+
+        // ProductSearchRequest 생성
+        ProductSearchRequest searchRequest = new ProductSearchRequest(sportId, useYn, keyword, paging);
+
+        PagedResponse<ProductResponse> response = productService.getPagedProductList(searchRequest);
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "이용권 상품 상세 조회", description = "해당 상품의 상세 정보를 조회합니다.")

@@ -5,6 +5,8 @@ import './styles/Admin.css';
 import AdminLayout from './components/AdminLayout';
 import AdminTicketPage from './pages/AdminTicketPage';
 import AdminTradePage from './pages/AdminTradePage';
+import AdminProductPage from './pages/AdminProductPage';
+
 // 임시 제외: 불러올 때 404 발생하는 페이지들은 라우트에서 제거
 
 // 아직 없는 파일은 import 에러가 날 수 있으니 주석 처리하거나 빈 파일 생성 필요
@@ -28,7 +30,12 @@ function App() {
   */
 
   return (
-    <Router>
+    <Router
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <Routes>
         {/* 1. 로그인 페이지 (레이아웃 없음) */}
         <Route path="/" element={<AdminLayout />} />
@@ -42,6 +49,7 @@ function App() {
           {/* 이미 만드신 페이지들 */}
           <Route path="/trades" element={<AdminTradePage />} />
           <Route path="/tickets" element={<AdminTicketPage />} />
+          <Route path="/products" element={<AdminProductPage />} />
 
           {/* FAQ / 커뮤니티 / 공지 / 사용자 페이지는 임시 비활성화 */}
 

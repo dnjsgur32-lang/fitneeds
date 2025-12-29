@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import passApi from "../api/passApi";
-import PassCreateModal from "../components/PassCreateModal";
-import PassDetailModal from "../components/PassDetailSection";
+import PassCreateModal from "../components/pass/PassCreateModal";
+import PassDetailModal from "../components/pass/PassDetailSection";
 import "../styles/AdminPass.css";
 
 const AdminTicketPage = () => {
@@ -17,25 +17,25 @@ const AdminTicketPage = () => {
     username: "",
     sportName: "",
     status: "",
-    "page": 1,
-    "size": 10,
+    page: 1,
+    size: 10,
   });
   const [sports, setSports] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
+
   const fetchPasses = async (params = searchDto) => {
     try {
       console.log("🔍 fetchPasses 함수 호출, 조건:", params);
       const res = await passApi.getPasses(params);
       console.log("✅ API 응답 전체:", res);
       console.log("✅ res.data.content:", res.data.content);
-      console.log("📊 응답 페이징 정보:", { 
-        totalElements: res.data.totalElements, 
-        totalPages: res.data.totalPages, 
-        currentPage: res.data.currentPage, 
-        size: res.data.size 
+      console.log("📊 응답 페이징 정보:", {
+        totalElements: res.data.totalElements,
+        totalPages: res.data.totalPages,
+        currentPage: res.data.currentPage,
+        size: res.data.size,
       });
-      
+
       // PagedResponse 구조 처리
       if (res.data && res.data.content && Array.isArray(res.data.content)) {
         console.log("✅ content 배열 감지, 길이:", res.data.content.length);
@@ -56,13 +56,16 @@ const AdminTicketPage = () => {
       }
     } catch (err) {
       console.error("❌ 목록 조회 실패:", err);
-      alert("이용권 목록 조회에 실패했습니다: " + (err.response?.data?.message || err.message));
+      alert(
+        "이용권 목록 조회에 실패했습니다: " +
+          (err.response?.data?.message || err.message)
+      );
     }
   };
 
   const handleSearch = () => {
     console.log("🔍 검색 버튼 클릭");
-    const searchParams = { 
+    const searchParams = {
       username: searchDto.username,
       sportName: searchDto.sportName,
       status: searchDto.status,
@@ -76,10 +79,10 @@ const AdminTicketPage = () => {
 
   const handlePageChange = (newPage) => {
     console.log("📄 페이지 변경:", newPage);
-    const newParams = { 
-      ...searchDto, 
-      "page": newPage,
-      "size": 10 
+    const newParams = {
+      ...searchDto,
+      page: newPage,
+      size: 10,
     };
     console.log("📤 페이지 파라미터:", newParams);
     setSearchDto(newParams);
@@ -181,6 +184,8 @@ const AdminTicketPage = () => {
               <th>스포츠</th>
               <th>잔여 횟수</th>
               <th>상태</th>
+              <th>등록일</th>
+              <th>최종 변동일</th>
               <th>관리</th>
             </tr>
           </thead>
@@ -207,6 +212,12 @@ const AdminTicketPage = () => {
                   </td>
                   <td>
                     <StatusBadge status={pass.passStatusCode} />
+                  </td>
+                  <td>{pass.regDt?.substring(0, 10)}</td>
+                  <td style={{ fontSize: "12px", color: "#666" }}>
+                    {pass.lastChgDt
+                      ? pass.lastChgDt.replace("T", " ").substring(5, 16)
+                      : "-"}
                   </td>
                   <td>
                     <button
@@ -241,8 +252,8 @@ const AdminTicketPage = () => {
             이전
           </button>
           <span className="page-info">
-            {pageInfo.currentPage} / {pageInfo.totalPages} 페이지
-            (총 {pageInfo.totalElements}건)
+            {pageInfo.currentPage} / {pageInfo.totalPages} 페이지 (총{" "}
+            {pageInfo.totalElements}건)
           </span>
           <button
             className="page-btn"

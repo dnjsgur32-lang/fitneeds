@@ -31,7 +31,7 @@
         </where>
         ORDER BY p.prod_id DESC
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET ${(paging.page - 1) * paging.size}
+            LIMIT #{paging.size} OFFSET #{paging.offset}
         </if>
     </select>
 

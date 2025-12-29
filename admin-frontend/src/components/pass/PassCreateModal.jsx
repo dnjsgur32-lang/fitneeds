@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import passApi from "../api/passApi";
+import passApi from "../../api/passApi";
 
 const PassCreateModal = ({ sports, onClose, onSuccess }) => {
   // DTO 구조와 매핑
