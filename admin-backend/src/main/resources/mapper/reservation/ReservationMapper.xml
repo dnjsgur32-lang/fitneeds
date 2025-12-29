@@ -42,7 +42,7 @@
         </where>
         ORDER BY r.rsv_dt DESC, r.rsv_time DESC
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET ${(paging.page - 1) * paging.size}
+            LIMIT #{paging.size} OFFSET #{paging.getOffset()}
         </if>
     </select>
 

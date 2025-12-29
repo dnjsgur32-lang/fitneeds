@@ -48,9 +48,16 @@ public class UserPass extends BaseTimeEntity {
 
 
     public void deductCount(int amount) {
+        // 1. 상태 검증 로직 추가 (정지 상태라면 예외 발생)
+        if (!"ACTIVE".equals(this.passStatusCode)) {
+            throw new IllegalStateException("현재 이용권이 활성(ACTIVE) 상태가 아닙니다. (현재 상태: " + this.passStatusCode + ")");
+        }
+
+        // 2. 기존 잔여 횟수 체크
         if (this.remainingCount < amount) {
             throw new IllegalArgumentException("잔여 횟수가 부족합니다.");
         }
+
         this.remainingCount -= amount;
     }
 

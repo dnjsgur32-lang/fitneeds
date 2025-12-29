@@ -14,6 +14,7 @@ const passApi = {
         const filteredParams = Object.fromEntries(
             Object.entries(params).filter(([, v]) => v !== '' && v !== null && v !== undefined)
         );
+        console.log("🔗 API 요청 파라미터:", filteredParams);
         return api.get('/user-pass', { params: filteredParams });
     },
 

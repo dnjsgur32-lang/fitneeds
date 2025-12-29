@@ -111,11 +111,12 @@ public class AdminPassService {
     @Transactional
     public void updatePassStatus(Long passId, String status) {
         UserPass userPass = findPassById(passId);
-        String oldStatus = userPass.getPassStatusCode();
 
+        // 오직 상태만 변경 (횟수 변경 로직 제외)
         userPass.updateStatus(status);
 
-        String memo = String.format("상태 변경 (%s -> %s)", oldStatus, status);
+        // 로그 기록 (변동 수량은 0으로 기록)
+        String memo = String.format("관리자에 의한 상태 변경: %s", status);
         saveHistory(userPass, "STATUS_CHG", 0, memo);
     }
 

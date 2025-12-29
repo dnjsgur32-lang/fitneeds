@@ -13,7 +13,7 @@
                ua.user_name   AS processedByName,
                pl.reg_dt      AS regDt
         FROM PASS_LOG pl
-                 LEFT JOIN USER_ADMIN ua ON pl.pocs_usr_id = ua.user_id
+                 LEFT JOIN USERS_ADMIN ua ON pl.pocs_usr_id = ua.user_id
         WHERE pl.user_pass_id = #{passId}
         ORDER BY pl.reg_dt DESC
     </select>

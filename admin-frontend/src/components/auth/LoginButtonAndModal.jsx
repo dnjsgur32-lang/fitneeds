@@ -33,12 +33,6 @@ function LoginButtonAndModal() {
         setIsRegisterModalOpen(false);
     };
 
-    if (!isAuthenticated) {
-        if (!isLoginModalOpen) {
-            setIsLoginModalOpen(true);
-        }
-    }
-
     const handleMyinfoClick = () => {
         //setIsRegisterModalOpen(true);
     };

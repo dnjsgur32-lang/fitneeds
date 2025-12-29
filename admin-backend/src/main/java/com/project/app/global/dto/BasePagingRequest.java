@@ -22,7 +22,7 @@ public record BasePagingRequest(
     }
 
     // MyBatis에서 사용할 offset 계산
-    public int getOffset() {
+    public int offset() {
         return (page - 1) * size;
     }
 }

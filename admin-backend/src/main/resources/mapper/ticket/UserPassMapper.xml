@@ -17,6 +17,15 @@
         INNER JOIN USERS u ON up.usr_id = u.user_id
         INNER JOIN SPORT_TYPE st ON up.sport_id = st.sport_id
         <where>
+            <if test="username != null and username != ''">
+                AND u.user_name LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="sportName != null and sportName != ''">
+                AND st.sport_nm LIKE CONCAT('%', #{sportName}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND up.pass_status_cd = #{status}
+            </if>
         </where>
 
         <if test="paging != null and paging.sortField != null and paging.sortField != ''">
@@ -27,7 +36,7 @@
         </if>
 
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET ${(paging.page - 1) * paging.size}
+            LIMIT #{paging.size} OFFSET #{paging.offset}
         </if>
     </select>
 

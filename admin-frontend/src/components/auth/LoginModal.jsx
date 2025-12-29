@@ -44,24 +44,17 @@ function LoginModal({ isOpen, onClose, onOpenRegister }) {
             <div className="modal-overlay" onClick={onClose}></div>
 
             {/* 모달 콘텐츠 */}
-            <div className="modal-content">
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                 <h2 style={{ marginBottom: '20px', color: 'black' }}>ADMIN</h2>
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                    {/* <input
-                        type="text"
-                        placeholder="아이디"
-                        value={userId}
-                        onChange={(e) => setUserId(e.target.value)}
-                        className="modal-input"
-                        autoComplete="current-userId"
-                    /> */}
                     <input
                         type="text"
                         placeholder="EMAIL"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="modal-input"
-                        autoComplete="current-email"
+                        autoComplete="username"
+                        disabled={isLoading}
                     />
                     <input
                         type="password"
@@ -70,6 +63,7 @@ function LoginModal({ isOpen, onClose, onOpenRegister }) {
                         onChange={(e) => setPassword(e.target.value)}
                         className="modal-input"
                         autoComplete="current-password"
+                        disabled={isLoading}
                     />
                     {error && <p style={{ color: 'red', fontSize: '14px' }}>{error}</p>}
                     <button type="submit" disabled={isLoading} className="modal-button">
