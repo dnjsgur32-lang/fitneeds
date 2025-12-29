@@ -1,5 +1,6 @@
 package com.project.app.ticket.controller;
 
+import com.project.app.global.dto.BasePagingRequest;
 import com.project.app.global.dto.PagedResponse;
 import com.project.app.product.dto.SportSearchResponse;
 import com.project.app.ticket.dto.UserPassCreateRequest;
@@ -27,9 +28,21 @@ public class AdminPassController {
     @Operation(summary = "이용권 목록 조회", description = "검색 조건에 따라 전체 목록을 반환합니다.")
     @GetMapping
     public ResponseEntity<PagedResponse<UserPassResponse>> getPasses(
-            @ModelAttribute UserPassSearchDto searchDto
+            @RequestParam(required = false) String userId,
+            @RequestParam(required = false) String username,
+            @RequestParam(required = false) String sportName,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false, defaultValue = "1") Integer page,
+            @RequestParam(required = false, defaultValue = "10") Integer size,
+            @RequestParam(required = false) String sortField,
+            @RequestParam(required = false, defaultValue = "DESC") String sortOrder
     ) {
-        // searchDto 내부에 userId, username, sportName, status가 쿼리 파라미터와 매핑됨
+        // BasePagingRequest 생성
+        BasePagingRequest paging = new BasePagingRequest(page, size, sortField, sortOrder);
+
+        // UserPassSearchDto 생성
+        UserPassSearchDto searchDto = new UserPassSearchDto(userId, username, sportName, status, paging);
+
         PagedResponse<UserPassResponse> response = userPassService.getPassList(searchDto);
         return ResponseEntity.ok(response);
     }

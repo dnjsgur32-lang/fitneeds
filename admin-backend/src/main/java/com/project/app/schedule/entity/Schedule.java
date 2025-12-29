@@ -40,8 +40,6 @@ public class Schedule extends BaseTimeEntity { // BaseTimeEntity 상속 X (테�
     @Column(name = "strt_dt", nullable = false)
     private LocalDate strtDt;
 
-    @Column(name = "end_dt", nullable = false)
-    private LocalDate endDt;
 
     @Column(name = "strt_tm", nullable = false)
     private LocalTime strtTm;

@@ -19,14 +19,16 @@
         <where>
         </where>
 
-        <if test="paging.sortField != null and paging.sortField != ''">
+        <if test="paging != null and paging.sortField != null and paging.sortField != ''">
             ORDER BY ${paging.sortField} ${paging.sortOrder}
         </if>
-        <if test="paging.sortField == null or paging.sortField == ''">
+        <if test="paging == null or paging.sortField == null or paging.sortField == ''">
             ORDER BY up.reg_dt DESC
         </if>
 
-        LIMIT #{paging.size} OFFSET #{paging.getOffset}
+        <if test="paging != null">
+            LIMIT #{paging.size} OFFSET ${(paging.page - 1) * paging.size}
+        </if>
     </select>
 
     <select id="countTicketList"

@@ -28,25 +28,20 @@ public class JwtAuthenticationFilter extends GenericFilterBean {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
 
-        try {
-            // 1. HTTP 요청 헤더에서 JWT 토큰 추출
-            String token = resolveToken((HttpServletRequest) request);
+        // 1. HTTP 요청 헤더에서 JWT 토큰 추출
+        String token = resolveToken((HttpServletRequest) request);
 
-            // 2. 토큰이 존재하고 유효한지 검사
-            if (token != null && jwtTokenProvider.validateToken(token)) {
-                // 3. 토큰에서 사용자 정보를 추출하여 인증 객체 생성
-                Authentication authentication = jwtTokenProvider.getAuthentication(token);
+        // 2. 토큰이 존재하고 유효한지 검사
+        if (token != null && jwtTokenProvider.validateToken(token)) {
+            // 3. 토큰에서 사용자 정보를 추출하여 인증 객체 생성
+            Authentication authentication = jwtTokenProvider.getAuthentication(token);
 
-                // 4. Spring Security에 인증 정보 등록 (로그인 상태로 만듬)
-                SecurityContextHolder.getContext().setAuthentication(authentication);
-            }
-            chain.doFilter(request, response);
-
-        } catch (Exception e) {
-            // ❗ 여기서 401로 명확히 내리는 게 좋음 (403보다 자연스러움)
-            ((jakarta.servlet.http.HttpServletResponse) response).sendError(401, "Invalid token");
-            return;
+            // 4. Spring Security에 인증 정보 등록 (로그인 상태로 만듬)
+            SecurityContextHolder.getContext().setAuthentication(authentication);
         }
+
+        // 토큰이 없거나 유효하지 않아도 다음 필터로 진행 (permitAll 경로 허용)
+        chain.doFilter(request, response);
     }
 
     /**

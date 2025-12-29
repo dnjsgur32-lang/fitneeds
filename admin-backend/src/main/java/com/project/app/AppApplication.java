@@ -50,7 +50,7 @@ public class AppApplication {
         UserIdGenerator generator = new UserIdGenerator();
         return args -> {
 
-            if (!userAdminRepository.existsByUserId("admin")) {
+            if (!userAdminRepository.existsByUserId("admin") && !userAdminRepository.existsByEmail("admin@naver.com")) {
                 UserAdmin adminUser = new UserAdmin();
                 adminUser.setUserId(generator.generateUniqueUserId());
                 adminUser.setEmail("admin@naver.com");
@@ -65,7 +65,7 @@ public class AppApplication {
                 System.out.println("[테스트 계정 생성] 아이디: admin, 비밀번호: admin");
             }
 
-            if (!userAdminRepository.existsByUserId("fitneeds")) {
+            if (!userAdminRepository.existsByUserId("fitneeds") && !userAdminRepository.existsByEmail("fitneeds@fitneeds.com")) {
                 UserAdmin adminUser = new UserAdmin();
                 adminUser.setUserId(generator.generateUniqueUserId());
                 adminUser.setEmail("fitneeds@fitneeds.com");
@@ -80,8 +80,8 @@ public class AppApplication {
                 System.out.println("[테스트 계정 생성] 아이디: fitneeds, 비밀번호: fullstack2025");
             }
 
-            // 일반 사용자 계정 생성 (아이디: user, 비밀번호: user)
-            if (!userRepository.existsByUserId("user1")) {
+            // 일반 사용자 계정 생성 (아이디: user1, 비밀번호: user1)
+            if (!userRepository.existsByUserId("user1") && !userRepository.existsByEmail("user1@naver.com")) {
                 User testUser = new User();
                 testUser.setUserId(generator.generateUniqueUserId());
                 testUser.setEmail("user1@naver.com");
@@ -97,7 +97,7 @@ public class AppApplication {
                 System.out.println("[테스트 계정 생성] 아이디: user1, 비밀번호: user1");
             }
 
-            if (!userRepository.existsByUserId("user2")) {
+            if (!userRepository.existsByUserId("user2") && !userRepository.existsByEmail("user2@naver.com")) {
                 User testUser = new User();
                 testUser.setUserId(generator.generateUniqueUserId());
                 testUser.setEmail("user2@naver.com");
@@ -113,25 +113,36 @@ public class AppApplication {
                 System.out.println("[테스트 계정 생성] 아이디: user2, 비밀번호: user2");
             }
 
-            //Branch table insert
-            Branch branch = new Branch();
-            branch.setBrchId(1L);
-            branch.setBrchNm("SUWON");
-            branch.setOperYn(true);
-            branch.setRegDt(LocalDateTime.now());
-            branchRepository.save(branch);
+            //Branch table insert (중복 방지)
+            if (!branchRepository.existsById(1L)) {
+                Branch branch1 = new Branch();
+                branch1.setBrchId(1L);
+                branch1.setBrchNm("SUWON");
+                branch1.setOperYn(true);
+                branch1.setRegDt(LocalDateTime.now());
+                branchRepository.save(branch1);
+                System.out.println("[지점 생성] SUWON 지점 생성 완료");
+            }
 
-            branch.setBrchId(2L);
-            branch.setBrchNm("SEOUL");
-            branch.setOperYn(true);
-            branch.setRegDt(LocalDateTime.now());
-            branchRepository.save(branch);
+            if (!branchRepository.existsById(2L)) {
+                Branch branch2 = new Branch();
+                branch2.setBrchId(2L);
+                branch2.setBrchNm("SEOUL");
+                branch2.setOperYn(true);
+                branch2.setRegDt(LocalDateTime.now());
+                branchRepository.save(branch2);
+                System.out.println("[지점 생성] SEOUL 지점 생성 완료");
+            }
 
-            branch.setBrchId(3L);
-            branch.setBrchNm("JEJU");
-            branch.setOperYn(true);
-            branch.setRegDt(LocalDateTime.now());
-            branchRepository.save(branch);
+            if (!branchRepository.existsById(3L)) {
+                Branch branch3 = new Branch();
+                branch3.setBrchId(3L);
+                branch3.setBrchNm("JEJU");
+                branch3.setOperYn(true);
+                branch3.setRegDt(LocalDateTime.now());
+                branchRepository.save(branch3);
+                System.out.println("[지점 생성] JEJU 지점 생성 완료");
+            }
 
         };
     }

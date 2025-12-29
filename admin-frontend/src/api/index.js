@@ -18,6 +18,9 @@ api.interceptors.request.use(
 
         if (token) {
             config.headers['Authorization'] = `Bearer ${token}`;
+            console.log('📤 Authorization 헤더 추가됨');
+        } else {
+            console.warn('⚠️ 토큰이 localStorage에 없습니다');
         }
         return config;
     },

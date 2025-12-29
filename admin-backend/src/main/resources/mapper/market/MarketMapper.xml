@@ -7,21 +7,21 @@
             parameterType="com.project.app.market.dto.PostSearchRequest"
             resultType="com.project.app.market.dto.PostResponse">
         SELECT
-        p.post_id,
-        p.seller_id,
-        st.sport_nm AS sportName,
-        tp.prod_nm AS ticketName,
-        p.title,
-        p.cntnt,
-        p.sell_qty,
-        p.sale_amt,
-        p.stts_cd,
-        p.del_yn,
-        p.reg_dt
-        FROM MARKET_POST p
-        INNER JOIN MEMBER_TICKET mt ON p.user_pass_id = mt.tkt_id
-        INNER JOIN SPORT_TYPE st ON mt.sport_id = st.sport_id
-        LEFT JOIN TICKET_PRODUCT tp ON mt.lst_prod_id = tp.prod_id
+            p.post_id AS postId,
+            p.seller_id AS sellerId,
+            st.sport_nm AS sportName,
+            pp.prod_nm AS ticketName,
+            p.title,
+            p.cntnt AS content,
+            p.sell_qty AS sellQty,
+            p.sale_amt AS saleAmt,
+            p.stts_cd AS statusCode,
+            p.del_yn AS delYn,
+            p.reg_dt AS regDt
+        FROM PASS_TRADE_POST p
+        INNER JOIN USER_PASS up ON p.user_pass_id = up.user_pass_id
+        INNER JOIN SPORT_TYPE st ON up.sport_id = st.sport_id
+        LEFT JOIN PASS_PRODUCT pp ON up.lst_prod_id = pp.prod_id
         <where>
             AND p.del_yn = 0
             <if test="sellerId != null and sellerId != ''">
@@ -36,7 +36,7 @@
         </where>
         ORDER BY p.reg_dt DESC
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET #{paging.offset}
+            LIMIT #{paging.size} OFFSET #{paging.getOffset()}
         </if>
     </select>
 
@@ -90,7 +90,7 @@
         </where>
         ORDER BY t.reg_dt DESC
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET #{paging.offset}
+            LIMIT #{paging.size} OFFSET ${(paging.page - 1) * paging.size}
         </if>
     </select>
 

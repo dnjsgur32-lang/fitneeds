@@ -9,13 +9,14 @@ public record UserPassSearchDto(
         String status,
         BasePagingRequest paging
 ) {
+    // 기존 코드 호환성을 위한 생성자
     public UserPassSearchDto(String username, String sportName, String status) {
-        this(null, username, sportName, status, null); // 마지막에 null 추가
+        this(null, username, sportName, status, null);
     }
 
-    // 서비스에서 사용 중인 4개 인자 생성자 추가 (userId 포함 버전)
-    public UserPassSearchDto(String userId, String username, String sportName, String status) {
-        this(userId, username, sportName, status, null); // 마지막에 null 추가
+    public UserPassSearchDto {
+        if (paging == null) {
+            paging = new BasePagingRequest(1, 10, null, "DESC");
+        }
     }
 }
-

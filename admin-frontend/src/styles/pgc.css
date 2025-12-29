@@ -1,0 +1,45 @@
+/* ERP 전용 테이블 스타일 */
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.erp-table th {
+  background: #f8f9fa;
+  padding: 12px;
+  border-bottom: 2px solid #dee2e6;
+  text-align: left;
+}
+
+.erp-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+/* 상태 배지 */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.RESERVED { background: #e3f2fd; color: #1976d2; } /* 예약중 */
+.CANCELED { background: #ffebee; color: #d32f2f; } /* 취소 */
+
+/* 모달 스타일 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex; justify-content: center; align-items: center;
+}
+.modal-content.erp-style {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 500px;
+}
