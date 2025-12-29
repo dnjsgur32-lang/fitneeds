@@ -3,6 +3,7 @@ package com.project.app.pass_trade_favorite.controller;
 import com.project.app.pass_trade_favorite.dto.PassTradeFavoriteRequest;
 import com.project.app.pass_trade_favorite.dto.PassTradeFavoriteResponse;
 import com.project.app.pass_trade_favorite.service.PassTradeFavoriteService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,12 +21,14 @@ public class PassTradeFavoriteController {
     private final PassTradeFavoriteService favoriteService;
 
     // 즐겨찾기 추가
+    @Operation(summary = "즐겨찾기 추가", description = "거래 게시글을 즐겨찾기에 추가합니다.")
     @PostMapping
     public ResponseEntity<PassTradeFavoriteResponse> addFavorite(
-            @RequestHeader("X-User-Id") String userId,
+            @RequestHeader("Authorization") String authorization,
             @RequestBody PassTradeFavoriteRequest request) {
         
         try {
+            String userId = extractUserIdFromAuth(authorization);
             PassTradeFavoriteResponse response = favoriteService.addFavorite(userId, request.getPostId());
             return ResponseEntity.ok(response);
         } catch (Exception e) {
@@ -34,12 +37,14 @@ public class PassTradeFavoriteController {
     }
 
     // 즐겨찾기 해제
+    @Operation(summary = "즐겨찾기 해제", description = "거래 게시글을 즐겨찾기에서 제거합니다.")
     @DeleteMapping("/{postId}")
     public ResponseEntity<Void> removeFavorite(
-            @RequestHeader("X-User-Id") String userId,
+            @RequestHeader("Authorization") String authorization,
             @PathVariable Long postId) {
         
         try {
+            String userId = extractUserIdFromAuth(authorization);
             favoriteService.removeFavorite(userId, postId);
             return ResponseEntity.ok().build();
         } catch (Exception e) {
@@ -48,22 +53,32 @@ public class PassTradeFavoriteController {
     }
 
     // 내 즐겨찾기 목록 조회
+    @Operation(summary = "즐겨찾기 목록 조회", description = "사용자의 즐겨찾기 목록을 조회합니다.")
     @GetMapping
     public ResponseEntity<List<PassTradeFavoriteResponse>> getFavorites(
-            @RequestHeader("X-User-Id") String userId) {
+            @RequestHeader("Authorization") String authorization) {
         
+        String userId = extractUserIdFromAuth(authorization);
         List<PassTradeFavoriteResponse> favorites = favoriteService.getFavorites(userId);
         return ResponseEntity.ok(favorites);
     }
 
     // 특정 게시글 즐겨찾기 여부 확인
+    @Operation(summary = "즐겨찾기 여부 확인", description = "특정 게시글의 즐겨찾기 여부를 확인합니다.")
     @GetMapping("/{postId}")
     public ResponseEntity<PassTradeFavoriteResponse> isFavorite(
-            @RequestHeader("X-User-Id") String userId,
+            @RequestHeader("Authorization") String authorization,
             @PathVariable Long postId) {
         
+        String userId = extractUserIdFromAuth(authorization);
         return favoriteService.isFavorite(userId, postId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Authorization 헤더에서 사용자 ID 추출
+    private String extractUserIdFromAuth(String authorization) {
+        // TODO: JWT 토큰 파싱하여 사용자 ID 추출
+        return authorization.replace("Bearer ", "");
     }
 }

@@ -2,6 +2,7 @@ package com.project.app.pass_trade_transaction.controller;
 
 import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade_transaction.service.PassTradeTransactionService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ public class PassTradeTransactionController {
     private final PassTradeTransactionService transactionService;
 
     // 내 거래 전체 조회
+    @Operation(summary = "내 거래 내역 조회", description = "사용자의 모든 거래 내역을 조회합니다.")
     @GetMapping
     public ResponseEntity<List<PassTradeTransactionResponse>> getAllTransactions(
             @RequestHeader("Authorization") String authorization) {
@@ -28,6 +30,7 @@ public class PassTradeTransactionController {
     }
 
     // 거래 단건 조회
+    @Operation(summary = "거래 상세 조회", description = "특정 거래의 상세 정보를 조회합니다.")
     @GetMapping("/{transactionId}")
     public ResponseEntity<PassTradeTransactionResponse> getTransaction(
             @PathVariable Long transactionId) {
@@ -37,6 +40,7 @@ public class PassTradeTransactionController {
     }
 
     // 내가 판매한 거래 내역
+    @Operation(summary = "판매 거래 내역 조회", description = "사용자가 판매한 거래 내역만 조회합니다.")
     @GetMapping("/sell")
     public ResponseEntity<List<PassTradeTransactionResponse>> getSellTransactions(
             @RequestHeader("Authorization") String authorization) {
@@ -46,6 +50,7 @@ public class PassTradeTransactionController {
     }
 
     // 내가 구매한 거래 내역
+    @Operation(summary = "구매 거래 내역 조회", description = "사용자가 구매한 거래 내역만 조회합니다.")
     @GetMapping("/buy")
     public ResponseEntity<List<PassTradeTransactionResponse>> getBuyTransactions(
             @RequestHeader("Authorization") String authorization) {

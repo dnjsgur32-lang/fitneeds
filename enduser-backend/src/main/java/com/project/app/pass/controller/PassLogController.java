@@ -2,6 +2,7 @@ package com.project.app.pass.controller;
 
 import com.project.app.pass.domain.PassLog;
 import com.project.app.pass.service.PassLogService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ public class PassLogController {
     private final PassLogService passLogService;
 
     // 사용자 기준 이용권 로그 전체 조회
+    @Operation(summary = "사용자 이용권 로그 조회", description = "사용자의 모든 이용권 사용 이력을 조회합니다.")
     @GetMapping
     public ResponseEntity<List<PassLog>> getPassLogsByUser(
             @RequestParam String userId
@@ -29,6 +31,7 @@ public class PassLogController {
     }
 
     // 특정 이용권 로그 조회
+    @Operation(summary = "이용권별 로그 조회", description = "특정 이용권의 사용 이력을 조회합니다.")
     @GetMapping("/{userPassId}")
     public ResponseEntity<List<PassLog>> getPassLogsByUserPass(
             @PathVariable Long userPassId

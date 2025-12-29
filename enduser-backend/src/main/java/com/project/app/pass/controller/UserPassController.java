@@ -4,6 +4,7 @@ import com.project.app.pass.domain.PassLog;
 import com.project.app.pass.domain.UserPass;
 import com.project.app.pass.dto.request.UserPassCreateRequest;
 import com.project.app.pass.service.UserPassService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,7 @@ public class UserPassController {
 
     // 이용권 생성 (구매)
     // 클라이언트가 구매 요청 시 호출
+    @Operation(summary = "이용권 구매", description = "새로운 이용권을 구매하여 생성합니다.")
     @PostMapping
     public ResponseEntity<UserPass> createUserPass(
             @RequestBody UserPassCreateRequest request
@@ -36,6 +38,7 @@ public class UserPassController {
     }
 
     // 내 이용권 전체 조회
+    @Operation(summary = "이용권 목록 조회", description = "사용자가 보유한 모든 이용권을 조회합니다.")
     @GetMapping
     public ResponseEntity<List<UserPass>> getUserPasses(
             @RequestParam String userId
@@ -46,6 +49,7 @@ public class UserPassController {
     }
 
     // 활성 이용권 조회
+    @Operation(summary = "활성 이용권 조회", description = "사용자가 보유한 활성 상태의 이용권만 조회합니다.")
     @GetMapping("/active")
     public ResponseEntity<List<UserPass>> getActiveUserPasses(
             @RequestParam String userId
@@ -56,6 +60,7 @@ public class UserPassController {
     }
 
     // 이용권 단건 조회
+    @Operation(summary = "이용권 상세 조회", description = "특정 이용권의 상세 정보를 조회합니다.")
     @GetMapping("/{userPassId}")
     public ResponseEntity<UserPass> getUserPass(
             @PathVariable Long userPassId,
@@ -67,6 +72,7 @@ public class UserPassController {
     }
 
     // 이용권 사용 (1회 차감)
+    @Operation(summary = "이용권 사용", description = "이용권을 1회 사용하여 잔여 횟수를 차감합니다.")
     @PostMapping("/{userPassId}/use")
     public ResponseEntity<UserPass> useUserPass(
             @PathVariable Long userPassId,
@@ -77,6 +83,7 @@ public class UserPassController {
     }
 
     // 이용권 로그 조회 (이용권 기준)
+    @Operation(summary = "이용권 로그 조회", description = "특정 이용권의 사용 이력을 조회합니다.")
     @GetMapping("/{userPassId}/logs")
     public ResponseEntity<List<PassLog>> getPassLogs(
             @PathVariable Long userPassId

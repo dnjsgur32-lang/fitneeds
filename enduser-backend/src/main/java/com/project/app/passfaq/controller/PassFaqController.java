@@ -2,6 +2,7 @@ package com.project.app.passfaq.controller;
 
 import com.project.app.passfaq.dto.PassFaqResponse;
 import com.project.app.passfaq.service.PassFaqService;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,6 +21,7 @@ public class PassFaqController {
 
     // 이용권 FAQ 목록 조회
     // 사용자가 FAQ 페이지 진입 시 또는 카테고리별 필터링 시 호출
+    @Operation(summary = "FAQ 목록 조회", description = "이용권 관련 FAQ 목록을 조회합니다.")
     @GetMapping
     public ResponseEntity<List<PassFaqResponse>> getAllFaqs(
             @RequestParam(required = false) String category) {
@@ -33,6 +35,7 @@ public class PassFaqController {
 
     // 이용권 FAQ 상세 조회
     // 사용자가 FAQ 목록에서 특정 항목 클릭 시 호출
+    @Operation(summary = "FAQ 상세 조회", description = "특정 FAQ의 상세 내용을 조회합니다.")
     @GetMapping("/{faqId}")
     public ResponseEntity<PassFaqResponse> getFaq(@PathVariable Long faqId) {
         return passFaqService.getFaq(faqId)
