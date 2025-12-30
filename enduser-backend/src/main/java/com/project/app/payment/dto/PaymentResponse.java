@@ -33,4 +33,11 @@ public class PaymentResponse {
     
     // 등록일시
     private LocalDateTime regDt;
+
+    // 이용권이름
+    private String targetName;
+
+    // 결제대상 id
+    private Long targetId;
+
 }

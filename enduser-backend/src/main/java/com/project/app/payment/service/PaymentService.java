@@ -16,7 +16,11 @@ public class PaymentService {
 
     // 결제 준비
     // PG사 결제 준비 API 호출 및 결제 ID 발급
-    public PaymentResponse prepare(PaymentRequest request) {
+    public PaymentResponse prepare(PaymentRequest request,
+                                   Long targetId,
+                                   String targetName) {
+
+
         // TODO: PG사 결제 준비 API 호출
         PaymentResponse response = new PaymentResponse();
         response.setPaymentId(System.currentTimeMillis());
@@ -26,6 +30,9 @@ public class PaymentService {
         response.setPaymentStatus("PREPARED");
         response.setDescription(request.getDescription());
         response.setPgTransactionId("PG_" + System.currentTimeMillis());
+
+        response.setTargetName(targetName);
+        response.setTargetId(targetId);
         return response;
     }
 

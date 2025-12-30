@@ -41,6 +41,13 @@ public class Payment {
     @Column(name = "upd_dt")
     private LocalDateTime updDt;
 
+    @Column(name = "target_id", nullable = false)
+    private Long targetId;
+
+    @Column(name = "target_name", nullable = false)
+    private String targetName;
+
+
     @PrePersist
     protected void onCreate() {
         this.regDt = LocalDateTime.now();
