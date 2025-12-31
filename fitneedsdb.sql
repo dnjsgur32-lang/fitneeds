@@ -1,3 +1,5 @@
+
+-- 테스트
 USE fitneedsdb;
 SELECT DATABASE();
 SHOW TABLES;
