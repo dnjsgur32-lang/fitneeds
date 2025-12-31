@@ -46,7 +46,10 @@ const AdminMarketPostPage = () => {
           }));
         }
       } catch (err) {
-        alert("게시글 목록 조회 실패: " + (err.response?.data?.message || err.message));
+        alert(
+          "게시글 목록 조회 실패: " +
+            (err.response?.data?.message || err.message)
+        );
       }
     },
     [searchDto]
@@ -66,7 +69,13 @@ const AdminMarketPostPage = () => {
   };
 
   const handleReset = () => {
-    const reset = { sellerId: "", status: "", keyword: "", "paging.page": 1, "paging.size": 10 };
+    const reset = {
+      sellerId: "",
+      status: "",
+      keyword: "",
+      "paging.page": 1,
+      "paging.size": 10,
+    };
     setSearchDto(reset);
     fetchPosts(reset);
   };
@@ -77,8 +86,10 @@ const AdminMarketPostPage = () => {
 
   return (
     <div className="erp-container">
-      <div className="stat-bar"><h2>🛒 이용권 거래 게시글 관리</h2></div>
-      
+      <div className="stat-bar">
+        <h2>🛒 이용권 거래 게시글 관리</h2>
+      </div>
+
       <div className="filter-card">
         <div className="filter-grid">
           <div className="input-group">
@@ -87,7 +98,11 @@ const AdminMarketPostPage = () => {
               type="text"
               value={searchDto.sellerId}
               onChange={(e) =>
-                setSearchDto((prev) => ({ ...prev, sellerId: e.target.value, "paging.page": 1 }))
+                setSearchDto((prev) => ({
+                  ...prev,
+                  sellerId: e.target.value,
+                  "paging.page": 1,
+                }))
               }
             />
           </div>
@@ -96,7 +111,11 @@ const AdminMarketPostPage = () => {
             <select
               value={searchDto.status}
               onChange={(e) =>
-                setSearchDto((prev) => ({ ...prev, status: e.target.value, "paging.page": 1 }))
+                setSearchDto((prev) => ({
+                  ...prev,
+                  status: e.target.value,
+                  "paging.page": 1,
+                }))
               }
             >
               <option value="">전체</option>
@@ -110,7 +129,11 @@ const AdminMarketPostPage = () => {
               type="text"
               value={searchDto.keyword}
               onChange={(e) =>
-                setSearchDto((prev) => ({ ...prev, keyword: e.target.value, "paging.page": 1 }))
+                setSearchDto((prev) => ({
+                  ...prev,
+                  keyword: e.target.value,
+                  "paging.page": 1,
+                }))
               }
             />
           </div>
@@ -128,18 +151,37 @@ const AdminMarketPostPage = () => {
       <div className="table-card">
         <table className="erp-table">
           <thead>
-            <tr><th>ID</th><th>판매자</th><th>종목</th><th>제목</th><th>판매금액</th><th>상태</th><th>관리</th></tr>
+            <tr>
+              <th>ID</th>
+              <th>판매자</th>
+              <th>종목</th>
+              <th>제목</th>
+              <th>판매금액</th>
+              <th>상태</th>
+              <th>관리</th>
+            </tr>
           </thead>
           <tbody>
-            {posts.map(post => (
+            {posts.map((post) => (
               <tr key={post.postId}>
                 <td>{post.postId}</td>
                 <td>{post.sellerId}</td>
                 <td>{post.sportName}</td>
-                <td style={{ textAlign: 'left' }}>{post.title}</td>
+                <td style={{ textAlign: "left" }}>{post.title}</td>
                 <td>{post.saleAmt?.toLocaleString()}원</td>
-                <td><span className={`badge-${post.statusCode}`}>{post.statusCode}</span></td>
-                <td><button className="detail-btn" onClick={() => setSelectedPostId(post.postId)}>상세/수정</button></td>
+                <td>
+                  <span className={`badge-${post.statusCode}`}>
+                    {post.statusCode}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    className="detail-btn"
+                    onClick={() => setSelectedPostId(post.postId)}
+                  >
+                    상세/수정
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -157,15 +199,24 @@ const AdminMarketPostPage = () => {
           </button>
           <button
             className="page-btn"
-            onClick={() => handlePageChange(Math.max(1, pageInfo.currentPage - 1))}
+            onClick={() =>
+              handlePageChange(Math.max(1, pageInfo.currentPage - 1))
+            }
             disabled={pageInfo.currentPage <= 1}
           >
             이전
           </button>
-          <span className="page-info">{pageInfo.currentPage} / {pageInfo.totalPages} (총 {pageInfo.totalElements}건)</span>
+          <span className="page-info">
+            {pageInfo.currentPage} / {pageInfo.totalPages} (총{" "}
+            {pageInfo.totalElements}건)
+          </span>
           <button
             className="page-btn"
-            onClick={() => handlePageChange(Math.min(pageInfo.totalPages, pageInfo.currentPage + 1))}
+            onClick={() =>
+              handlePageChange(
+                Math.min(pageInfo.totalPages, pageInfo.currentPage + 1)
+              )
+            }
             disabled={pageInfo.currentPage >= pageInfo.totalPages}
           >
             다음

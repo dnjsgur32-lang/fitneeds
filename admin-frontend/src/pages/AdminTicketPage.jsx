@@ -23,45 +23,48 @@ const AdminTicketPage = () => {
   const [sports, setSports] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const fetchPasses = useCallback(async (params = searchDto) => {
-    try {
-      console.log("🔍 fetchPasses 함수 호출, 조건:", params);
-      const res = await passApi.getPasses(params);
-      console.log("✅ API 응답 전체:", res);
-      console.log("✅ res.data.content:", res.data.content);
-      console.log("📊 응답 페이징 정보:", {
-        totalElements: res.data.totalElements,
-        totalPages: res.data.totalPages,
-        currentPage: res.data.currentPage,
-        size: res.data.size,
-      });
-
-      // PagedResponse 구조 처리
-      if (res.data && res.data.content && Array.isArray(res.data.content)) {
-        console.log("✅ content 배열 감지, 길이:", res.data.content.length);
-        setPasses(res.data.content);
-        console.log("💾 setPasses 호출됨");
-        setPageInfo({
-          totalElements: res.data.totalElements || 0,
-          totalPages: res.data.totalPages || 0,
-          currentPage: res.data.currentPage || 0,
-          size: res.data.size || 10,
+  const fetchPasses = useCallback(
+    async (params = searchDto) => {
+      try {
+        console.log("🔍 fetchPasses 함수 호출, 조건:", params);
+        const res = await passApi.getPasses(params);
+        console.log("✅ API 응답 전체:", res);
+        console.log("✅ res.data.content:", res.data.content);
+        console.log("📊 응답 페이징 정보:", {
+          totalElements: res.data.totalElements,
+          totalPages: res.data.totalPages,
+          currentPage: res.data.currentPage,
+          size: res.data.size,
         });
-        console.log("💾 setPageInfo 호출됨");
-      } else if (Array.isArray(res.data)) {
-        setPasses(res.data);
-      } else {
-        console.error("❌ 예상치 못한 응답:", res.data);
-        setPasses([]);
+
+        // PagedResponse 구조 처리
+        if (res.data && res.data.content && Array.isArray(res.data.content)) {
+          console.log("✅ content 배열 감지, 길이:", res.data.content.length);
+          setPasses(res.data.content);
+          console.log("💾 setPasses 호출됨");
+          setPageInfo({
+            totalElements: res.data.totalElements || 0,
+            totalPages: res.data.totalPages || 0,
+            currentPage: res.data.currentPage || 0,
+            size: res.data.size || 10,
+          });
+          console.log("💾 setPageInfo 호출됨");
+        } else if (Array.isArray(res.data)) {
+          setPasses(res.data);
+        } else {
+          console.error("❌ 예상치 못한 응답:", res.data);
+          setPasses([]);
+        }
+      } catch (err) {
+        console.error("❌ 목록 조회 실패:", err);
+        alert(
+          "이용권 목록 조회에 실패했습니다: " +
+            (err.response?.data?.message || err.message)
+        );
       }
-    } catch (err) {
-      console.error("❌ 목록 조회 실패:", err);
-      alert(
-        "이용권 목록 조회에 실패했습니다: " +
-          (err.response?.data?.message || err.message)
-      );
-    }
-  }, [searchDto]);
+    },
+    [searchDto]
+  );
 
   // 검색 조건 변경 시 자동 조회 (디바운스)
   useEffect(() => {
@@ -123,8 +126,6 @@ const AdminTicketPage = () => {
       {/* 검색 필터 영역 */}
       <div className="filter-card">
         <div className="filter-grid">
-          
-
           <div className="input-group">
             <label>스포츠 종목</label>
             <select
@@ -185,7 +186,9 @@ const AdminTicketPage = () => {
             <button className="search-btn" onClick={handleSearch}>
               🔍 검색
             </button>
-            <button className="ghost-btn" onClick={handleReset}>↺ 초기화</button>
+            <button className="ghost-btn" onClick={handleReset}>
+              ↺ 초기화
+            </button>
           </div>
         </div>
       </div>
@@ -316,7 +319,11 @@ const StatusBadge = ({ status }) => {
     STOP: { bg: "#feefe3", text: "#d9480f", label: "정지" },
     DELETED: { bg: "#fce8e6", text: "#c92a2a", label: "삭제" },
   };
-  const config = statusConfig[status] || { bg: "#f1f3f5", text: "#495057", label: status };
+  const config = statusConfig[status] || {
+    bg: "#f1f3f5",
+    text: "#495057",
+    label: status,
+  };
   return (
     <span
       style={{

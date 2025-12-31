@@ -124,10 +124,7 @@ const AdminProductPage = () => {
               onChange={(e) =>
                 setSearchDto((prev) => ({
                   ...prev,
-                  useYn:
-                    e.target.value === ""
-                      ? ""
-                      : e.target.value === "true",
+                  useYn: e.target.value === "" ? "" : e.target.value === "true",
                   "paging.page": 1,
                 }))
               }
@@ -156,7 +153,9 @@ const AdminProductPage = () => {
             <button className="search-btn" onClick={handleSearch}>
               🔍 검색
             </button>
-            <button className="ghost-btn" onClick={handleReset}>↺ 초기화</button>
+            <button className="ghost-btn" onClick={handleReset}>
+              ↺ 초기화
+            </button>
           </div>
         </div>
       </div>
@@ -197,7 +196,7 @@ const AdminProductPage = () => {
                   <td>{prod.prodAmt?.toLocaleString()}원</td>
                   <td>{prod.prvCnt}회</td>
                   <td>
-                   <StatusBadge useYn={prod.useYn} />
+                    <StatusBadge useYn={prod.useYn} />
                   </td>
                   <td>{prod.regDt?.substring(0, 10)}</td>
                   <td>
@@ -273,7 +272,7 @@ const AdminProductPage = () => {
 
 const StatusBadge = ({ useYn }) => {
   const config = useYn
-    ? { bg: "#e6f4ea", text: "#1e7e34", label: "판매 중" }    // 활성 상태 (Green)
+    ? { bg: "#e6f4ea", text: "#1e7e34", label: "판매 중" } // 활성 상태 (Green)
     : { bg: "#fce8e6", text: "#c92a2a", label: "판매 중지" }; // 중지 상태 (Red)
 
   return (
@@ -287,7 +286,7 @@ const StatusBadge = ({ useYn }) => {
         color: config.text,
         display: "inline-block",
         minWidth: "60px",
-        textAlign: "center"
+        textAlign: "center",
       }}
     >
       {config.label}
