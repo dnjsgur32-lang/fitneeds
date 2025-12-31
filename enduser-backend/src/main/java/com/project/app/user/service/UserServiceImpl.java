@@ -55,4 +55,10 @@ public class UserServiceImpl implements UserService{
 	public Optional<User> getUserByEmail(String email) {
         return userRepository.getUserByEmail(email);
     }
+
+	@Override
+	public User updateUser(UserRequestDto userRequestDto) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

@@ -6,6 +6,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
+import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.client.RestTemplate;
 
@@ -22,6 +24,8 @@ import com.project.app.user.repository.UserRepository;
  * 제외: @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
  */
 @SpringBootApplication
+@EnableJpaAuditing
+@EnableScheduling
 public class AppApplication {
 
 	// 애플리케이션 실행 메소드
@@ -47,10 +51,12 @@ public class AppApplication {
 		return args -> {
 
 			// 일반 사용자 계정 생성 (아이디: user, 비밀번호: user)
-			//if (!userRepository.existsByUserId("user1"))
-                if (!userRepository.existsByEmail("user1@naver.com")) {
+
+
+			if (!userRepository.existsByUserId("adeaa7d5174c4be78756651b4dd8c361")) {
+
 				User testUser = new User();
-				testUser.setUserId(generator.generateUniqueUserId());
+				testUser.setUserId("adeaa7d5174c4be78756651b4dd8c361");
 				testUser.setEmail("user1@naver.com");
 				testUser.setUserName("User1");
 //										testUser.setUserName("일반");
@@ -66,10 +72,12 @@ public class AppApplication {
 				System.out.println("[테스트 계정 생성] 아이디: user1, 비밀번호: user1");
 			}
 
-			//if (!userRepository.existsByUserId("user2"))
-            if (!userRepository.existsByEmail("user2@naver.com")){
+
+
+			if (!userRepository.existsByUserId("0ef59f5e0bc54abc891236e3a15e3bda")) {
+
 				User testUser = new User();
-				testUser.setUserId(generator.generateUniqueUserId());
+				testUser.setUserId("0ef59f5e0bc54abc891236e3a15e3bda");
 				testUser.setEmail("user2@naver.com");
 				testUser.setUserName("User2");
 //										testUser.setUserName("일반");

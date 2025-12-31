@@ -15,13 +15,15 @@ public class UserRequestDto {
 	private String userName;
 	private String password;
 	private String role;
-	private String cash_point;
-	private String grade_point;
-	private String is_active;
-	private String agree_at;
-	private String phone_number;
-	private String user_id;
-	private String user_nam;
+	
+	//=====포인트 사용X======
+	private String cashPoint;
+	private String gradePoint;
+	//====================
+	
+	private String isActive;
+	private String agreeAt;
+	private String phoneNumber;
 	private boolean success;
 	private String message;
 }
