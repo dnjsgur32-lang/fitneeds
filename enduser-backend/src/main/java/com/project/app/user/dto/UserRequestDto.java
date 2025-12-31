@@ -14,7 +14,16 @@ public class UserRequestDto {
 	private String email;
 	private String userName;
 	private String password;
-	private String auth;
+	private String role;
+	
+	//=====포인트 사용X======
+	private String cashPoint;
+	private String gradePoint;
+	//====================
+	
+	private String isActive;
+	private String agreeAt;
+	private String phoneNumber;
 	private boolean success;
 	private String message;
 }
