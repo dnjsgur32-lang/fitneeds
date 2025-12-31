@@ -5,7 +5,6 @@ import com.project.app.login.dto.LoginRequestDto;
 import com.project.app.login.dto.LoginResponseDto;
 import com.project.app.login.service.LoginService;
 import com.project.app.user.service.UserService;
-import com.project.app.userAdmin.entity.Branch;
 import com.project.app.userAdmin.entity.UserAdmin;
 import com.project.app.userAdmin.service.UserAdminService;
 import lombok.extern.slf4j.Slf4j;
@@ -110,17 +109,8 @@ public class LoginController {
         List<String> roles = new ArrayList<>();
         roles.add(user.getRole()); // USER, ADMIN 등
 
-		// 5. 응답 데이터 구성
-		Map<String, Object> response = new HashMap<>();
-		response.put("token", token); // 클라이언트에서 저장하여 사용할 토큰
-		response.put("user", LoginResponseDto.builder()
-				.userId(user.getUserId())
-				.email(user.getEmail())
-				.userName(user.getUserName())
-				.role(user.getRole())
-				.success(true)
-				.message("로그인 성공")
-				.build());
+        // 4. JWT 토큰 생성 (사용자 아이디와 권한 정보 포함)
+        String token = jwtTokenProvider.createToken(user.getUserId(), roles);
 
         // 5. 응답 데이터 구성
         Map<String, Object> response = new HashMap<>();
@@ -128,7 +118,7 @@ public class LoginController {
         response.put("user", LoginResponseDto.builder()
                 .userId(user.getUserId())
                 .email(user.getEmail())
-                .brchId(user.getBrchId())
+                .brchId(user.getBrchId() != null ? user.getBrchId().getBrchId() : null)
                 .userName(user.getUserName())
                 .role(user.getRole())
                 .success(true)

@@ -50,7 +50,6 @@ public class UserAdmin {
     @Column(name = "agree_at", nullable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private LocalDateTime agreeAt;
 
-    @ColumnDefault("1")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "brch_id", nullable = true)
     private Branch brchId; 
