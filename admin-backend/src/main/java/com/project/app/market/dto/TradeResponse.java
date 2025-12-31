@@ -7,6 +7,7 @@ public record TradeResponse(
         Long tradeId,
         Long postId,
         String postTitle,
+        String sportName,
         String sellerId,
         String buyerId,
         BigDecimal tradeAmt,

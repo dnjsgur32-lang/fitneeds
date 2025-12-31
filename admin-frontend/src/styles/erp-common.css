@@ -341,3 +341,93 @@
   font-weight: 600;
   color: #333;
 }
+/* Status Badge Styles */
+.badge-ON_SALE {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.badge-SOLD_OUT {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.badge-PENDING {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.badge-COMPLETED {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-CANCELED {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.badge-RESERVED {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+.badge-NOSHOW {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #f5c6cb;
+  color: #721c24;
+}
+
+.badge-ACTIVE {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-STOP {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #e2e3e5;
+  color: #383d41;
+}

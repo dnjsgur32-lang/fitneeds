@@ -8,17 +8,14 @@ const AdminLayout = ({ children }) => {
 
   // ✅ 변경점: 경로 간소화
   const menus = [
-    { name: '대시보드', path: '/dashboard' },
-    { name: '회원 관리', path: '/users' },
-    { name: '관리자 관리', path: '/usersAdmin' },
+   
     { name: '예약 관리', path: '/reservations' },
-    { name: '이용권 거래', path: '/trades' },
+    { name: '이용권 거래 관리', path: '/trades' },
     { name: '회원 이용권 관리', path: '/tickets' },
     { name: '이용권 상품 관리', path: '/products' },
-    { name: '센터 관리', path: '/centers' },
-    { name: '커뮤니티 관리', path: '/community' },
-    { name: 'FAQ 관리', path: '/AdminFaqPage' },
-    { name: '공지사항 관리', path: '/notice' },
+    { name: '이용권 거래 게시글 관리', path: '/marketposts' },
+    
+   
     
   ];
 

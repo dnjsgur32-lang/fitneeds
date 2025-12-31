@@ -4,9 +4,10 @@ import './styles/Admin.css';
 // Pages
 import AdminLayout from './components/AdminLayout';
 import AdminTicketPage from './pages/AdminTicketPage';
-import AdminTradePage from './pages/AdminTradePage';
 import AdminProductPage from './pages/AdminProductPage';
 import AdminReservationPage from './pages/AdminReservationPage';
+import AdminMarketPostPage from './pages/AdminMarketPostPage';
+import AdminTradePage from './pages/AdminTradePage';
 
 // 임시 제외: 불러올 때 404 발생하는 페이지들은 라우트에서 제거
 
@@ -44,14 +45,15 @@ function App() {
         {/* 2. 관리자 레이아웃 적용 그룹 */}
         {/* AdminLayout을 공통 부모로 사용합니다. */}
         <Route element={<LayoutWrapper />}>
-          <Route path="/dashboard" element={<div className="p-4">대시보드(준비중)</div>} />
-          <Route path="/centers" element={<div className="p-4">센터관리(준비중)</div>} />
 
           {/* 이미 만드신 페이지들 */}
           <Route path="/reservations" element={<AdminReservationPage />} />
           <Route path="/trades" element={<AdminTradePage />} />
           <Route path="/tickets" element={<AdminTicketPage />} />
           <Route path="/products" element={<AdminProductPage />} />
+          <Route path="/marketposts" element={<AdminMarketPostPage />} />
+          <Route path="/trades" element={<AdminTradePage />} />
+
 
           {/* FAQ / 커뮤니티 / 공지 / 사용자 페이지는 임시 비활성화 */}
 

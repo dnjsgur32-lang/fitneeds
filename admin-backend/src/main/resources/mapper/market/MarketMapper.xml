@@ -36,7 +36,7 @@
         </where>
         ORDER BY p.reg_dt DESC
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET #{paging.getOffset()}
+            LIMIT #{paging.size} OFFSET #{paging.offset}
         </if>
     </select>
 
@@ -68,6 +68,7 @@
         t.trade_id AS tradeId,
         t.post_id AS postId,
         p.title AS postTitle,
+        s.sport_nm AS sportName,
         p.seller_id AS sellerId,
         u.user_id AS buyerId,
         t.trade_amt AS tradeAmt,
@@ -77,6 +78,8 @@
         FROM PASS_TRADE_TRANSACTION t
         INNER JOIN PASS_TRADE_POST p ON t.post_id = p.post_id
         INNER JOIN USERS u ON t.buyer_usr_id = u.user_id
+        INNER JOIN USER_PASS up ON p.user_pass_id = up.user_pass_id
+        INNER JOIN SPORT_TYPE s ON up.sport_id = s.sport_id
         <where>
             <if test="buyerId != null and buyerId != ''">
                 AND u.user_id = #{buyerId}

@@ -76,6 +76,7 @@ public class AdminMarketService {
                 t.getTradeId(),
                 t.getPost().getPostId(),
                 t.getPost().getTitle(),
+            t.getPost().getUserPass().getSport().getSportNm(),
                 t.getPost().getSellerId(),
                 t.getBuyerUser().getUserId(),
                 t.getTradeAmt(),

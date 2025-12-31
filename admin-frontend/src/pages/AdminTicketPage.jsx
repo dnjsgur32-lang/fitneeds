@@ -112,11 +112,9 @@ const AdminTicketPage = () => {
 
   return (
     <div className="erp-container">
-      {/* 상단 통계 바 */}
+      {/* 상단 바 */}
       <div className="stat-bar">
-        <div>
-          전체 이용권: <strong>{passes.length}</strong>
-        </div>
+        <h2>🎟️ 회원 이용권 관리</h2>
         <button className="create-btn" onClick={() => setIsModalOpen(true)}>
           + 수동 등록
         </button>
