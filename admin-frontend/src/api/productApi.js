@@ -4,7 +4,10 @@ import api from './index';
 const productApi = {
     // 1. 상품 목록 조회 (ProductSearchRequest 매핑)
     getProducts: (params) => {
-        return api.get('/pass-products', { params });
+        const filteredParams = Object.fromEntries(
+            Object.entries(params || {}).filter(([, v]) => v !== '' && v !== null && v !== undefined)
+        );
+        return api.get('/pass-products', { params: filteredParams });
     },
 
     // 2. 상품 상세 조회

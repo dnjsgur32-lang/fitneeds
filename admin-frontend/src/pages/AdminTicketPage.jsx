@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import passApi from "../api/passApi";
 import PassCreateModal from "../components/pass/PassCreateModal";
 import PassDetailModal from "../components/pass/PassDetailSection";
-import "../styles/AdminPass.css";
+import "../styles/erp-common.css";
 
 const AdminTicketPage = () => {
   const [selectedPassId, setSelectedPassId] = useState(null);
@@ -17,13 +17,13 @@ const AdminTicketPage = () => {
     username: "",
     sportName: "",
     status: "",
-    page: 1,
-    size: 10,
+    "paging.page": 1,
+    "paging.size": 10,
   });
   const [sports, setSports] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const fetchPasses = async (params = searchDto) => {
+  const fetchPasses = useCallback(async (params = searchDto) => {
     try {
       console.log("🔍 fetchPasses 함수 호출, 조건:", params);
       const res = await passApi.getPasses(params);
@@ -61,32 +61,41 @@ const AdminTicketPage = () => {
           (err.response?.data?.message || err.message)
       );
     }
-  };
+  }, [searchDto]);
+
+  // 검색 조건 변경 시 자동 조회 (디바운스)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchPasses(searchDto);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchDto, fetchPasses]);
 
   const handleSearch = () => {
     console.log("🔍 검색 버튼 클릭");
-    const searchParams = {
-      username: searchDto.username,
-      sportName: searchDto.sportName,
-      status: searchDto.status,
+    const next = { ...searchDto, "paging.page": 1 };
+    setSearchDto(next);
+    fetchPasses(next);
+  };
+
+  const handleReset = () => {
+    const reset = {
+      username: "",
+      sportName: "",
+      status: "",
       "paging.page": 1,
       "paging.size": 10,
     };
-    console.log("📤 검색 파라미터:", searchParams);
-    setSearchDto(searchParams);
-    fetchPasses(searchParams);
+    setSearchDto(reset);
+    fetchPasses(reset);
   };
 
   const handlePageChange = (newPage) => {
     console.log("📄 페이지 변경:", newPage);
-    const newParams = {
-      ...searchDto,
-      page: newPage,
-      size: 10,
-    };
-    console.log("📤 페이지 파라미터:", newParams);
-    setSearchDto(newParams);
-    fetchPasses(newParams);
+    setSearchDto((prev) => ({
+      ...prev,
+      "paging.page": newPage,
+    }));
   };
 
   useEffect(() => {
@@ -99,14 +108,6 @@ const AdminTicketPage = () => {
       }
     };
     loadData();
-    // 초기 로드: 빈 객체로 전체 목록 조회
-    fetchPasses({
-      username: "",
-      sportName: "",
-      status: "",
-      page: 0,
-      size: 10,
-    });
   }, []);
 
   return (
@@ -124,24 +125,18 @@ const AdminTicketPage = () => {
       {/* 검색 필터 영역 */}
       <div className="filter-card">
         <div className="filter-grid">
-          <div className="input-group">
-            <label>회원명</label>
-            <input
-              type="text"
-              placeholder="회원 이름 입력"
-              value={searchDto.username}
-              onChange={(e) =>
-                setSearchDto({ ...searchDto, username: e.target.value })
-              }
-            />
-          </div>
+          
 
           <div className="input-group">
             <label>스포츠 종목</label>
             <select
               value={searchDto.sportName}
               onChange={(e) =>
-                setSearchDto({ ...searchDto, sportName: e.target.value })
+                setSearchDto((prev) => ({
+                  ...prev,
+                  sportName: e.target.value,
+                  "paging.page": 1,
+                }))
               }
             >
               <option value="">전체 종목</option>
@@ -158,7 +153,11 @@ const AdminTicketPage = () => {
             <select
               value={searchDto.status}
               onChange={(e) =>
-                setSearchDto({ ...searchDto, status: e.target.value })
+                setSearchDto((prev) => ({
+                  ...prev,
+                  status: e.target.value,
+                  "paging.page": 1,
+                }))
               }
             >
               <option value="">전체 상태</option>
@@ -168,9 +167,28 @@ const AdminTicketPage = () => {
             </select>
           </div>
 
-          <button className="search-btn" onClick={handleSearch}>
-            🔍 검색
-          </button>
+          <div className="input-group">
+            <label>회원명</label>
+            <input
+              type="text"
+              placeholder="회원 이름 입력"
+              value={searchDto.username}
+              onChange={(e) =>
+                setSearchDto((prev) => ({
+                  ...prev,
+                  username: e.target.value,
+                  "paging.page": 1,
+                }))
+              }
+            />
+          </div>
+
+          <div style={{ display: "flex", gap: "8px", alignItems: "flex-end" }}>
+            <button className="search-btn" onClick={handleSearch}>
+              🔍 검색
+            </button>
+            <button className="ghost-btn" onClick={handleReset}>↺ 초기화</button>
+          </div>
         </div>
       </div>
 
@@ -296,11 +314,11 @@ const AdminTicketPage = () => {
 // 상태 배지 컴포넌트
 const StatusBadge = ({ status }) => {
   const statusConfig = {
-    ACTIVE: { bg: "#e6f4ea", text: "#1e7e34" },
-    STOP: { bg: "#feefe3", text: "#d9480f" },
-    DELETED: { bg: "#fce8e6", text: "#c92a2a" },
+    ACTIVE: { bg: "#e6f4ea", text: "#1e7e34", label: "활성" },
+    STOP: { bg: "#feefe3", text: "#d9480f", label: "정지" },
+    DELETED: { bg: "#fce8e6", text: "#c92a2a", label: "삭제" },
   };
-  const config = statusConfig[status] || { bg: "#f1f3f5", text: "#495057" };
+  const config = statusConfig[status] || { bg: "#f1f3f5", text: "#495057", label: status };
   return (
     <span
       style={{
@@ -312,7 +330,7 @@ const StatusBadge = ({ status }) => {
         color: config.text,
       }}
     >
-      {status}
+      {config.label}
     </span>
   );
 };

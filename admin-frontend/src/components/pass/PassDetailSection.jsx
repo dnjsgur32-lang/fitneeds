@@ -12,7 +12,8 @@ const PassDetailModal = ({ passId, onRefresh, onClose }) => {
       setPass(res.data);
       setEditForm({ rmnCnt: res.data.remainingCount, memo: "" });
     } catch (err) {
-      alert("데이터를 불러오는데 실패했습니다. (500 에러 확인 필요)");
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`데이터 로드 실패: ${msg}`);
       onClose();
     }
   };
@@ -29,7 +30,10 @@ const PassDetailModal = ({ passId, onRefresh, onClose }) => {
       alert("수정 완료!");
       fetchDetail(); // 히스토리 즉시 갱신
       onRefresh();   // 메인 목록 갱신
-    } catch (err) { alert("수정 실패"); }
+    } catch (err) {
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`수정 실패: ${msg}`);
+    }
   };
 
   // 3. 상태 변경 및 회수 (PATCH/DELETE)
@@ -43,7 +47,10 @@ const PassDetailModal = ({ passId, onRefresh, onClose }) => {
       
       fetchDetail(); 
       onRefresh();
-    } catch (err) { alert("처리 실패"); }
+    } catch (err) {
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`작업 실패: ${msg}`);
+    }
   };
 
   if (!pass) return null;
@@ -76,9 +83,9 @@ const PassDetailModal = ({ passId, onRefresh, onClose }) => {
                      onChange={e => setEditForm({...editForm, memo: e.target.value})} />
             </div>
             
-            <div className="button-group">
+            <div className="button-group" style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '10px' }}>
               <button className="update-btn" onClick={handleUpdate}>저장</button>
-              
+
               {/* 상태에 따른 동적 버튼 제어 */}
               {pass.passStatusCode === 'DELETED' ? (
                 <button className="active-btn" onClick={() => handleAction('STATUS', 'ACTIVE')}>복구(활성화)</button>

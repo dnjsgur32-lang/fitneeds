@@ -6,6 +6,7 @@ import AdminLayout from './components/AdminLayout';
 import AdminTicketPage from './pages/AdminTicketPage';
 import AdminTradePage from './pages/AdminTradePage';
 import AdminProductPage from './pages/AdminProductPage';
+import AdminReservationPage from './pages/AdminReservationPage';
 
 // 임시 제외: 불러올 때 404 발생하는 페이지들은 라우트에서 제거
 
@@ -47,6 +48,7 @@ function App() {
           <Route path="/centers" element={<div className="p-4">센터관리(준비중)</div>} />
 
           {/* 이미 만드신 페이지들 */}
+          <Route path="/reservations" element={<AdminReservationPage />} />
           <Route path="/trades" element={<AdminTradePage />} />
           <Route path="/tickets" element={<AdminTicketPage />} />
           <Route path="/products" element={<AdminProductPage />} />

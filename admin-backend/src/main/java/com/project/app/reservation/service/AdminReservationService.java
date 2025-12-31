@@ -1,5 +1,6 @@
 package com.project.app.reservation.service;
 
+import com.project.app.global.dto.PagedResponse;
 import com.project.app.reservation.dto.*;
 import com.project.app.reservation.entity.Reservation;
 import com.project.app.reservation.mapper.ReservationMapper;
@@ -18,6 +19,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -36,8 +39,10 @@ public class AdminReservationService {
     private final UserAdminRepository userAdminRepository;
 
     // 1. 목록 조회 (MyBatis)
-    public List<ReservationResponse> getReservationList(ReservationSearchRequest request) {
-        return reservationMapper.selectReservationList(request);
+    public PagedResponse<ReservationResponse> getReservationList(ReservationSearchRequest request) {
+        List<ReservationResponse> rows = reservationMapper.selectReservationList(request);
+        int total = reservationMapper.countReservationList(request);
+        return PagedResponse.of(rows, total, request.paging());
     }
 
     // 2. 상세 조회 (MyBatis)
@@ -57,6 +62,12 @@ public class AdminReservationService {
 
         UserPass userPass = userPassRepository.findById(request.passId())
                 .orElseThrow(() -> new IllegalArgumentException("이용권을 찾을 수 없습니다."));
+
+        // 이용권 종목과 프로그램 종목 일치 여부 검증
+        validateSportMatch(userPass, schedule);
+
+        // 동일 시간대 중복 예약 체크
+        validateDuplicateReservation(user.getUserId(), schedule);
 
         // 이용권 차감 로직 수행 (Entity Business Logic)
         userPass.deductCount(1);
@@ -103,6 +114,21 @@ public class AdminReservationService {
         reservation.getSchedule().decreaseReservationCount();
     }
 
+    // 6. 예약 상태 변경 (JPA - Dirty Checking)
+    @Transactional
+    public void updateReservationStatus(Long rsvId, ReservationStatusChangeRequest request, String adminId) {
+        Reservation reservation = findById(rsvId);
+        String newStatus = request.sttsCd();
+
+        // 현재 상태가 CANCELED이면 상태 변경 불가
+        if ("CANCELED".equals(reservation.getSttsCd())) {
+            throw new IllegalStateException("취소된 예약은 상태를 변경할 수 없습니다.");
+        }
+
+        // 상태 변경 처리
+        reservation.updateStatus(newStatus, adminId);
+    }
+
     private Reservation findById(Long rsvId) {
         return reservationRepository.findById(rsvId)
                 .orElseThrow(() -> new IllegalArgumentException("예약 정보를 찾을 수 없습니다."));
@@ -124,5 +150,23 @@ public class AdminReservationService {
 
         passLogRepository.save(passLog);
     }
-}
 
+    private void validateSportMatch(UserPass pass, Schedule schedule) {
+        Long passSportId = pass.getSport().getSportId();
+        Long programSportId = schedule.getProgram().getSport().getSportId();
+
+        if (!passSportId.equals(programSportId)) {
+            throw new IllegalArgumentException("선택한 이용권의 종목(" + pass.getSport().getSportNm() +
+                    ")과 수업 종목(" + schedule.getProgram().getSport().getSportNm() + ")이 일치하지 않습니다.");
+        }
+    }
+
+    private void validateDuplicateReservation(String userId, Schedule schedule) {
+        LocalDate startDate = schedule.getStrtDt();
+        LocalTime startTime = schedule.getStrtTm();
+        int duplicateCount = reservationMapper.countDuplicateReservation(userId, startDate, startTime, "RESERVED");
+        if (duplicateCount > 0) {
+            throw new IllegalStateException("해당 시간에 이미 예약된 내역이 있습니다.");
+        }
+    }
+}

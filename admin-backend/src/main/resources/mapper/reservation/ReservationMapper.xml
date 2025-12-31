@@ -36,13 +36,10 @@
             <if test="startDate != null">
                 AND r.rsv_dt &gt;= #{startDate}
             </if>
-            <if test="endDate != null">
-                AND r.rsv_dt &lt;= #{endDate}
-            </if>
         </where>
         ORDER BY r.rsv_dt DESC, r.rsv_time DESC
         <if test="paging != null">
-            LIMIT #{paging.size} OFFSET #{paging.getOffset()}
+            LIMIT #{paging.size} OFFSET #{paging.offset}
         </if>
     </select>
 
@@ -67,9 +64,6 @@
             </if>
             <if test="startDate != null">
                 AND r.rsv_dt &gt;= #{startDate}
-            </if>
-            <if test="endDate != null">
-                AND r.rsv_dt &lt;= #{endDate}
             </if>
         </where>
     </select>
@@ -96,5 +90,15 @@
         WHERE r.rsv_id = #{rsvId}
     </select>
 
+    <select id="countDuplicateReservation"
+            parameterType="map"
+            resultType="int">
+        SELECT COUNT(*)
+        FROM RESERVATION r
+                 INNER JOIN SCHEDULE s ON r.schd_id = s.schd_id
+        WHERE r.usr_id = #{userId}
+          AND s.strt_dt = #{startDate}
+          AND s.strt_tm = #{startTime}
+          AND r.stts_cd = #{status}
+    </select>
 </mapper>
-

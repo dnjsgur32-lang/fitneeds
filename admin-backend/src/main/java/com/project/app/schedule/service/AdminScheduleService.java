@@ -21,10 +21,14 @@ public class AdminScheduleService {
     /**
      * 달력 표시용 - 스케줄이 존재하는 날짜 리스트
      *
+     * @param sportId 종목 ID (null이면 전체, 지정되면 해당 종목만 필터링)
      * @return 중복 없는 날짜 목록
      */
-    public List<LocalDate> getScheduledDates() {
-        return scheduleRepository.findDistinctScheduleDates();
+    public List<LocalDate> getScheduledDates(Long sportId) {
+        if (sportId == null) {
+            return scheduleRepository.findDistinctScheduleDates();
+        }
+        return scheduleRepository.findDistinctScheduleDatesBySportId(sportId);
     }
 
     /**

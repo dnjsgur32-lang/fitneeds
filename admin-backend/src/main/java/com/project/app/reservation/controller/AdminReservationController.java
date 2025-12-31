@@ -1,16 +1,19 @@
 package com.project.app.reservation.controller;
 
 import com.project.app.config.security.SecurityHelper;
+import com.project.app.global.dto.BasePagingRequest;
+import com.project.app.global.dto.PagedResponse;
 import com.project.app.reservation.dto.*;
 import com.project.app.reservation.service.AdminReservationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.time.LocalDate;
 
 @Tag(name = "[관리자] 예약 관리", description = "예약 조회, 등록, 수정, 취소 API")
 @RestController
@@ -23,10 +26,10 @@ public class AdminReservationController {
 
     @Operation(summary = "예약 목록 조회", description = "검색 조건에 따라 예약 목록을 조회합니다.")
     @GetMapping
-    public ResponseEntity<List<ReservationResponse>> getAllReservations(
-            @ModelAttribute ReservationSearchRequest request
+    public ResponseEntity<PagedResponse<ReservationResponse>> getAllReservations(
+            @Valid ReservationSearchRequest request // @ModelAttribute는 생략 가능 (Record 바인딩)
     ) {
-        List<ReservationResponse> list = reservationService.getReservationList(request);
+        PagedResponse<ReservationResponse> list = reservationService.getReservationList(request);
         return ResponseEntity.ok(list);
     }
 
@@ -68,5 +71,15 @@ public class AdminReservationController {
         reservationService.cancelReservation(id, request, adminId);
         return ResponseEntity.ok("예약이 취소되었습니다.");
     }
-}
 
+    @Operation(summary = "예약 상태 변경", description = "예약 상태를 변경합니다. (이용완료, 노쇼 등)")
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<String> updateReservationStatus(
+            @PathVariable Long id,
+            @Valid @RequestBody ReservationStatusChangeRequest request
+    ) {
+        String adminId = securityHelper.getCurrentAdminUserId();
+        reservationService.updateReservationStatus(id, request, adminId);
+        return ResponseEntity.ok("예약 상태가 변경되었습니다.");
+    }
+}

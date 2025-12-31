@@ -21,7 +21,8 @@ const ProductDetailModal = ({ prodId, onClose, onRefresh }) => {
         prvCnt: res.data.prvCnt,
       });
     } catch (err) {
-      alert("상품 정보를 불러오는데 실패했습니다.");
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`상품 정보 로드 실패: ${msg}`);
       onClose();
     }
   };
@@ -39,7 +40,8 @@ const ProductDetailModal = ({ prodId, onClose, onRefresh }) => {
       fetchDetail(); // 상세 정보 갱신
       onRefresh();   // 메인 목록 갱신
     } catch (err) {
-      alert("수정 실패: " + (err.response?.data?.message || "서버 오류"));
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`수정 실패: ${msg}`);
     }
   };
 
@@ -54,7 +56,8 @@ const ProductDetailModal = ({ prodId, onClose, onRefresh }) => {
       fetchDetail();
       onRefresh();
     } catch (err) {
-      alert("상태 변경 실패");
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`상태 변경 실패: ${msg}`);
     }
   };
 
@@ -67,7 +70,8 @@ const ProductDetailModal = ({ prodId, onClose, onRefresh }) => {
       onRefresh();
       onClose();
     } catch (err) {
-      alert("삭제 실패");
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`삭제 실패: ${msg}`);
     }
   };
 
@@ -117,16 +121,16 @@ const ProductDetailModal = ({ prodId, onClose, onRefresh }) => {
               />
             </div>
 
-            <div className="button-group" style={{ marginTop: '20px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <button className="update-btn" onClick={handleUpdate} style={{ flex: 1 }}>정보 저장</button>
+            <div className="button-group" style={{ marginTop: '20px', display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <button className="update-btn" onClick={handleUpdate} style={{ flex: 1, minWidth: '120px' }}>정보 저장</button>
               <button 
                 className={product.useYn ? "stop-btn" : "active-btn"} 
                 onClick={handleStatusToggle}
-                style={{ flex: 1 }}
+                style={{ flex: 1, minWidth: '120px' }}
               >
                 {product.useYn ? "판매 중지" : "판매 시작"}
               </button>
-              <button className="delete-btn" onClick={handleDelete} style={{ width: '100%', marginTop: '5px' }}>상품 영구 삭제</button>
+              <button className="delete-btn" onClick={handleDelete} style={{ width: '100%', marginTop: '6px' }}>상품 영구 삭제</button>
             </div>
           </div>
 

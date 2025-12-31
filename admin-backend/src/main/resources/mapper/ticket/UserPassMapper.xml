@@ -3,12 +3,26 @@
 
 <mapper namespace="com.project.app.ticket.mapper.UserPassMapper">
 
+    <resultMap id="UserPassResponseMap" type="com.project.app.ticket.dto.UserPassResponse">
+        <constructor>
+            <idArg column="passId" javaType="long"/>
+            <arg column="userName" javaType="java.lang.String"/>
+            <arg column="sportId" javaType="long"/>
+            <arg column="sportName" javaType="java.lang.String"/>
+            <arg column="passStatusCode" javaType="java.lang.String"/>
+            <arg column="remainingCount" javaType="int"/>
+            <arg column="regDt" javaType="java.time.LocalDateTime"/>
+            <arg column="lastChgDt" javaType="java.time.LocalDateTime"/>
+        </constructor>
+    </resultMap>
+
     <select id="selectTicketList"
-            parameterType="com.project.app.ticket.dto.UserPassSearchDto"
-            resultType="com.project.app.ticket.dto.UserPassResponse">
+            parameterType="com.project.app.ticket.dto.UserPassSearchRequest"
+            resultMap="UserPassResponseMap">
         SELECT
         up.user_pass_id AS passId,
         u.user_name AS userName,
+        st.sport_id AS sportId,
         st.sport_nm AS sportName,
         up.pass_status_cd AS passStatusCode,
         up.rmn_cnt AS remainingCount,
@@ -18,6 +32,9 @@
         INNER JOIN USERS u ON up.usr_id = u.user_id
         INNER JOIN SPORT_TYPE st ON up.sport_id = st.sport_id
         <where>
+            <if test="userId != null and userId != ''">
+                AND up.usr_id = #{userId}
+            </if>
             <if test="username != null and username != ''">
                 AND u.user_name LIKE CONCAT('%', #{username}, '%')
             </if>
@@ -42,7 +59,7 @@
     </select>
 
     <select id="countTicketList"
-            parameterType="com.project.app.ticket.dto.UserPassSearchDto"
+            parameterType="com.project.app.ticket.dto.UserPassSearchRequest"
             resultType="int">
         SELECT COUNT(*)
         FROM USER_PASS up

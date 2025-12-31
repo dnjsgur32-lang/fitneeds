@@ -3,7 +3,7 @@ import productApi from "../api/productApi";
 import passApi from "../api/passApi"; // 스포츠 목록 조회를 위해 재사용
 import ProductCreateModal from "../components/product/ProductCreateModal";
 import ProductDetailModal from "../components/product/ProductDetailModal";
-import "../styles/AdminPass.css";
+import "../styles/erp-common.css";
 
 const AdminProductPage = () => {
   const [products, setProducts] = useState([]);
@@ -18,8 +18,8 @@ const AdminProductPage = () => {
     sportId: "",
     useYn: "",
     keyword: "",
-    page: 1,
-    size: 10,
+    "paging.page": 1,
+    "paging.size": 10,
   });
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -30,8 +30,6 @@ const AdminProductPage = () => {
     async (params = searchDto) => {
       try {
         const res = await productApi.getProducts(params);
-        
-        // PagedResponse 구조에서 데이터와 페이징 정보 추출
         if (res.data.content) {
           setProducts(res.data.content);
           setPageInfo({
@@ -40,9 +38,6 @@ const AdminProductPage = () => {
             totalElements: res.data.totalElements,
             size: res.data.size,
           });
-        } else {
-          // 배열 응답 처리 (하위 호환)
-          setProducts(Array.isArray(res.data) ? res.data : []);
         }
       } catch (err) {
         console.error("상품 로드 실패:", err);
@@ -51,27 +46,44 @@ const AdminProductPage = () => {
     [searchDto]
   );
 
+  // 검색 조건 변경 시 자동 조회 (디바운스)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchProducts(searchDto);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchDto, fetchProducts]);
+
   // 검색 핸들러
   const handleSearch = () => {
-    const searchParams = {
+    const nextParams = {
       ...searchDto,
-      page: 1,
+      "paging.page": 1,
     };
-    setSearchDto(searchParams);
-    fetchProducts(searchParams);
+    setSearchDto(nextParams);
+    fetchProducts(nextParams);
+  };
+
+  const handleReset = () => {
+    const resetParams = {
+      sportId: "",
+      useYn: "",
+      keyword: "",
+      "paging.page": 1,
+      "paging.size": 10,
+    };
+    setSearchDto(resetParams);
+    fetchProducts(resetParams);
   };
 
   // 페이지 변경 핸들러
   const handlePageChange = (newPage) => {
-    const updatedParams = { ...searchDto, page: newPage };
-    setSearchDto(updatedParams);
-    fetchProducts(updatedParams);
+    setSearchDto((prev) => ({ ...prev, "paging.page": newPage }));
   };
 
   useEffect(() => {
     passApi.getActiveSports().then((res) => setSports(res.data || []));
-    fetchProducts();
-  }, [fetchProducts]);
+  }, []);
 
   return (
     <div className="erp-container">
@@ -88,8 +100,13 @@ const AdminProductPage = () => {
           <div className="input-group">
             <label>종목</label>
             <select
+              value={searchDto.sportId}
               onChange={(e) =>
-                setSearchDto({ ...searchDto, sportId: e.target.value })
+                setSearchDto((prev) => ({
+                  ...prev,
+                  sportId: e.target.value ? Number(e.target.value) : "",
+                  "paging.page": 1,
+                }))
               }
             >
               <option value="">전체</option>
@@ -103,8 +120,16 @@ const AdminProductPage = () => {
           <div className="input-group">
             <label>판매 상태</label>
             <select
+              value={searchDto.useYn === "" ? "" : String(searchDto.useYn)}
               onChange={(e) =>
-                setSearchDto({ ...searchDto, useYn: e.target.value })
+                setSearchDto((prev) => ({
+                  ...prev,
+                  useYn:
+                    e.target.value === ""
+                      ? ""
+                      : e.target.value === "true",
+                  "paging.page": 1,
+                }))
               }
             >
               <option value="">전체</option>
@@ -117,14 +142,22 @@ const AdminProductPage = () => {
             <input
               type="text"
               placeholder="상품명 입력"
+              value={searchDto.keyword}
               onChange={(e) =>
-                setSearchDto({ ...searchDto, keyword: e.target.value })
+                setSearchDto((prev) => ({
+                  ...prev,
+                  keyword: e.target.value,
+                  "paging.page": 1,
+                }))
               }
             />
           </div>
-          <button className="search-btn" onClick={handleSearch}>
-            🔍 조회
-          </button>
+          <div style={{ display: "flex", gap: "8px", alignItems: "flex-end" }}>
+            <button className="search-btn" onClick={handleSearch}>
+              🔍 검색
+            </button>
+            <button className="ghost-btn" onClick={handleReset}>↺ 초기화</button>
+          </div>
         </div>
       </div>
 
@@ -146,7 +179,10 @@ const AdminProductPage = () => {
           <tbody>
             {products.length === 0 ? (
               <tr>
-                <td colSpan="8" style={{ textAlign: "center", padding: "20px" }}>
+                <td
+                  colSpan="8"
+                  style={{ textAlign: "center", padding: "20px" }}
+                >
                   등록된 상품이 없습니다.
                 </td>
               </tr>
@@ -161,9 +197,7 @@ const AdminProductPage = () => {
                   <td>{prod.prodAmt?.toLocaleString()}원</td>
                   <td>{prod.prvCnt}회</td>
                   <td>
-                    <span className={prod.useYn ? "badge-active" : "badge-stop"}>
-                      {prod.useYn ? "판매 중" : "판매 중지"}
-                    </span>
+                   <StatusBadge useYn={prod.useYn} />
                   </td>
                   <td>{prod.regDt?.substring(0, 10)}</td>
                   <td>
@@ -199,8 +233,8 @@ const AdminProductPage = () => {
             이전
           </button>
           <span className="page-info">
-            {pageInfo.currentPage} / {pageInfo.totalPages} 페이지
-            (총 {pageInfo.totalElements}건)
+            {pageInfo.currentPage} / {pageInfo.totalPages} 페이지 (총{" "}
+            {pageInfo.totalElements}건)
           </span>
           <button
             className="page-btn"
@@ -234,6 +268,30 @@ const AdminProductPage = () => {
         />
       )}
     </div>
+  );
+};
+
+const StatusBadge = ({ useYn }) => {
+  const config = useYn
+    ? { bg: "#e6f4ea", text: "#1e7e34", label: "판매 중" }    // 활성 상태 (Green)
+    : { bg: "#fce8e6", text: "#c92a2a", label: "판매 중지" }; // 중지 상태 (Red)
+
+  return (
+    <span
+      style={{
+        padding: "4px 8px",
+        borderRadius: "4px",
+        fontSize: "12px",
+        fontWeight: "bold",
+        backgroundColor: config.bg,
+        color: config.text,
+        display: "inline-block",
+        minWidth: "60px",
+        textAlign: "center"
+      }}
+    >
+      {config.label}
+    </span>
   );
 };
 

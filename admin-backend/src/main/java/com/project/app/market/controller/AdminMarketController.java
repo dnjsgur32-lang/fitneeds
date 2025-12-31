@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 @Tag(name = "[관리자] 이용권 장터 관리", description = "이용권 거래 게시글 및 거래 내역 관리 API")
@@ -25,7 +26,7 @@ public class AdminMarketController {
     @Operation(summary = "게시글 목록 조회", description = "검색 조건에 따라 게시글 목록을 조회합니다.")
     @GetMapping("/posts")
     public ResponseEntity<List<PostResponse>> getPosts(
-            @ModelAttribute PostSearchRequest request
+            @Valid PostSearchRequest request
     ) {
         List<PostResponse> list = adminMarketService.getPostList(request);
         return ResponseEntity.ok(list);
@@ -70,7 +71,7 @@ public class AdminMarketController {
     @Operation(summary = "거래 내역 목록 조회", description = "검색 조건에 따라 거래 내역 목록을 조회합니다.")
     @GetMapping("/trades")
     public ResponseEntity<List<TradeResponse>> getTrades(
-            @ModelAttribute TradeSearchRequest request
+            @Valid TradeSearchRequest request
     ) {
         List<TradeResponse> list = adminMarketService.getTradeList(request);
         return ResponseEntity.ok(list);
@@ -94,4 +95,3 @@ public class AdminMarketController {
         return ResponseEntity.ok("거래 상태가 변경되었습니다.");
     }
 }
-

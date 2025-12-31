@@ -15,8 +15,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @Tag(name = "[관리자] 이용권 상품 관리", description = "이용권 상품 조회, 등록, 수정, 삭제 API")
 @RestController
 @RequiredArgsConstructor
@@ -28,20 +26,8 @@ public class AdminProductController {
     @Operation(summary = "이용권 상품 목록 조회", description = "검색조건(종목, 사용여부, 상품명)에 따라 목록 반환")
     @GetMapping
     public ResponseEntity<PagedResponse<ProductResponse>> getProducts(
-            @RequestParam(required = false) Long sportId,
-            @RequestParam(required = false) Boolean useYn,
-            @RequestParam(required = false) String keyword,
-            @RequestParam(required = false, defaultValue = "1") Integer page,
-            @RequestParam(required = false, defaultValue = "10") Integer size,
-            @RequestParam(required = false) String sortField,
-            @RequestParam(required = false, defaultValue = "DESC") String sortOrder
+            @Valid ProductSearchRequest searchRequest
     ) {
-        // BasePagingRequest 생성
-        BasePagingRequest paging = new BasePagingRequest(page, size, sortField, sortOrder);
-
-        // ProductSearchRequest 생성
-        ProductSearchRequest searchRequest = new ProductSearchRequest(sportId, useYn, keyword, paging);
-
         PagedResponse<ProductResponse> response = productService.getPagedProductList(searchRequest);
         return ResponseEntity.ok(response);
     }

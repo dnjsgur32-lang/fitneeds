@@ -23,10 +23,12 @@ public class AdminScheduleController {
 
     private final AdminScheduleService scheduleService;
 
-    @Operation(summary = "스케줄 존재 날짜 목록", description = "달력에 표시할 스케줄이 있는 날짜 목록을 반환합니다.")
+    @Operation(summary = "스케줄 존재 날짜 목록", description = "달력에 표시할 스케줄이 있는 날짜 목록을 반환합니다. (선택사항: sportId로 특정 종목만 필터링)")
     @GetMapping("/dates")
-    public ResponseEntity<List<LocalDate>> getDates() {
-        return ResponseEntity.ok(scheduleService.getScheduledDates());
+    public ResponseEntity<List<LocalDate>> getDates(
+            @RequestParam(required = false) Long sportId // 종목별 필터링 (선택사항)
+    ) {
+        return ResponseEntity.ok(scheduleService.getScheduledDates(sportId));
     }
 
     @Operation(summary = "특정 날짜의 스케줄 목록", description = "선택한 날짜의 스케줄 목록을 반환합니다. (프로그램명, 강사명 포함)")

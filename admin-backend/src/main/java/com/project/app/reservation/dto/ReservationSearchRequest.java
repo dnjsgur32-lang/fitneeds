@@ -1,6 +1,7 @@
 package com.project.app.reservation.dto;
 
 import com.project.app.global.dto.BasePagingRequest;
+
 import java.time.LocalDate;
 
 public record ReservationSearchRequest(
@@ -8,7 +9,6 @@ public record ReservationSearchRequest(
         String memberName,
         String sttsCd,
         LocalDate startDate,
-        LocalDate endDate,
         BasePagingRequest paging
 ) {
 }

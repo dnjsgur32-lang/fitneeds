@@ -57,7 +57,7 @@ public class SecurityConfig {
                                 // ,"/swagger-resources/**" // Swagger 리소스
                         ).permitAll()
 
-                        .requestMatchers("/api/user-pass/**").hasRole("ADMIN")
+                        .requestMatchers("/api/user-pass/**" ,"/api/reservations/**","/api/pass-products/**").hasRole("ADMIN")
 
                         // 위에 명시되지 않은 모든 요청은 로그인 필요
                         .anyRequest().authenticated())

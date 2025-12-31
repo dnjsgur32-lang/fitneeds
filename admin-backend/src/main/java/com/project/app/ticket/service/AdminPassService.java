@@ -1,6 +1,7 @@
 package com.project.app.ticket.service;
 
 import com.project.app.config.security.SecurityHelper;
+import com.project.app.global.dto.BasePagingRequest;
 import com.project.app.global.dto.PagedResponse;
 import com.project.app.product.dto.SportSearchResponse;
 import com.project.app.product.entity.SportType;
@@ -16,11 +17,13 @@ import com.project.app.user.dto.UserSearchResponse;
 import com.project.app.user.entity.User;
 import com.project.app.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -34,7 +37,7 @@ public class AdminPassService {
     private final PassLogMapper passLogMapper;
     private final SecurityHelper securityHelper;
 
-    public PagedResponse<UserPassResponse> getPassList(UserPassSearchDto searchDto) {
+    public PagedResponse<UserPassResponse> getPassList(UserPassSearchRequest searchDto) {
         // 1. 전체 데이터 개수 조회 (페이징 계산용)
         int total = userPassMapper.countTicketList(searchDto);
 
@@ -52,7 +55,10 @@ public class AdminPassService {
      * @return ACTIVE 상태의 이용권 목록
      */
     public List<UserPassResponse> getUserActivePasses(String userId) {
-        UserPassSearchDto searchDto = new UserPassSearchDto(userId, null, null, "ACTIVE", null);
+        // paging 파라미터에 충분히 큰 사이즈(예: 1000)를 명시적으로 전달합니다.
+        BasePagingRequest allPasses = new BasePagingRequest(1, 1000, null, "DESC");
+        UserPassSearchRequest searchDto = new UserPassSearchRequest(userId, null, null, "ACTIVE", allPasses);
+
         return userPassMapper.selectTicketList(searchDto);
     }
 
@@ -111,6 +117,7 @@ public class AdminPassService {
     @Transactional
     public void updatePassStatus(Long passId, String status) {
         UserPass userPass = findPassById(passId);
+        String oldStatus = userPass.getPassStatusCode();
 
         // 오직 상태만 변경 (횟수 변경 로직 제외)
         userPass.updateStatus(status);
@@ -118,6 +125,8 @@ public class AdminPassService {
         // 로그 기록 (변동 수량은 0으로 기록)
         String memo = String.format("관리자에 의한 상태 변경: %s", status);
         saveHistory(userPass, "STATUS_CHG", 0, memo);
+
+        log.info("이용권 상태 변경 완료: passId={}, {} -> {}", passId, oldStatus, status);
     }
 
     @Transactional

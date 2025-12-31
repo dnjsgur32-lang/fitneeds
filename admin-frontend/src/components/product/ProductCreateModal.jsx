@@ -36,9 +36,8 @@ const ProductCreateModal = ({ sports, onClose, onSuccess }) => {
       onSuccess(); // 목록 새로고침
       onClose();   // 모달 닫기
     } catch (err) {
-      // 에러 발생 시 [object Object] 방지 로직
-      const errorMsg = err.response?.data?.message || err.response?.data || "등록 중 오류가 발생했습니다.";
-      alert(`등록 실패: ${errorMsg}`);
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`등록 실패: ${msg}`);
     }
   };
 

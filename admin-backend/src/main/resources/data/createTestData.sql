@@ -13,10 +13,10 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- ===================================================
 
 -- BRANCH 데이터 (3개)
-INSERT INTO BRANCH (brch_id, brch_nm, addr, oper_yn, reg_dt, upd_dt) VALUES
-(1, 'SUWON', '경기도 수원시', 1, NOW(), NULL),
-(2, 'SEOUL', '서울특별시 강남구', 1, NOW(), NULL),
-(3, 'JEJU', '제주특별자치도', 1, NOW(), NULL);
+INSERT INTO BRANCH (brch_id, brch_nm, addr, oper_yn, reg_dt, upd_dt)
+VALUES (1, 'SUWON', '경기도 수원시', 1, NOW(), NULL),
+       (2, 'SEOUL', '서울특별시 강남구', 1, NOW(), NULL),
+       (3, 'JEJU', '제주특별자치도', 1, NOW(), NULL);
 
 -- SPORT_TYPE 데이터 (10개)
 INSERT INTO SPORT_TYPE (sport_id, sport_nm, sport_memo, use_yn, reg_dt, upd_dt, del_dt)
@@ -32,30 +32,51 @@ VALUES (1, '헬스', '종합 헬스 센터', 1, NOW(), NULL, NULL),
        (10, '댄스', '줌바 및 댄스 레슨', 1, NOW(), NULL, NULL);
 
 -- USERS (일반 회원) 데이터 (10개)
-INSERT INTO USERS (user_id, email, password, user_name, phone_number, role, cash_point, grade_point, agree_at, is_active) VALUES
-('user1', 'user1@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '김철수', '01012345001', 'USER', 100000, 500, NOW(), 1),
-('user2', 'user2@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '이영희', '01012345002', 'USER', 50000, 300, NOW(), 1),
-('user3', 'user3@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '박민준', '01012345003', 'USER', 75000, 400, NOW(), 1),
-('user4', 'user4@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '최수진', '01012345004', 'USER', 200000, 1000, NOW(), 1),
-('user5', 'user5@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '정준호', '01012345005', 'USER', 30000, 200, NOW(), 1),
-('user6', 'user6@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '윤지은', '01012345006', 'USER', 120000, 600, NOW(), 1),
-('user7', 'user7@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '조현철', '01012345007', 'USER', 80000, 450, NOW(), 1),
-('user8', 'user8@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '강미라', '01012345008', 'USER', 150000, 800, NOW(), 1),
-('user9', 'user9@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '송은미', '01012345009', 'USER', 60000, 350, NOW(), 1),
-('user10', 'user10@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '오정혁', '01012345010', 'USER', 90000, 500, NOW(), 1);
+INSERT INTO USERS (user_id, email, password, user_name, phone_number, role, cash_point, grade_point, agree_at,
+                   is_active)
+VALUES ('user1', 'user1@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '김철수',
+        '01012345001', 'USER', 100000, 500, NOW(), 1),
+       ('user2', 'user2@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '이영희',
+        '01012345002', 'USER', 50000, 300, NOW(), 1),
+       ('user3', 'user3@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '박민준',
+        '01012345003', 'USER', 75000, 400, NOW(), 1),
+       ('user4', 'user4@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '최수진',
+        '01012345004', 'USER', 200000, 1000, NOW(), 1),
+       ('user5', 'user5@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '정준호',
+        '01012345005', 'USER', 30000, 200, NOW(), 1),
+       ('user6', 'user6@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '윤지은',
+        '01012345006', 'USER', 120000, 600, NOW(), 1),
+       ('user7', 'user7@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '조현철',
+        '01012345007', 'USER', 80000, 450, NOW(), 1),
+       ('user8', 'user8@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '강미라',
+        '01012345008', 'USER', 150000, 800, NOW(), 1),
+       ('user9', 'user9@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '송은미',
+        '01012345009', 'USER', 60000, 350, NOW(), 1),
+       ('user10', 'user10@example.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '오정혁',
+        '01012345010', 'USER', 90000, 500, NOW(), 1);
 
 -- USERS_ADMIN (관리자) 데이터 (10개)
-INSERT INTO USERS_ADMIN (user_id, email, password, user_name, phone_number, role, agree_at, is_active, brch_id) VALUES
-('admin1', 'admin1@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '관리자1', '01011111001', 'ADMIN', NOW(), 1, 1),
-('admin2', 'admin2@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '관리자2', '01011111002', 'ADMIN', NOW(), 1, 2),
-('admin3', 'admin3@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '관리자3', '01011111003', 'ADMIN', NOW(), 1, 3),
-('admin4', 'admin4@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '트레이너1', '01011111004', 'ADMIN', NOW(), 1, 1),
-('admin5', 'admin5@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '트레이너2', '01011111005', 'ADMIN', NOW(), 1, 2),
-('admin6', 'admin6@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '트레이너3', '01011111006', 'ADMIN', NOW(), 1, 3),
-('admin7', 'admin7@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '접수담당1', '01011111007', 'ADMIN', NOW(), 1, 1),
-('admin8', 'admin8@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '접수담당2', '01011111008', 'ADMIN', NOW(), 1, 2),
-('admin9', 'admin9@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '경영관리1', '01011111009', 'ADMIN', NOW(), 1, 3),
-('admin10', 'admin10@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '경영관리2', '01011111010', 'ADMIN', NOW(), 1, 1);
+INSERT INTO USERS_ADMIN (user_id, email, password, user_name, phone_number, role, agree_at, is_active, brch_id)
+VALUES ('admin1', 'admin1@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '관리자1',
+        '01011111001', 'ADMIN', NOW(), 1, 1),
+       ('admin2', 'admin2@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '관리자2',
+        '01011111002', 'ADMIN', NOW(), 1, 2),
+       ('admin3', 'admin3@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '관리자3',
+        '01011111003', 'ADMIN', NOW(), 1, 3),
+       ('admin4', 'admin4@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '트레이너1',
+        '01011111004', 'ADMIN', NOW(), 1, 1),
+       ('admin5', 'admin5@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '트레이너2',
+        '01011111005', 'ADMIN', NOW(), 1, 2),
+       ('admin6', 'admin6@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '트레이너3',
+        '01011111006', 'ADMIN', NOW(), 1, 3),
+       ('admin7', 'admin7@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '접수담당1',
+        '01011111007', 'ADMIN', NOW(), 1, 1),
+       ('admin8', 'admin8@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '접수담당2',
+        '01011111008', 'ADMIN', NOW(), 1, 2),
+       ('admin9', 'admin9@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '경영관리1',
+        '01011111009', 'ADMIN', NOW(), 1, 3),
+       ('admin10', 'admin10@fitneeds.com', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '경영관리2',
+        '01011111010', 'ADMIN', NOW(), 1, 1);
 
 -- ===================================================
 -- 2단계: 외래키에 종속된 데이터
@@ -101,17 +122,18 @@ VALUES (1, '헬스 기초반', 1, 1, 50000, 100, 1, NOW(), NULL),
        (10, '골프 스윙교정', 9, 3, 100000, 300, 1, NOW(), NULL);
 
 -- SCHEDULE (스케줄/일정) 데이터 (10개)
-INSERT INTO SCHEDULE (schd_id, prog_id, usr_id, brch_id, strt_dt, strt_tm, end_tm, max_nop_cnt, rsv_cnt, stts_cd, reg_dt, upd_dt) VALUES
-(1, 1, 'admin4', 1, CURDATE() + INTERVAL 1 DAY, '10:00:00', '11:00:00', 20, 15, 'OPEN', NOW(), NULL),
-(2, 2, 'admin5', 2, CURDATE() + INTERVAL 1 DAY, '14:00:00', '15:00:00', 15, 12, 'OPEN', NOW(), NULL),
-(3, 3, 'admin4', 1, CURDATE() + INTERVAL 2 DAY, '09:00:00', '10:00:00', 25, 18, 'OPEN', NOW(), NULL),
-(4, 4, 'admin6', 3, CURDATE() + INTERVAL 2 DAY, '16:00:00', '17:00:00', 20, 20, 'FULL', NOW(), NULL),
-(5, 5, 'admin7', 1, CURDATE() + INTERVAL 3 DAY, '15:00:00', '16:00:00', 10, 8, 'OPEN', NOW(), NULL),
-(6, 6, 'admin5', 2, CURDATE() + INTERVAL 3 DAY, '10:00:00', '11:00:00', 12, 10, 'OPEN', NOW(), NULL),
-(7, 7, 'admin6', 3, CURDATE() + INTERVAL 4 DAY, '18:00:00', '19:30:00', 15, 14, 'OPEN', NOW(), NULL),
-(8, 8, 'admin4', 1, CURDATE() + INTERVAL 4 DAY, '11:00:00', '12:00:00', 8, 6, 'OPEN', NOW(), NULL),
-(9, 9, 'admin5', 2, CURDATE() + INTERVAL 5 DAY, '13:00:00', '14:00:00', 20, 17, 'OPEN', NOW(), NULL),
-(10, 10, 'admin6', 3, CURDATE() + INTERVAL 5 DAY, '17:00:00', '18:00:00', 10, 9, 'OPEN', NOW(), NULL);
+INSERT INTO SCHEDULE (schd_id, prog_id, usr_id, brch_id, strt_dt, strt_tm, end_tm, max_nop_cnt, rsv_cnt, stts_cd,
+                      reg_dt, upd_dt)
+VALUES (1, 1, 'admin4', 1, CURDATE() + INTERVAL 1 DAY, '10:00:00', '11:00:00', 20, 15, 'OPEN', NOW(), NULL),
+       (2, 2, 'admin5', 2, CURDATE() + INTERVAL 1 DAY, '14:00:00', '15:00:00', 15, 12, 'OPEN', NOW(), NULL),
+       (3, 3, 'admin4', 1, CURDATE() + INTERVAL 2 DAY, '09:00:00', '10:00:00', 25, 18, 'OPEN', NOW(), NULL),
+       (4, 4, 'admin6', 3, CURDATE() + INTERVAL 2 DAY, '16:00:00', '17:00:00', 20, 20, 'FULL', NOW(), NULL),
+       (5, 5, 'admin7', 1, CURDATE() + INTERVAL 3 DAY, '15:00:00', '16:00:00', 10, 8, 'OPEN', NOW(), NULL),
+       (6, 6, 'admin5', 2, CURDATE() + INTERVAL 3 DAY, '10:00:00', '11:00:00', 12, 10, 'OPEN', NOW(), NULL),
+       (7, 7, 'admin6', 3, CURDATE() + INTERVAL 4 DAY, '18:00:00', '19:30:00', 15, 14, 'OPEN', NOW(), NULL),
+       (8, 8, 'admin4', 1, CURDATE() + INTERVAL 4 DAY, '11:00:00', '12:00:00', 8, 6, 'OPEN', NOW(), NULL),
+       (9, 9, 'admin5', 2, CURDATE() + INTERVAL 5 DAY, '13:00:00', '14:00:00', 20, 17, 'OPEN', NOW(), NULL),
+       (10, 10, 'admin6', 3, CURDATE() + INTERVAL 5 DAY, '17:00:00', '18:00:00', 10, 9, 'OPEN', NOW(), NULL);
 
 -- RESERVATION (예약) 데이터 (10개)
 INSERT INTO RESERVATION (rsv_id, usr_id, schd_id, brch_id, pass_id, rsv_dt, rsv_time, stts_cd, cncl_rsn, upd_id, reg_dt,

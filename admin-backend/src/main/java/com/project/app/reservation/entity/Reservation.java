@@ -82,10 +82,11 @@ public class Reservation {
     }
 
     /**
-     * 예약 상태 업데이트
+     * 예약 상태 변경 (관리자용, updId 포함)
      */
-    public void updateStatus(String status) {
+    public void updateStatus(String status, String updatedBy) {
         this.sttsCd = status;
+        this.updId = updatedBy;
     }
 
     /**

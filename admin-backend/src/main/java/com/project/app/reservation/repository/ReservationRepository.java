@@ -45,10 +45,4 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
      * 사용자의 특정 상태 예약 목록 조회
      */
     List<Reservation> findByUser_UserIdAndSttsCd(String userId, String statusCode);
-
-    /**
-     * 예약 기간으로 예약 목록 조회
-     */
-    List<Reservation> findByRsvDtBetween(LocalDateTime startDate, LocalDateTime endDate);
 }
-

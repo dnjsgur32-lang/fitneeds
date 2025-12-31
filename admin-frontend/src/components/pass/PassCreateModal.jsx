@@ -11,7 +11,10 @@ const PassCreateModal = ({ sports, onClose, onSuccess }) => {
     try {
       const res = await passApi.searchUsers(userKeyword);
       setSearchResults(res.data || []);
-    } catch (err) { alert("회원 조회 실패"); }
+    } catch (err) {
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`회원 검색 실패: ${msg}`);
+    }
   };
 
   const handleSubmit = async () => {
@@ -24,9 +27,8 @@ const PassCreateModal = ({ sports, onClose, onSuccess }) => {
       onSuccess();
       onClose();
     } catch (err) {
-      // 서버에서 던진 에러 메시지(Exception message)를 정확히 출력
-      const errorDetail = err.response?.data?.message || err.response?.data || "서버 오류";
-      alert(`등록 실패: ${errorDetail}`); 
+      const msg = err.response?.data?.message || err.message || "오류가 발생했습니다.";
+      alert(`등록 실패: ${msg}`);
     }
   };
 
