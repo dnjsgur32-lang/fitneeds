@@ -5,6 +5,7 @@ import com.project.app.login.dto.LoginRequestDto;
 import com.project.app.login.dto.LoginResponseDto;
 import com.project.app.login.service.LoginService;
 import com.project.app.user.service.UserService;
+import com.project.app.userAdmin.entity.Branch;
 import com.project.app.userAdmin.entity.UserAdmin;
 import com.project.app.userAdmin.service.UserAdminService;
 import lombok.extern.slf4j.Slf4j;
@@ -78,10 +79,10 @@ public class LoginController {
         // 1. 데이터베이스에서 사용자 조회
 //		User user = userService.getUserByEmail(loginRequestDto.getEmail())
 //				.orElse(null); // 사용자가 없으면 null 반환
-
-        UserAdmin user = userAdminService.getUserByEmailAdmin(loginRequestDto.getEmail())
-                .orElse(null); // 사용자가 없으면 null 반환
-
+		
+		UserAdmin user = userAdminService.getUserByEmail(loginRequestDto.getEmail())
+					.orElse(null); // 사용자가 없으면 null 반환
+		
         if (user == null) {
             log.warn("Login failed: User not found for email {}", loginRequestDto.getEmail());
             // 401 Unauthorized (인증 실패) 또는 400 Bad Request (잘못된 요청)으로 응답
@@ -109,8 +110,17 @@ public class LoginController {
         List<String> roles = new ArrayList<>();
         roles.add(user.getRole()); // USER, ADMIN 등
 
-        // 4. JWT 토큰 생성 (사용자 아이디와 권한 정보 포함)
-        String token = jwtTokenProvider.createToken(user.getUserId(), roles);
+		// 5. 응답 데이터 구성
+		Map<String, Object> response = new HashMap<>();
+		response.put("token", token); // 클라이언트에서 저장하여 사용할 토큰
+		response.put("user", LoginResponseDto.builder()
+				.userId(user.getUserId())
+				.email(user.getEmail())
+				.userName(user.getUserName())
+				.role(user.getRole())
+				.success(true)
+				.message("로그인 성공")
+				.build());
 
         // 5. 응답 데이터 구성
         Map<String, Object> response = new HashMap<>();
