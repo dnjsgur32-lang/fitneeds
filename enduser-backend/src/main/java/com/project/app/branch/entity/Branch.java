@@ -38,6 +38,7 @@ public class Branch {
 	
 	@Column(name = "oper_yn", nullable = false, columnDefinition = "TINYINT(1)")
 	@ColumnDefault("1")
+    @Builder.Default
 	private boolean operYn = true;			// 운영 여부
 
 	

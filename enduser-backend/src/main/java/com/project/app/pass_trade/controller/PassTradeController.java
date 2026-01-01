@@ -31,10 +31,11 @@ public class PassTradeController {
     })
     @PostMapping("/posts")
     public ResponseEntity<PassTradePostResponse> createTradePost(
+            @RequestParam String sellerId,
             @RequestBody PassTradePostCreateRequest request) {
 
         PassTradePostResponse response =
-                passTradeService.createTradePost(request.getSellerId(), request);
+                passTradeService.createTradePost(sellerId, request);
 
         return ResponseEntity.ok(response);
     }
@@ -58,10 +59,11 @@ public class PassTradeController {
     @PostMapping("/posts/{postId}/buy")
     public ResponseEntity<PassTradeTransactionResponse> buyTrade(
             @PathVariable Long postId,
+            @RequestParam String buyerId,
             @RequestBody PassTradeBuyRequest request) {
 
         PassTradeTransactionResponse response =
-                passTradeService.buyTrade(postId, request.getBuyerId(), request);
+                passTradeService.buyTrade(postId, buyerId, request);
 
         return ResponseEntity.ok(response);
     }
