@@ -1,0 +1,38 @@
+/* passtrade */
+.pass-trade-layout {
+  display: flex;
+}
+
+.pass-trade-sidebar {
+  width: 200px;
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-right: 1px solid #dee2e6;
+}
+
+.pass-trade-sidebar nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.pass-trade-sidebar nav ul li {
+  margin-bottom: 10px;
+}
+
+.pass-trade-sidebar nav ul li a {
+  text-decoration: none;
+  color: #007bff;
+  padding: 10px;
+  display: block;
+  border-radius: 4px;
+}
+
+.pass-trade-sidebar nav ul li a.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.pass-trade-main {
+  flex: 1;
+  padding: 20px;
+}

@@ -1,0 +1,26 @@
+/* passtrade */
+.pass-trade-transaction .transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pass-trade-transaction .transaction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+}
+
+.pass-trade-transaction .transaction-type {
+  font-weight: bold;
+}
+
+.pass-trade-transaction .transaction-type.buy {
+  color: green;
+}
+
+.pass-trade-transaction .transaction-type.sell {
+  color: blue;
+}
