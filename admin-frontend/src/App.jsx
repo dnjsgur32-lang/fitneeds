@@ -3,11 +3,11 @@ import './styles/Admin.css';
 
 // Pages
 import AdminLayout from './components/AdminLayout';
-import AdminTicketPage from './pages/AdminTicketPage';
-import AdminProductPage from './pages/AdminProductPage';
-import AdminReservationPage from './pages/AdminReservationPage';
-import AdminMarketPostPage from './pages/AdminMarketPostPage';
-import AdminTradePage from './pages/AdminTradePage';
+import AdminTicketPage from './pages/pass/AdminTicketPage';
+import AdminProductPage from './pages/product/AdminProductPage';
+import AdminReservationPage from './pages/reservation/AdminReservationPage';
+import AdminMarketPostPage from './pages/trade/AdminMarketPostPage';
+import AdminTradePage from './pages/trade/AdminTradePage';
 
 // 임시 제외: 불러올 때 404 발생하는 페이지들은 라우트에서 제거
 

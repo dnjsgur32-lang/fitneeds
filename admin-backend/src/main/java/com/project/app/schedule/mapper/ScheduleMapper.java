@@ -17,5 +17,8 @@ public interface ScheduleMapper {
      * @return 스케줄 응답 목록
      */
     List<ScheduleResponse> selectSchedulesByDate(@Param("date") LocalDate date);
-}
 
+    List<LocalDate> selectDistinctScheduleDates();
+
+    List<LocalDate> selectDistinctScheduleDatesBySportId(@Param("sportId") Long sportId);
+}

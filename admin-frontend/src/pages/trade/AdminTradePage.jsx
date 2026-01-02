@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import marketApi from "../../api/marketApi";
-import MarketTradeDetailModal from "../../components/market/MarketTradeDetailModal";
-import "../styles/erp-common.css";
+import MarketTradeDetailModal from "./MarketTradeDetailModal";
+import "../../styles/erp-common.css";
 
 const AdminTradePage = () => {
   const [trades, setTrades] = useState([]);

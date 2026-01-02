@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import productApi from "../../api/productApi";
 import passApi from "../../api/passApi"; // 스포츠 목록 조회를 위해 재사용
-import ProductCreateModal from "../../components/product/ProductCreateModal";
-import ProductDetailModal from "../../components/product/ProductDetailModal";
-import "../styles/erp-common.css";
+import ProductCreateModal from "./ProductCreateModal";
+import ProductDetailModal from "./ProductDetailModal";
+import "../../styles/erp-common.css";
 
 const AdminProductPage = () => {
   const [products, setProducts] = useState([]);

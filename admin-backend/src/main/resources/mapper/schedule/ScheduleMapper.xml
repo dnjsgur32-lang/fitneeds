@@ -23,6 +23,26 @@
         ORDER BY s.strt_tm ASC
     </select>
 
+    <!-- 모든 스케줄 날짜 조회 -->
+    <select id="selectDistinctScheduleDates"
+            resultType="java.time.LocalDate">
+        SELECT DISTINCT s.strt_dt AS strtDt
+        FROM SCHEDULE s
+        WHERE s.stts_cd != 'CANCEL'
+        ORDER BY s.strt_dt ASC
+    </select>
+
+    <!-- 특정 스포츠에 대한 스케줄 날짜 조회 -->
+    <select id="selectDistinctScheduleDatesBySportId"
+            parameterType="long"
+            resultType="java.time.LocalDate">
+        SELECT DISTINCT s.strt_dt AS strtDt
+        FROM SCHEDULE s
+                 INNER JOIN PROGRAM p ON s.prog_id = p.prog_id
+                 INNER JOIN SPORT sp ON p.sport_id = sp.sport_id
+        WHERE sp.sport_id = #{sportId}
+          AND s.stts_cd != 'CANCEL'
+        ORDER BY s.strt_dt ASC
+    </select>
 
 </mapper>
-

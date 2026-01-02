@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback } from "react";
-import reservationApi from "../api/reservationApi";
-import ReservationCreateModal from "../components/reservation/ReservationCreateModal";
-import ReservationDetailModal from "../components/reservation/ReservationDetailModal";
-import "../styles/erp-common.css";
+import reservationApi from "../../api/reservationApi";
+import ReservationCreateModal from "./ReservationCreateModal";
+import ReservationDetailModal from "./ReservationDetailModal";
+import "../../styles/erp-common.css";
 
 const AdminReservationPage = () => {
   const [reservations, setReservations] = useState([]);

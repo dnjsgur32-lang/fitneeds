@@ -25,44 +25,44 @@ public class AdminMarketController {
 
     @Operation(summary = "게시글 목록 조회", description = "검색 조건에 따라 게시글 목록을 조회합니다.")
     @GetMapping("/posts")
-    public ResponseEntity<List<PostResponse>> getPosts(
+    public ResponseEntity<List<PostResponse>> getTradePosts(
             @Valid PostSearchRequest request
     ) {
-        List<PostResponse> list = adminMarketService.getPostList(request);
+        List<PostResponse> list = adminMarketService.getTradePostList(request);
         return ResponseEntity.ok(list);
     }
 
     @Operation(summary = "게시글 상세 조회", description = "특정 게시글의 상세 정보를 조회합니다.")
     @GetMapping("/posts/{id}")
-    public ResponseEntity<PostResponse> getPost(@PathVariable Long id) {
-        PostResponse response = adminMarketService.getPostDetail(id);
+    public ResponseEntity<PostResponse> getTradePost(@PathVariable Long id) {
+        PostResponse response = adminMarketService.getTradePostDetail(id);
         return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "게시글 수정", description = "게시글 정보를 수정합니다.")
     @PatchMapping("/posts/{id}")
-    public ResponseEntity<String> updatePost(
+    public ResponseEntity<String> updateTradePost(
             @PathVariable Long id,
             @RequestBody PostUpdateRequest request
     ) {
-        adminMarketService.updatePost(id, request);
+        adminMarketService.updateTradePost(id, request);
         return ResponseEntity.ok("게시글이 수정되었습니다.");
     }
 
     @Operation(summary = "게시글 상태 변경", description = "게시글 상태를 변경합니다.")
     @PatchMapping("/posts/{id}/status")
-    public ResponseEntity<String> updatePostStatus(
+    public ResponseEntity<String> updateTradePostStatus(
             @PathVariable Long id,
             @RequestParam String status
     ) {
-        adminMarketService.updatePostStatus(id, status);
+        adminMarketService.updateTradePostStatus(id, status);
         return ResponseEntity.ok("게시글 상태가 변경되었습니다.");
     }
 
     @Operation(summary = "게시글 삭제", description = "게시글을 삭제합니다.")
     @DeleteMapping("/posts/{id}")
-    public ResponseEntity<String> deletePost(@PathVariable Long id) {
-        adminMarketService.deletePost(id);
+    public ResponseEntity<String> deleteTradePost(@PathVariable Long id) {
+        adminMarketService.deleteTradePost(id);
         return ResponseEntity.ok("게시글이 삭제되었습니다.");
     }
 

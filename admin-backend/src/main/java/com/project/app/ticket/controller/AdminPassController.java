@@ -42,7 +42,7 @@ public class AdminPassController {
 
     @Operation(summary = "이용권 상세 조회", description = "관리자가 특정 회원의 이용권을 상세 조회하며, 전체 변동 이력을 함께 반환합니다.")
     @GetMapping("/{id}")
-    public ResponseEntity<UserPassResponse> getPass(@PathVariable Long id) {
+    public ResponseEntity<UserPassResponse> getPassDetail(@PathVariable Long id) {
         UserPassResponse response = userPassService.getPassDetail(id);
         return ResponseEntity.ok(response);
     }
@@ -68,7 +68,7 @@ public class AdminPassController {
 
     @Operation(summary = "이용권 상태 변경", description = "정지(STOP), 활성화(ACTIVE) 등을 수행합니다. 변경 시 이력(History)이 남습니다.")
     @PatchMapping("/{id}/status")
-    public ResponseEntity<String> updateStatus(
+    public ResponseEntity<String> updatePassStatus(
             @PathVariable Long id,
             @RequestParam String status
     ) {

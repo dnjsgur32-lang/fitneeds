@@ -2,7 +2,6 @@ package com.project.app.schedule.service;
 
 import com.project.app.schedule.dto.ScheduleResponse;
 import com.project.app.schedule.mapper.ScheduleMapper;
-import com.project.app.schedule.repository.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,7 +14,6 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class AdminScheduleService {
 
-    private final ScheduleRepository scheduleRepository;
     private final ScheduleMapper scheduleMapper;
 
     /**
@@ -26,9 +24,9 @@ public class AdminScheduleService {
      */
     public List<LocalDate> getScheduledDates(Long sportId) {
         if (sportId == null) {
-            return scheduleRepository.findDistinctScheduleDates();
+            return scheduleMapper.selectDistinctScheduleDates();
         }
-        return scheduleRepository.findDistinctScheduleDatesBySportId(sportId);
+        return scheduleMapper.selectDistinctScheduleDatesBySportId(sportId);
     }
 
     /**
@@ -41,4 +39,3 @@ public class AdminScheduleService {
         return scheduleMapper.selectSchedulesByDate(date);
     }
 }
-

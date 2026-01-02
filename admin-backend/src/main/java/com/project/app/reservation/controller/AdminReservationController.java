@@ -26,7 +26,7 @@ public class AdminReservationController {
 
     @Operation(summary = "예약 목록 조회", description = "검색 조건에 따라 예약 목록을 조회합니다.")
     @GetMapping
-    public ResponseEntity<PagedResponse<ReservationResponse>> getAllReservations(
+    public ResponseEntity<PagedResponse<ReservationResponse>> getReservations(
             @Valid ReservationSearchRequest request // @ModelAttribute는 생략 가능 (Record 바인딩)
     ) {
         PagedResponse<ReservationResponse> list = reservationService.getReservationList(request);

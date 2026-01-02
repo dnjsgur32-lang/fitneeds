@@ -191,8 +191,8 @@ function RegisterModal({ isOpen, onClose }) {
     }
 
     return (
-        <div className="modal-overlay-2">
-            <div className="modal-content">
+        <div className="auth-modal-overlay-2">
+            <div className="auth-modal-content">
                 <button onClick={onClose} className="modal-close-button">X</button>
                 <h2 style={{ marginBottom: '20px', color: 'black' }}>{formTitle}</h2>
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

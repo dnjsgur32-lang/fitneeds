@@ -37,29 +37,29 @@ public class AdminMarketService {
 
     // --- Post Methods ---
 
-    public List<PostResponse> getPostList(PostSearchRequest request) {
+    public List<PostResponse> getTradePostList(PostSearchRequest request) {
         return marketMapper.selectPostList(request);
     }
 
-    public PostResponse getPostDetail(Long id) {
+    public PostResponse getTradePostDetail(Long id) {
         return PostResponse.from(findPostById(id));
     }
 
     @Transactional
-    public void updatePost(Long id, PostUpdateRequest request) {
+    public void updateTradePost(Long id, PostUpdateRequest request) {
         PassTradePost post = findPostById(id);
         post.updateInfo(request.title(), request.content(), request.saleAmt());
     }
 
     @Transactional
-    public void updatePostStatus(Long id, String status) {
+    public void updateTradePostStatus(Long id, String status) {
         PassTradePost post = findPostById(id);
         post.updateStatus(status);
         log.info("게시글 상태 변경: postId={}, status={}", id, status);
     }
 
     @Transactional
-    public void deletePost(Long id) {
+    public void deleteTradePost(Long id) {
         PassTradePost post = findPostById(id);
         post.delete();
     }
