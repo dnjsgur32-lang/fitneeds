@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
-import marketApi from "../api/marketApi";
-import MarketPostDetailModal from "../components/market/MarketPostDetailModal";
+import marketApi from "../../api/marketApi";
+import MarketPostDetailModal from "../../components/market/MarketPostDetailModal";
 import "../styles/erp-common.css";
 
 const AdminMarketPostPage = () => {

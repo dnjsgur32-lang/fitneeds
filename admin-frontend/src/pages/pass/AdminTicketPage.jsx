@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
-import passApi from "../api/passApi";
-import PassCreateModal from "../components/pass/PassCreateModal";
-import PassDetailModal from "../components/pass/PassDetailSection";
+import passApi from "../../api/passApi";
+import PassCreateModal from "../../components/pass/PassCreateModal";
+import PassDetailModal from "../../components/pass/PassDetailSection";
 import "../styles/erp-common.css";
 
 const AdminTicketPage = () => {
