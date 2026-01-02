@@ -39,6 +39,7 @@ import PaymentHistorySection from './PaymentHistorySection';
 import InquirySection from './InquirySection';
 import SearchSection from './SearchSection';
 import ProfileSection from './ProfileSection';
+import MyPassPage from './MyPassPage';
 
 function MyPage() {
   const location = useLocation();
@@ -89,6 +90,9 @@ function MyPage() {
 
   const renderContent = () => {
     switch (activeMenu) {
+      case 'my-pass':
+        return <MyPassPage />;
+
       case 'usage-list':
       case 'usage-history':
         return (

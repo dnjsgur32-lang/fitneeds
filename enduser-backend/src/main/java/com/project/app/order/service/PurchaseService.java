@@ -35,9 +35,26 @@ public class PurchaseService {
      * 같은 userId, sportId가 있는 경우 기존 UserPass의 잔여횟수(rmnCnt)를 증가시키고
      * 없으면 새 UserPass를 생성합니다.
      * initCnt는 구매한 총량을 누적합니다.
+     *
+     * 필드 의미 정리:
+     * - payTypeCode: 결제 유형(예: PASS_PAYMENT, SINGLE_PAYMENT, PASS_TRADE)
+     * - refId(prodId): 결제 대상 참조 ID (이용권결제일 경우 이용권상품ID 등)
+     * - payMethod: 결제 수단(예: CARD, BANK_TRANSFER, VIRTUAL_ACCOUNT)
+     * - sttsCd: 결제 상태(REQUESTED, COMPLETED, CANCELLED)
      */
     @Transactional
     public PurchaseResponseDto purchase(PaymentRequestDto req) {
+        // 요청 검증: 필수 값 체크
+        if (req == null) {
+            throw new IllegalArgumentException("요청 정보가 없습니다.");
+        }
+        if (req.getUserId() == null || req.getUserId().isBlank()) {
+            throw new IllegalArgumentException("userId는 필수입니다.");
+        }
+        if (req.getProdId() == null) {
+            throw new IllegalArgumentException("prodId는 필수입니다.");
+        }
+
         // 사용자, 상품 검증
         User user = userRepository.findByUserId(req.getUserId())
                 .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
@@ -95,7 +112,7 @@ public class PurchaseService {
 
             // initCnt 누적: 기존 initCnt 값이 null이면 0으로 간주
             Long prevInit = userPass.getInitCnt() != null ? userPass.getInitCnt() : 0L;
-            Long newInit = prevInit + (long) addCnt;
+            Long newInit = prevInit + addCnt; // 불필요한 cast 제거
             userPass.setInitCnt(newInit);
 
             userPass.setLstProdId(prod.getProdId());
@@ -121,4 +138,3 @@ public class PurchaseService {
                 .build();
     }
 }
-

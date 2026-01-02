@@ -47,6 +47,13 @@ function SideBar({ activeMenu, onMenuClick }) {
             {isMyExerciseOpen && (
               <ul className="sidebar-submenu">
                 <li 
+                  className={`sidebar-submenu-item ${isMyPageActive && activeMenu === 'my-pass' ? 'active' : ''}`}
+                  onClick={() => handleMenuClick('my-pass')}
+                  style={{ cursor: 'pointer' }}
+                >
+                  내이용권
+                </li>
+                <li 
                   className={`sidebar-submenu-item ${isMyPageActive && activeMenu === 'usage-history' ? 'active' : ''}`}
                   onClick={() => handleMenuClick('usage-history')}
                   style={{ cursor: 'pointer' }}

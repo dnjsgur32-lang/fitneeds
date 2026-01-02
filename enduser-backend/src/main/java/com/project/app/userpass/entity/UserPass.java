@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.ColumnDefault;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import com.project.app.sporttype.entity.SportType;
 import com.project.app.user.entity.User;
@@ -19,6 +20,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
@@ -29,7 +32,8 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "USER_PASS", uniqueConstraints = { @UniqueConstraint(columnNames = { "user_id", "sport_id" }) })
+@Table(name = "USER_PASS", uniqueConstraints = { @UniqueConstraint(columnNames = { "usr_id", "sport_id" }) })
+@jakarta.persistence.EntityListeners(AuditingEntityListener.class)
 public class UserPass {
 
 	@Id
@@ -38,8 +42,8 @@ public class UserPass {
 	private Long userPassId; // 유저 이용권 ID
 
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "user_id", nullable = false)
-	private User user; // 유저 ID
+	@JoinColumn(name = "usr_id", nullable = false)
+	private User user; // 유저 ID (DB 컬럼명 usr_id)
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "sport_id", nullable = false)
@@ -66,6 +70,22 @@ public class UserPass {
 
 	@Column(name = "init_cnt", nullable = false)
 	private Long initCnt; // 초기 구매 수량
+
+	@PrePersist
+	protected void onCreate() {
+		LocalDateTime now = LocalDateTime.now();
+		if (this.regDt == null) {
+			this.regDt = now;
+		}
+		if (this.updDt == null) {
+			this.updDt = now;
+		}
+	}
+
+	@PreUpdate
+	protected void onUpdate() {
+		this.updDt = LocalDateTime.now();
+	}
 
 	/**
 	 * 이용권 잔여 횟수를 1 감소시키고 상태를 업데이트합니다. 엔티티의 비즈니스 로직을 캡슐화합니다.

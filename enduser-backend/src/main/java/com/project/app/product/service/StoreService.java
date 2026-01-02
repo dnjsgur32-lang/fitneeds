@@ -1,4 +1,4 @@
-package com.project.app.product;
+package com.project.app.product.service;
 
 import java.util.List;
 import java.util.stream.Collectors;

@@ -31,8 +31,12 @@ public class OrderService {
         var prod = passProductRepository.findById(req.getProdId())
                 .orElseThrow(() -> new IllegalArgumentException("상품을 찾을 수 없습니다."));
 
-        String ordNo = "ORD-" + UUID.randomUUID().toString();
+        String ordNo = "ORD-" + UUID.randomUUID();
 
+        // payTypeCode: 결제 유형(예: PASS_PAYMENT, SINGLE_PAYMENT, PASS_TRADE)
+        // refId: 결제 대상 참조 ID (예: prodId가 이용권결제시 참조)
+        // payMethod: 결제 수단(예: CARD, BANK_TRANSFER, VIRTUAL_ACCOUNT)
+        // sttsCd: 결제 상태(REQUESTED, COMPLETED, CANCELLED)
         Payment p = Payment.builder()
                 .ordNo(ordNo)
                 .user(user)
@@ -54,4 +58,3 @@ public class OrderService {
                 .build();
     }
 }
-
