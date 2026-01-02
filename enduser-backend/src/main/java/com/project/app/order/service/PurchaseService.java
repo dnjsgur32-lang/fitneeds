@@ -1,0 +1,124 @@
+package com.project.app.order.service;
+
+import java.util.UUID;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.project.app.order.dto.PaymentRequestDto;
+import com.project.app.order.dto.PurchaseResponseDto;
+import com.project.app.payment.entity.Payment;
+import com.project.app.payment.repository.PaymentRepository;
+import com.project.app.product.repository.PassProductRepository;
+import com.project.app.user.entity.User;
+import com.project.app.user.repository.UserRepository;
+import com.project.app.userpass.entity.PassLog;
+import com.project.app.userpass.entity.UserPass;
+import com.project.app.userpass.repository.PassLogRepository;
+import com.project.app.userpass.repository.UserPassRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class PurchaseService {
+
+    private final PaymentRepository paymentRepository;
+    private final UserRepository userRepository;
+    private final PassProductRepository passProductRepository;
+    private final UserPassRepository userPassRepository;
+    private final PassLogRepository passLogRepository;
+
+    /**
+     * PG 연동 없이, 결제 수단을 선택하면 즉시 결제 성공으로 간주하고
+     * Payment 엔티티를 저장한 뒤 이용권을 지급합니다.
+     * 같은 userId, sportId가 있는 경우 기존 UserPass의 잔여횟수(rmnCnt)를 증가시키고
+     * 없으면 새 UserPass를 생성합니다.
+     * initCnt는 구매한 총량을 누적합니다.
+     */
+    @Transactional
+    public PurchaseResponseDto purchase(PaymentRequestDto req) {
+        // 사용자, 상품 검증
+        User user = userRepository.findByUserId(req.getUserId())
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
+
+        var prod = passProductRepository.findById(req.getProdId())
+                .orElseThrow(() -> new IllegalArgumentException("상품을 찾을 수 없습니다."));
+
+        // 결제 생성 (즉시 완료 상태로 처리)
+        String ordNo = "ORD-" + UUID.randomUUID();
+
+        Payment p = Payment.builder()
+                .ordNo(ordNo)
+                .user(user)
+                .payTypeCode(req.getPayTypeCode())
+                .refId(req.getProdId())
+                .payAmt(prod.getProdAmt())
+                .payMethod(req.getPayMethod())
+                .sttsCd("COMPLETED")
+                .pgOrderNo(null)
+                .build();
+
+        p = paymentRepository.save(p);
+
+        // 이용권 지급: 같은 사용자+종목의 기존 이용권 확인
+        Long sportId = prod.getSport().getSportId();
+        UserPass userPass = userPassRepository.findByUser_UserIdAndSportType_SportId(user.getUserId(), sportId)
+                .orElse(null);
+
+        if (userPass == null) {
+            // 새 이용권 생성
+            UserPass np = new UserPass();
+            np.setUser(user);
+            np.setSportType(prod.getSport());
+            np.setPassStatusCd(com.project.app.userpass.entity.PassStatusCd.AVAILABLE);
+            np.setRmnCnt(prod.getPrvCnt());
+            np.setInitCnt(Long.valueOf(prod.getPrvCnt()));
+            np.setLstProdId(prod.getProdId());
+            userPass = userPassRepository.save(np);
+
+            // 로그
+            PassLog log = PassLog.builder()
+                    .userPass(userPass)
+                    .chgTypeCd("PURCHASE")
+                    .chgCnt(prod.getPrvCnt())
+                    .chgRsn("구매에 의한 추가")
+                    .build();
+            passLogRepository.save(log);
+        } else {
+            // 기존 이용권의 잔여 횟수 증가 및 lstProdId, initCnt 누적 업데이트
+            int addCnt = prod.getPrvCnt();
+            // rmnCnt 증가
+            Integer cur = userPass.getRmnCnt();
+            if (cur == null) cur = 0;
+            userPass.setRmnCnt(cur + addCnt);
+
+            // initCnt 누적: 기존 initCnt 값이 null이면 0으로 간주
+            Long prevInit = userPass.getInitCnt() != null ? userPass.getInitCnt() : 0L;
+            Long newInit = prevInit + (long) addCnt;
+            userPass.setInitCnt(newInit);
+
+            userPass.setLstProdId(prod.getProdId());
+            // 상태 가능으로 설정
+            userPass.setPassStatusCd(com.project.app.userpass.entity.PassStatusCd.AVAILABLE);
+            userPass = userPassRepository.save(userPass);
+
+            PassLog log = PassLog.builder()
+                    .userPass(userPass)
+                    .chgTypeCd("PURCHASE")
+                    .chgCnt(addCnt)
+                    .chgRsn("구매에 의한 추가")
+                    .build();
+            passLogRepository.save(log);
+        }
+
+        return PurchaseResponseDto.builder()
+                .payId(p.getPayId())
+                .ordNo(p.getOrdNo())
+                .sttsCd(p.getSttsCd())
+                .payAmt(p.getPayAmt())
+                .userPassId(userPass.getUserPassId())
+                .build();
+    }
+}
+
