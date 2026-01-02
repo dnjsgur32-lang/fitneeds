@@ -111,19 +111,18 @@ public class LoginController {
 
         // 4. JWT 토큰 생성 (사용자 아이디와 권한 정보 포함)
         String token = jwtTokenProvider.createToken(user.getUserId(), roles);
-
-        // 5. 응답 데이터 구성
-        Map<String, Object> response = new HashMap<>();
-        response.put("token", token); // 클라이언트에서 저장하여 사용할 토큰
-        response.put("user", LoginResponseDto.builder()
-                .userId(user.getUserId())
-                .email(user.getEmail())
-                .brchId(user.getBrchId() != null ? user.getBrchId().getBrchId() : null)
-                .userName(user.getUserName())
-                .role(user.getRole())
-                .success(true)
-                .message("로그인 성공")
-                .build());
+		// 5. 응답 데이터 구성
+		Map<String, Object> response = new HashMap<>();
+		response.put("token", token); // 클라이언트에서 저장하여 사용할 토큰
+		response.put("user", LoginResponseDto.builder()
+				.userId(user.getUserId())
+				.email(user.getEmail())
+				.userName(user.getUserName())
+				.role(user.getRole())
+				.brchId(user.getBrchId().getBrchId())
+				.success(true)
+				.message("로그인 성공")
+				.build());
 
         // 6. HTTP 200 OK와 함께 응답 반환
         return ResponseEntity.ok(response);
