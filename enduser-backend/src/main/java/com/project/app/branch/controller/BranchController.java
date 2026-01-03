@@ -18,14 +18,14 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class BranchController {
 
-	private final BranchService branchService;
-	
-	@GetMapping("/getAllBranchesForR")
-	public List<BranchResponseDto> getAllBranchesForR() {
-		List<Branch> branches = branchService.getAllBranches();
-		
-		return branches.stream()
+    private final BranchService branchService;
+
+    @GetMapping("/getAllBranchesForR")
+    public List<BranchResponseDto> getAllBranchesForR() {
+        List<Branch> branches = branchService.getAllBranches();
+
+        return branches.stream()
                 .map(BranchResponseDto::from)
                 .toList();
-	}
+    }
 }
