@@ -1,27 +1,55 @@
 // passtrade
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import api from '../../api';
 import './PassTradeTransaction.css'; // CSS 파일 생성 필요
 
 const PassTradeTransaction = () => {
-  // 더미 데이터
-  const transactions = [
-    { id: 1, type: '구매', item: '헬스 이용권', date: '2023-10-01', amount: 50000 },
-    { id: 2, type: '판매', item: '요가 이용권', date: '2023-10-02', amount: 30000 },
-    { id: 3, type: '구매', item: '필라테스 이용권', date: '2023-10-03', amount: 70000 },
-  ];
+  const { isAuthenticated, userId } = useSelector((state) => state.auth);
+  const [activeTab, setActiveTab] = useState('buy'); // 'buy' or 'sell'
+  const [transactions, setTransactions] = useState([]);
+
+  const fetchTransactions = async (type) => {
+    if (!isAuthenticated) return;
+    try {
+      const endpoint = type === 'buy' ? '/api/pass-trade-transactions/buy' : '/api/pass-trade-transactions/sell';
+      const response = await api.get(`${endpoint}?userId=${userId}`);
+      setTransactions(response.data);
+    } catch (error) {
+      console.error('거래 내역 조회 실패:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchTransactions(activeTab);
+  }, [activeTab, isAuthenticated, userId]);
+
+  const getStatusColor = (status) => {
+    switch (status) {
+      case 'completed': return 'green';
+      case 'pending': return 'yellow';
+      case 'cancelled': return 'red';
+      default: return 'gray';
+    }
+  };
 
   return (
     <div className="pass-trade-transaction">
       <h1>거래 내역</h1>
+      <div className="tabs">
+        <button className={activeTab === 'buy' ? 'active' : ''} onClick={() => setActiveTab('buy')}>구매 내역</button>
+        <button className={activeTab === 'sell' ? 'active' : ''} onClick={() => setActiveTab('sell')}>판매 내역</button>
+      </div>
       <div className="transaction-list">
         {transactions.map((transaction) => (
           <div key={transaction.id} className="transaction-item">
-            <span className={`transaction-type ${transaction.type === '구매' ? 'buy' : 'sell'}`}>
-              {transaction.type}
+            <span className={`transaction-type ${activeTab === 'buy' ? 'buy' : 'sell'}`}>
+              {activeTab === 'buy' ? '구매' : '판매'}
             </span>
             <span>{transaction.item}</span>
             <span>{transaction.date}</span>
             <span>{transaction.amount}원</span>
+            <span className={`status ${getStatusColor(transaction.status)}`}>{transaction.status}</span>
           </div>
         ))}
       </div>

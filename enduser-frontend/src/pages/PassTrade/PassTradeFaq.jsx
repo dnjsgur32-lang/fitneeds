@@ -1,29 +1,51 @@
 // passtrade
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import api from '../../api';
 import './PassTradeFaq.css'; // CSS 파일 생성 필요
 
 const PassTradeFaq = () => {
-  const faqs = [
-    {
-      question: '이용권 거래는 어떻게 하나요?',
-      answer: '거래 게시글을 확인하고, 원하는 이용권을 선택하여 구매할 수 있습니다.'
-    },
-    {
-      question: '거래 취소는 가능한가요?',
-      answer: '거래 완료 후 취소는 불가능합니다. 신중하게 선택해 주세요.'
-    },
-    {
-      question: '환불 정책은 어떻게 되나요?',
-      answer: '이용권 사용 전이라면 환불이 가능합니다. 자세한 사항은 고객센터에 문의하세요.'
-    },
-  ];
+  const [faqs, setFaqs] = useState([]);
+  const [filteredFaqs, setFilteredFaqs] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const fetchFaqs = async () => {
+    try {
+      const response = await api.get('/api/passfaq');
+      setFaqs(response.data);
+      setFilteredFaqs(response.data);
+      // 카테고리 추출
+      const cats = [...new Set(response.data.map(faq => faq.category))];
+      setCategories(cats);
+    } catch (error) {
+      console.error('FAQ 조회 실패:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchFaqs();
+  }, []);
+
+  useEffect(() => {
+    if (selectedCategory === 'all') {
+      setFilteredFaqs(faqs);
+    } else {
+      setFilteredFaqs(faqs.filter(faq => faq.category === selectedCategory));
+    }
+  }, [selectedCategory, faqs]);
 
   return (
     <div className="pass-trade-faq">
       <h1>이용권 FAQ</h1>
+      <div className="category-filter">
+        <button className={selectedCategory === 'all' ? 'active' : ''} onClick={() => setSelectedCategory('all')}>전체</button>
+        {categories.map(cat => (
+          <button key={cat} className={selectedCategory === cat ? 'active' : ''} onClick={() => setSelectedCategory(cat)}>{cat}</button>
+        ))}
+      </div>
       <div className="accordion" id="faqAccordion">
-        {faqs.map((faq, index) => (
-          <div key={index} className="accordion-item">
+        {filteredFaqs.map((faq, index) => (
+          <div key={faq.id} className="accordion-item">
             <h2 className="accordion-header" id={`heading${index}`}>
               <button
                 className="accordion-button"
