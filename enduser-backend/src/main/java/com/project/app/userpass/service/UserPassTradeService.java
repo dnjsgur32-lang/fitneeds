@@ -119,7 +119,7 @@ public class UserPassTradeService {
 
         // initCnt 정책:
         // - 거래는 "추가 횟수" 개념이므로, initCnt를 누적시키는 게 가장 자연스럽고 안전함
-        // - (네 프로젝트가 initCnt를 '최초 구매'로만 쓰려면 이 부분만 팀 규칙에 맞춰 조정)
+        // - ( 프로젝트가 initCnt를 '최초 구매'로만 쓰려면 이 부분만 팀 규칙에 맞춰 조정)
         long currentInit = (buyerPass.getInitCnt() == null) ? 0L : buyerPass.getInitCnt();
         buyerPass.setInitCnt(currentInit + tradeCount);
 
