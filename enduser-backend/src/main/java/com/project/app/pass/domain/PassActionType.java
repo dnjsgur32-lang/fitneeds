@@ -1,31 +1,19 @@
 package com.project.app.pass.domain;
 
+/**
+ * 이용권 로그 액션 타입
+ * userpass / pass 공통 개념
+ * "로그 의미"만 정의하고, 상태 변경 책임은 없음
+ */
 public enum PassActionType {
-    CREATE("CREATE"),
-    USE("USE"),
-    REFUND("REFUND"),
-    EXPIRE("EXPIRE"),
-    SUSPEND("SUSPEND"),
-    ACTIVATE("ACTIVATE"),
-    BUY("BUY"),
-    SELL("SELL"); // 이용권 거래 판매 액션 추가
-    
-    private final String value;
-    
-    PassActionType(String value) {
-        this.value = value;
-    }
-    
-    public String getValue() {
-        return value;
-    }
-    
-    public static PassActionType fromValue(String value) {
-        for (PassActionType actionType : PassActionType.values()) {
-            if (actionType.value.equals(value)) {
-                return actionType;
-            }
-        }
-        throw new IllegalArgumentException("Unknown PassActionType: " + value);
-    }
+
+    CREATE,
+    USE,
+    REFUND,
+    EXPIRE,
+    SUSPEND,
+    ACTIVATE,
+    BUY,
+    SELL;
+
 }
