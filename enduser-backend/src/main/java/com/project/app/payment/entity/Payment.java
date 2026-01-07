@@ -32,46 +32,46 @@ import lombok.NoArgsConstructor;
 @Table(name = "PAYMENT")
 public class Payment {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "pay_id", nullable = false)
-	private Long payId;
-	
-	@Column(name = "ord_no", nullable = false, length = 100)
-	private String ordNo;
-	
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "usr_id", nullable = false)
-	private User user;
-	
-	@Column(name = "pay_type_cd", nullable = false, length = 20)
-	@Enumerated(EnumType.STRING)
-	private PaymentPayTypeCd payTypeCd;
-	
-	@Column(name = "ref_id", nullable = true)
-	private Long refId;
-	
-	@Column(name = "pay_amt", nullable = false, columnDefinition = "DECIMAL(19,4)")
-	private Integer payAmt;
-	
-	@Column(name = "pay_method", nullable = false, length = 20 )
-	@Enumerated(EnumType.STRING)
-	private PaymentPayMethod payMethod;
-	
-	@Column(name = "stts_cd", nullable = false, length = 20)
-	@Enumerated(EnumType.STRING)
-	private PaymentSttsCd sttsCd;
-	
-	@Column(name = "reg_dt", nullable = false)
-	@CreatedDate
-	private LocalDateTime regDt;
-	
-	// --- ordNo 자동 생성 로직 (핵심) ---
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "pay_id", nullable = false)
+    private Long payId;
+
+    @Column(name = "ord_no", nullable = false, length = 100)
+    private String ordNo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usr_id", nullable = false)
+    private User user;
+
+    @Column(name = "pay_type_cd", nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    private PaymentPayTypeCd payTypeCd;
+
+    @Column(name = "ref_id", nullable = true)
+    private Long refId;
+
+    @Column(name = "pay_amt", nullable = false, columnDefinition = "DECIMAL(19,4)")
+    private Integer payAmt;
+
+    @Column(name = "pay_method", nullable = false, length = 20 )
+    @Enumerated(EnumType.STRING)
+    private PaymentPayMethod payMethod;
+
+    @Column(name = "stts_cd", nullable = false, length = 20)
+    @Enumerated(EnumType.STRING)
+    private PaymentSttsCd sttsCd;
+
+    @Column(name = "reg_dt", nullable = false)
+    @CreatedDate
+    private LocalDateTime regDt;
+
+    // --- ordNo 자동 생성 로직 (핵심) ---
     @PrePersist
     public void generateOrderNo() {
         if (this.ordNo == null || this.ordNo.isEmpty()) {
             this.ordNo = "PAYMENT-" + UUID.randomUUID().toString();
         }
     }
-	
+
 }

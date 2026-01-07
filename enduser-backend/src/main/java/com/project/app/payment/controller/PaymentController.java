@@ -23,9 +23,9 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class PaymentController {
 
-	private final PaymentService paymentService;
-	
-	/**
+    private final PaymentService paymentService;
+
+    /**
      * 클라이언트로부터 결제 요청을 받아 결제를 처리합니다.
      *
      * @param requestDto 결제 요청 상세 정보를 담은 DTO
@@ -36,8 +36,8 @@ public class PaymentController {
         Payment processedPayment = paymentService.createAndProcessPayment(requestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(PaymentResponseDto.from(processedPayment));
     }
-    
- // 서비스 계층에서 발생할 수 있는 예외 처리 핸들러
+
+    // 서비스 계층에서 발생할 수 있는 예외 처리 핸들러
     @ExceptionHandler({IllegalArgumentException.class, NoSuchElementException.class, IllegalStateException.class})
     public ResponseEntity<String> handlePaymentExceptions(RuntimeException e) {
         return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST); // 400 Bad Request

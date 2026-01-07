@@ -35,7 +35,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class ScheduleController {
 
-	private final ScheduleService scheduleService;
+    private final ScheduleService scheduleService;
 
 	// 종목 ID를 통한 조회	
 	@GetMapping("/getSchedulesBySportIdForR/{sportId}")
@@ -64,19 +64,19 @@ public class ScheduleController {
 //		return scheduleService.getScheduleBySchdIdForR(schdId);
 //	}
 
-	// 지점 ID를 통한 조회
-	@GetMapping("/getSchedulesByBrchIdForR/{brchId}")
-	public Page<GroupedScheduleResponseDto> getSchedulesByBrchIdForR(@PathVariable("brchId") Long brchId,
-			@RequestParam(value = "searchKeyword", required = false) String searchKeyword,
-			@RequestParam(value = "selectedDate", required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate selectedDate,
-			@PageableDefault(size = 10 /* , sort = "schdId", direction = Sort.Direction.DESC */) Pageable pageable) {
-		// JPQL 내에서 ORDER BY를 직접 지정했으므로, 여기서는 sort를 제거합니다.
+    // 지점 ID를 통한 조회
+    @GetMapping("/getSchedulesByBrchIdForR/{brchId}")
+    public Page<GroupedScheduleResponseDto> getSchedulesByBrchIdForR(@PathVariable("brchId") Long brchId,
+                                                                     @RequestParam(value = "searchKeyword", required = false) String searchKeyword,
+                                                                     @RequestParam(value = "selectedDate", required = false) @DateTimeFormat(iso = ISO.DATE) LocalDate selectedDate,
+                                                                     @PageableDefault(size = 10 /* , sort = "schdId", direction = Sort.Direction.DESC */) Pageable pageable) {
+        // JPQL 내에서 ORDER BY를 직접 지정했으므로, 여기서는 sort를 제거합니다.
 
-		LocalDate currentDate = LocalDate.now();
-		LocalTime currentTime = LocalTime.now();
+        LocalDate currentDate = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
 
-		log.info("API 호출: /getSchedulesByBrchIdForR/{}. brchId={}, searchKeyword={}, pageable={}", brchId,
-				searchKeyword, pageable);
-		return scheduleService.getSchedulesByBrchIdForR(brchId, searchKeyword, currentDate, currentTime, selectedDate, pageable);
-	}
+        log.info("API 호출: /getSchedulesByBrchIdForR/{}. brchId={}, searchKeyword={}, pageable={}", brchId,
+                searchKeyword, pageable);
+        return scheduleService.getSchedulesByBrchIdForR(brchId, searchKeyword, currentDate, currentTime, selectedDate, pageable);
+    }
 }
