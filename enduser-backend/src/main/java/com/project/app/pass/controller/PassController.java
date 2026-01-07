@@ -1,5 +1,6 @@
 package com.project.app.pass.controller;
 
+import com.project.app.userpass.dto.UserPassResponseDto;
 import com.project.app.userpass.entity.UserPass;
 import com.project.app.userpass.service.UserPassService;
 
@@ -37,6 +38,24 @@ public class PassController {
                 userPassService.getUserPassesByUserIdForR(userId)
         );
     }
+
+    @Operation(
+            summary = "내 이용권 목록 조회 (API)",
+            description = "프론트/API용 이용권 목록 조회 (DTO 반환)"
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "이용권 목록 조회 성공"),
+            @ApiResponse(responseCode = "500", description = "서버 오류")
+    })
+    @GetMapping("/api")
+    public ResponseEntity<List<UserPassResponseDto>> getUserPassResponses(
+            @RequestParam String userId
+    ) {
+        return ResponseEntity.ok(
+                userPassService.getUserPassResponses(userId)
+        );
+    }
+
 
     @Operation(summary = "이용권 사용", description = "이용권을 1회 사용하여 잔여 횟수를 차감합니다.")
     @ApiResponses({

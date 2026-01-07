@@ -291,7 +291,7 @@ INSERT INTO sport_type(sport_nm, sport_memo, use_yn, reg_dt, upd_dt)
     VALUES ('수영', '생존 수영부터 다양한 영법까지 수영에 대한 모든 것', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
     
     
-SET @LOGIN_USER_ID = '5ef74ccca1604eae9a0550caf5b355e1';
+SET @LOGIN_USER_ID = 'adb075fd08a5493e85d3c49bd0960da6';
 
 INSERT INTO user_pass
 (
@@ -321,3 +321,26 @@ SELECT user_id FROM users;
 SELECT *
 FROM user_pass
 WHERE user_id = @LOGIN_USER_ID;
+
+SELECT * FROM fitneedsdb.users WHERE user_id = 'adb075fd08a5493e85d3c49bd0960da6';
+
+SHOW CREATE TABLE user_pass;
+
+SELECT *
+FROM user_pass
+WHERE user_id = 'adb075fd08a5493e85d3c49bd0960da6';
+SELECT user_id FROM user_pass;
+
+select user_id
+from users
+where user_id = 'adb075fd08a5493e85d3c49bd0960da6';
+
+select up.*
+from user_pass up
+join users u on up.user_id = u.user_id
+where u.user_id = 'adb075fd08a5493e85d3c49bd0960da6';
+desc users;
+desc user_pass;
+
+SELECT user_pass_id, user_id
+FROM fitneedsdb.user_pass;

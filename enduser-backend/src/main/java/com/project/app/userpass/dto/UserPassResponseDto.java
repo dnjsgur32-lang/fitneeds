@@ -38,6 +38,7 @@ public class UserPassResponseDto {
                 .lstProdId(userPass.getLstProdId())
                 .regDt(userPass.getRegDt())
                 .updDt(userPass.getUpdDt())
+                .initCnt(userPass.getInitCnt()) // 누락 보완
                 .userId(userPass.getUser().getUserId())
                 .userName(userPass.getUser().getUserName())
                 .email(userPass.getUser().getEmail())

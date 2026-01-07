@@ -2,6 +2,7 @@ package com.project.app.userpass.service;
 
 import java.util.List;
 
+import com.project.app.userpass.dto.UserPassResponseDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -93,4 +94,18 @@ public class UserPassService {
 
         return updatedUserPass;
     }
+
+    @Transactional(readOnly = true)
+    public List<UserPassResponseDto> getUserPassResponses(String userId) {
+
+        long count = userPassRepository.countUserPass();
+        System.out.println("🔥 user_pass count = " + count);
+
+        return userPassRepository.findUserPassesWithUserAndSport(userId)
+                .stream()
+                .map(UserPassResponseDto::from)
+                .toList();
+    }
+
+
 }
