@@ -5,21 +5,20 @@ import java.time.LocalDateTime;
 import com.project.app.userpass.entity.PassLog;
 
 import lombok.Builder;
-import lombok.Data;
 
-@Data
 @Builder
-public class PassLogDto {
-    private Long passLogId;
-    private String chgTypeCd;
-    private Integer chgCnt;
-    private String chgRsn;
-    private LocalDateTime regDt;
+public record PassLogDto(
+    Long passLogId,
+    String chgTypeCd,
+    Integer chgCnt,
+    String chgRsn,
+    LocalDateTime regDt
+) {
 
     public static PassLogDto of(PassLog l) {
         return PassLogDto.builder()
                 .passLogId(l.getPassLogId())
-                .chgTypeCd(l.getChgTypeCd())
+                .chgTypeCd(l.getChgTypeCd().name())
                 .chgCnt(l.getChgCnt())
                 .chgRsn(l.getChgRsn())
                 .regDt(l.getRegDt())

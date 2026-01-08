@@ -8,18 +8,17 @@ import com.project.app.userpass.entity.PassLog;
 import com.project.app.userpass.entity.UserPass;
 
 import lombok.Builder;
-import lombok.Data;
 
-@Data
 @Builder
-public class PassDetailDto {
-    private Long userPassId;
-    private String sportNm;
-    private Integer rmnCnt;
-    private String passStatusCd;
-    private LocalDateTime regDt;
-    private LocalDateTime updDt;
-    private List<com.project.app.userpass.dto.PassLogDto> recentLogs;
+public record PassDetailDto(
+    Long userPassId,
+    String sportNm,
+    Integer rmnCnt,
+    String passStatusCd,
+    LocalDateTime regDt,
+    LocalDateTime updDt,
+    List<com.project.app.userpass.dto.PassLogDto> recentLogs
+) {
 
     public static PassDetailDto of(UserPass p, List<PassLog> logs) {
         return PassDetailDto.builder()

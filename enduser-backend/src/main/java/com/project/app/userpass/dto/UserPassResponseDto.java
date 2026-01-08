@@ -5,32 +5,28 @@ import java.time.LocalDateTime;
 import com.project.app.userpass.entity.UserPass;
 
 import lombok.Builder;
-import lombok.Data;
 
-@Data
 @Builder
-public class UserPassResponseDto {
-
-	private Long userPassId;
-	private String passStatusCd;
-	private Integer rmnCnt;
-	private Long lstProdId;
-	private LocalDateTime regDt;
-	private LocalDateTime updDt;
-	private Long initCnt;
-	
-	private String userId;
-	private String userName;
-	private String email;
-	private String phoneNumber;
+public record UserPassResponseDto(
+	Long userPassId,
+	String passStatusCd,
+	Integer rmnCnt,
+	Long lstProdId,
+	LocalDateTime regDt,
+	LocalDateTime updDt,
+	Long initCnt,
+	String userId,
+	String userName,
+	String email,
+	String phoneNumber,
 	// cashPoint, gradePoint 필드는 User 엔티티에서 주석 처리됨
-	// private Integer cashPoint;
-	// private Integer gradePoint;
-	
-	private Long sportId;
-	private String sportNm;
-	private String sportMemo;
-	
+	// Integer cashPoint,
+	// Integer gradePoint,
+	Long sportId,
+	String sportNm,
+	String sportMemo
+) {
+
 	public static UserPassResponseDto from(UserPass userPass) {
 		return UserPassResponseDto.builder()
 				.userPassId(userPass.getUserPassId())

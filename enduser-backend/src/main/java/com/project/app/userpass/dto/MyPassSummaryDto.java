@@ -5,16 +5,15 @@ import java.time.LocalDateTime;
 import com.project.app.userpass.entity.UserPass;
 
 import lombok.Builder;
-import lombok.Data;
 
-@Data
 @Builder
-public class MyPassSummaryDto {
-    private Long userPassId;
-    private String sportNm;
-    private Integer rmnCnt;
-    private String passStatusCd;
-    private LocalDateTime updDt;
+public record MyPassSummaryDto(
+    Long userPassId,
+    String sportNm,
+    Integer rmnCnt,
+    String passStatusCd,
+    LocalDateTime updDt
+) {
 
     public static MyPassSummaryDto of(UserPass p) {
         return MyPassSummaryDto.builder()

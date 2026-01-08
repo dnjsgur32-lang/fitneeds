@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.project.app.userpass.mapper.PassLogMapper">
+
+    <!-- =========================
+         ResultMap
+    ========================= -->
+    <resultMap id="PassLogResultMap" type="com.project.app.userpass.entity.PassLog">
+        <id property="passLogId" column="pass_log_id"/>
+        <result property="chgTypeCd" column="chg_type_cd"/>
+        <result property="chgCnt" column="chg_cnt"/>
+        <result property="chgRsn" column="chg_rsn"/>
+        <result property="regDt" column="reg_dt"/>
+        <association property="userPass" javaType="com.project.app.userpass.entity.UserPass">
+            <id property="userPassId" column="user_pass_id"/>
+        </association>
+        <association property="userAdmin" javaType="com.project.app.admin.entity.UserAdmin">
+            <id property="userId" column="pocs_usr_id"/>
+        </association>
+    </resultMap>
+
+    <!-- =========================
+         최근 5개의 PassLog 조회 (userPassId 기준, 최신순 정렬)
+    ========================= -->
+    <select id="findTop5ByUserPassIdOrderByRegDtDesc"
+            parameterType="Long"
+            resultMap="PassLogResultMap">
+        SELECT
+            pass_log_id,
+            user_pass_id,
+            chg_type_cd,
+            chg_cnt,
+            chg_rsn,
+            pocs_usr_id,
+            reg_dt
+        FROM PASS_LOG
+        WHERE user_pass_id = #{userPassId}
+        ORDER BY reg_dt DESC
+        LIMIT 5
+    </select>
+
+</mapper>
+

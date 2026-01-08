@@ -1,25 +1,23 @@
 package com.project.app.userpass.service;
 
-import java.util.List;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.project.app.userpass.dto.MyPassSummaryDto;
 import com.project.app.userpass.dto.PassDetailDto;
 import com.project.app.userpass.entity.UserPass;
-import com.project.app.userpass.repository.PassLogRepository;
+import com.project.app.userpass.mapper.PassLogMapper;
 import com.project.app.userpass.repository.UserPassRepository;
-
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
 public class MyPassService {
 
     private final UserPassRepository userPassRepository;
-    private final PassLogRepository passLogRepository;
+    private final PassLogMapper passLogMapper;
 
     @Transactional(readOnly = true)
     public List<MyPassSummaryDto> getCurrentPasses(String userId) {
@@ -35,7 +33,7 @@ public class MyPassService {
         UserPass p = userPassRepository.findById(userPassId)
                 .orElseThrow(() -> new IllegalArgumentException("이용권을 찾을 수 없습니다."));
 
-        List<com.project.app.userpass.entity.PassLog> logs = passLogRepository.findTop5ByUserPass_UserPassIdOrderByRegDtDesc(userPassId);
+        List<com.project.app.userpass.entity.PassLog> logs = passLogMapper.findTop5ByUserPassIdOrderByRegDtDesc(userPassId);
         return PassDetailDto.of(p, logs);
     }
 }
