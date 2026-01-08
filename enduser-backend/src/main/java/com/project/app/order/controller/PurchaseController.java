@@ -31,12 +31,12 @@ public class PurchaseController {
                 err.put("error", "요청 바디가 필요합니다.");
                 return ResponseEntity.badRequest().body(err);
             }
-            if (req.getUserId() == null || req.getUserId().isBlank()) {
+            if (req.userId() == null || req.userId().isBlank()) {
                 Map<String, String> err = new HashMap<>();
                 err.put("error", "userId는 필수입니다.");
                 return ResponseEntity.badRequest().body(err);
             }
-            if (req.getProdId() == null) {
+            if (req.prodId() == null) {
                 Map<String, String> err = new HashMap<>();
                 err.put("error", "prodId는 필수입니다.");
                 return ResponseEntity.badRequest().body(err);

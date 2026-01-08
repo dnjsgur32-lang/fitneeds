@@ -1,5 +1,7 @@
 package com.project.app.payment.dto;
 
+import java.math.BigDecimal;
+
 import com.project.app.payment.entity.Payment;
 import com.project.app.payment.entity.PaymentPayMethod;
 import com.project.app.payment.entity.PaymentPayTypeCd;
@@ -17,7 +19,7 @@ public class PaymentResponseDto {
 	private String userId;
 	private PaymentPayTypeCd payTypeCd;
 	private Long refId;
-	private Integer payAmt;
+	private BigDecimal payAmt;
 	private PaymentPayMethod payMethod;
 	private PaymentSttsCd sttsCd;
 	

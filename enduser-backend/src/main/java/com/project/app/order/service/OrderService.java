@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.project.app.order.dto.PaymentRequestDto;
 import com.project.app.order.dto.PaymentResponseDto;
 import com.project.app.payment.entity.Payment;
+import com.project.app.payment.entity.PaymentSttsCd;
 import com.project.app.payment.repository.PaymentRepository;
 import com.project.app.product.repository.PassProductRepository;
 import com.project.app.user.entity.User;
@@ -25,36 +26,36 @@ public class OrderService {
 
     @Transactional
     public PaymentResponseDto createOrder(PaymentRequestDto req) {
-        User user = userRepository.findByUserId(req.getUserId())
+        User user = userRepository.findByUserId(req.userId())
                 .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
 
-        var prod = passProductRepository.findById(req.getProdId())
+        var prod = passProductRepository.findById(req.prodId())
                 .orElseThrow(() -> new IllegalArgumentException("상품을 찾을 수 없습니다."));
 
         String ordNo = "ORD-" + UUID.randomUUID();
 
-        // payTypeCode: 결제 유형(예: PASS_PAYMENT, SINGLE_PAYMENT, PASS_TRADE)
+        // payTypeCd: 결제 유형 (PASS_PURCHASE, SCHEDULE_RESERVATION, PASS_TRADE)
         // refId: 결제 대상 참조 ID (예: prodId가 이용권결제시 참조)
-        // payMethod: 결제 수단(예: CARD, BANK_TRANSFER, VIRTUAL_ACCOUNT)
-        // sttsCd: 결제 상태(REQUESTED, COMPLETED, CANCELLED)
+        // payMethod: 결제 수단 (CARD, REMITTANCE, POINT, PASS)
+        // sttsCd: 결제 상태 (PENDING, PAID, CANCELED, FAILED)
         Payment p = Payment.builder()
                 .ordNo(ordNo)
                 .user(user)
-                .payTypeCode(req.getPayTypeCode())
-                .refId(req.getProdId())
+                .payTypeCd(req.payTypeCd())
+                .refId(req.prodId())
                 .payAmt(prod.getProdAmt())
-                .payMethod(req.getPayMethod())
-                .sttsCd("REQUESTED")
+                .payMethod(req.payMethod())
+                .sttsCd(PaymentSttsCd.PENDING)
                 .pgOrderNo(null)
                 .build();
 
         p = paymentRepository.save(p);
 
-        return PaymentResponseDto.builder()
-                .payId(p.getPayId())
-                .ordNo(p.getOrdNo())
-                .sttsCd(p.getSttsCd())
-                .payAmt(p.getPayAmt())
-                .build();
+        return new PaymentResponseDto(
+                p.getPayId(),
+                p.getOrdNo(),
+                p.getSttsCd(),
+                p.getPayAmt()
+        );
     }
 }

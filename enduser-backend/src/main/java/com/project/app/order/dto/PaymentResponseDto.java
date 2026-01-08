@@ -2,15 +2,16 @@ package com.project.app.order.dto;
 
 import java.math.BigDecimal;
 
-import lombok.Builder;
-import lombok.Data;
+import com.project.app.payment.entity.PaymentSttsCd;
 
-@Data
-@Builder
-public class PaymentResponseDto {
-    private Long payId;
-    private String ordNo;
-    private String sttsCd;
-    private BigDecimal payAmt;
+/**
+ * 주문 결제 응답 DTO (Record 타입)
+ */
+public record PaymentResponseDto(
+    Long payId,
+    String ordNo,
+    PaymentSttsCd sttsCd,
+    BigDecimal payAmt
+) {
 }
 

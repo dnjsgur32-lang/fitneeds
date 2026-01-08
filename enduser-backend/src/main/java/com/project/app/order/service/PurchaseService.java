@@ -8,11 +8,13 @@ import org.springframework.transaction.annotation.Transactional;
 import com.project.app.order.dto.PaymentRequestDto;
 import com.project.app.order.dto.PurchaseResponseDto;
 import com.project.app.payment.entity.Payment;
+import com.project.app.payment.entity.PaymentSttsCd;
 import com.project.app.payment.repository.PaymentRepository;
 import com.project.app.product.repository.PassProductRepository;
 import com.project.app.user.entity.User;
 import com.project.app.user.repository.UserRepository;
 import com.project.app.userpass.entity.PassLog;
+import com.project.app.userpass.entity.PassLogChgTypeCd;
 import com.project.app.userpass.entity.UserPass;
 import com.project.app.userpass.repository.PassLogRepository;
 import com.project.app.userpass.repository.UserPassRepository;
@@ -37,10 +39,10 @@ public class PurchaseService {
      * initCnt는 구매한 총량을 누적합니다.
      *
      * 필드 의미 정리:
-     * - payTypeCode: 결제 유형(예: PASS_PAYMENT, SINGLE_PAYMENT, PASS_TRADE)
+     * - payTypeCd: 결제 유형 (PASS_PURCHASE, SCHEDULE_RESERVATION, PASS_TRADE)
      * - refId(prodId): 결제 대상 참조 ID (이용권결제일 경우 이용권상품ID 등)
-     * - payMethod: 결제 수단(예: CARD, BANK_TRANSFER, VIRTUAL_ACCOUNT)
-     * - sttsCd: 결제 상태(REQUESTED, COMPLETED, CANCELLED)
+     * - payMethod: 결제 수단 (CARD, REMITTANCE, POINT, PASS)
+     * - sttsCd: 결제 상태 (PENDING, PAID, CANCELED, FAILED)
      */
     @Transactional
     public PurchaseResponseDto purchase(PaymentRequestDto req) {
@@ -48,18 +50,18 @@ public class PurchaseService {
         if (req == null) {
             throw new IllegalArgumentException("요청 정보가 없습니다.");
         }
-        if (req.getUserId() == null || req.getUserId().isBlank()) {
+        if (req.userId() == null || req.userId().isBlank()) {
             throw new IllegalArgumentException("userId는 필수입니다.");
         }
-        if (req.getProdId() == null) {
+        if (req.prodId() == null) {
             throw new IllegalArgumentException("prodId는 필수입니다.");
         }
 
         // 사용자, 상품 검증
-        User user = userRepository.findByUserId(req.getUserId())
+        User user = userRepository.findByUserId(req.userId())
                 .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
 
-        var prod = passProductRepository.findById(req.getProdId())
+        var prod = passProductRepository.findById(req.prodId())
                 .orElseThrow(() -> new IllegalArgumentException("상품을 찾을 수 없습니다."));
 
         // 결제 생성 (즉시 완료 상태로 처리)
@@ -68,11 +70,11 @@ public class PurchaseService {
         Payment p = Payment.builder()
                 .ordNo(ordNo)
                 .user(user)
-                .payTypeCode(req.getPayTypeCode())
-                .refId(req.getProdId())
+                .payTypeCd(req.payTypeCd())
+                .refId(req.prodId())
                 .payAmt(prod.getProdAmt())
-                .payMethod(req.getPayMethod())
-                .sttsCd("COMPLETED")
+                .payMethod(req.payMethod())
+                .sttsCd(PaymentSttsCd.PAID)
                 .pgOrderNo(null)
                 .build();
 
@@ -97,7 +99,7 @@ public class PurchaseService {
             // 로그
             PassLog log = PassLog.builder()
                     .userPass(userPass)
-                    .chgTypeCd("PURCHASE")
+                    .chgTypeCd(PassLogChgTypeCd.PURCHASE)
                     .chgCnt(prod.getPrvCnt())
                     .chgRsn("구매에 의한 추가")
                     .build();
@@ -122,19 +124,19 @@ public class PurchaseService {
 
             PassLog log = PassLog.builder()
                     .userPass(userPass)
-                    .chgTypeCd("PURCHASE")
+                    .chgTypeCd(PassLogChgTypeCd.PURCHASE)
                     .chgCnt(addCnt)
                     .chgRsn("구매에 의한 추가")
                     .build();
             passLogRepository.save(log);
         }
 
-        return PurchaseResponseDto.builder()
-                .payId(p.getPayId())
-                .ordNo(p.getOrdNo())
-                .sttsCd(p.getSttsCd())
-                .payAmt(p.getPayAmt())
-                .userPassId(userPass.getUserPassId())
-                .build();
+        return new PurchaseResponseDto(
+                p.getPayId(),
+                p.getOrdNo(),
+                p.getSttsCd(),
+                p.getPayAmt(),
+                userPass.getUserPassId()
+        );
     }
 }
