@@ -15,58 +15,70 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "PAYMENT")
+@Table(name = "PAYMENT", indexes = {
+		@Index(name = "idx_payment_user_stts", columnList = "user_id, stts_cd"),
+		@Index(name = "idx_payment_pay_type_ref", columnList = "pay_type_cd, ref_id")
+})
 public class Payment {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "pay_id", nullable = false)
-    private Long payId;
-
-    @Column(name = "ord_no", nullable = false, length = 100)
-    private String ordNo;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usr_id", nullable = false)
-    private User user;
-
-    @Column(name = "pay_type_cd", nullable = false, length = 20)
-    @Enumerated(EnumType.STRING)
-    private PaymentPayTypeCd payTypeCd;
-
-    @Column(name = "ref_id", nullable = true)
-    private Long refId;
-
-    @Column(name = "pay_amt", nullable = false, columnDefinition = "DECIMAL(19,4)")
-    private Integer payAmt;
-
-    @Column(name = "pay_method", nullable = false, length = 20 )
-    @Enumerated(EnumType.STRING)
-    private PaymentPayMethod payMethod;
-
-    @Column(name = "stts_cd", nullable = false, length = 20)
-    @Enumerated(EnumType.STRING)
-    private PaymentSttsCd sttsCd;
-
-    @Column(name = "reg_dt", nullable = false)
-    @CreatedDate
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "pay_id", nullable = false)
+	private Long payId;
+	
+	@Column(name = "ord_no", nullable = false, length = 100, unique = true)
+	private String ordNo;
+	
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "user_id", nullable = false)
+	private User user;
+	
+	@Column(name = "pay_type_cd", nullable = false, length = 20)
+	@Enumerated(EnumType.STRING)
+	private PaymentPayTypeCd payTypeCd;
+	
+	@Column(name = "ref_id", nullable = true)
+	private Long refId;
+	
+	@Column(name = "pay_amt", nullable = false, columnDefinition = "DECIMAL(19,4)")
+	private Integer payAmt;
+	
+	@Column(name = "pay_method", nullable = false, length = 20 )
+	@Enumerated(EnumType.STRING)
+	private PaymentPayMethod payMethod;
+	
+	@Column(name = "stts_cd", nullable = false, length = 20)
+	@Enumerated(EnumType.STRING)
+	private PaymentSttsCd sttsCd;
+	
+	@CreatedDate
+    @Column(name = "REG_DT", updatable = false)
     private LocalDateTime regDt;
-
-    // --- ordNo 자동 생성 로직 (핵심) ---
+	
+	@Column(name = "target_id", nullable = false)
+	private Long targetId;
+	
+	@Column(name = "target_name", nullable = false, length = 100)
+	private String targetName;
+	
+	// --- ordNo 자동 생성 로직 (핵심) ---
     @PrePersist
     public void generateOrderNo() {
         if (this.ordNo == null || this.ordNo.isEmpty()) {
