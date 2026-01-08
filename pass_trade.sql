@@ -2,6 +2,7 @@
 
 SHOW CREATE TABLE user_pass;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 SHOW CREATE TABLE users;
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -16,6 +17,8 @@ DROP TABLE IF EXISTS `USERs`;                        -- USER 테이블 삭제
 
 CREATE TABLE `USERs` (
 =======
+=======
+>>>>>>> Stashed changes
 
 SET FOREIGN_KEY_CHECKS = 0;
 SET FOREIGN_KEY_CHECKS = 1;
@@ -25,6 +28,9 @@ SET FOREIGN_KEY_CHECKS = 1;
 DROP TABLE IF EXISTS `USER`;                        -- USER 테이블 삭제
 
 CREATE TABLE `USER` (
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
   user_id      VARCHAR(50)  NOT NULL COMMENT 'PK, 사용자 고유 ID (UUID 등)',                 -- 사용자 ID
   user_name    VARCHAR(100) NOT NULL COMMENT '사용자 이름 (한글/영문 고려)',                  -- 사용자명
@@ -43,7 +49,12 @@ DEFAULT CHARSET=utf8mb4
 COMMENT='사용자';
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+ALTER TABLE `USER`
+MODIFY COLUMN user_id VARCHAR(255) NOT NULL COMMENT 'PK, 사용자 고유 ID (UUID 등)';
+>>>>>>> Stashed changes
 =======
 ALTER TABLE `USER`
 MODIFY COLUMN user_id VARCHAR(255) NOT NULL COMMENT 'PK, 사용자 고유 ID (UUID 등)';
@@ -128,7 +139,11 @@ CREATE TABLE user_pass (
   KEY idx_userpass_sport (sport_id),
   CONSTRAINT fk_userpass_user
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     FOREIGN KEY (user_id) REFERENCES `USERs` (user_id),
+=======
+    FOREIGN KEY (user_id) REFERENCES `USER` (user_id),
+>>>>>>> Stashed changes
 =======
     FOREIGN KEY (user_id) REFERENCES `USER` (user_id),
 >>>>>>> Stashed changes
@@ -288,8 +303,11 @@ COMMENT='즐겨찾기';
 
 SET FOREIGN_KEY_CHECKS = 1;                         -- FK 체크 복구
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
 =======
+=======
+>>>>>>> Stashed changes
 지금 위에가 내 sql 인데 팀장한테 오더가 옴
 본인이 맡은 DB에 대해 다른 사람들도 테스트할 수 있도록 DDL sql과 샘플 데이터 INSERT를 포함한 코드를 모두 등록해주세요.
 
@@ -299,6 +317,9 @@ SET FOREIGN_KEY_CHECKS = 1;                         -- FK 체크 복구
 파일명
 테이블이름.sql
 테이블이 너무 많다면, 기능이름.sql로 만들고 관련 테이블 DDL 모두 포함
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 -- 운동 종목 테이블 생성 쿼리
 CREATE TABLE IF NOT EXISTS sport_type (
@@ -313,9 +334,13 @@ CREATE TABLE IF NOT EXISTS sport_type (
     INDEX idx_sport_type_useyn (use_yn),
     INDEX idx_sport_type_sportnm (sport_nm)
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=UTF8MB4_GENERAL_CI;
 
 
+=======
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+>>>>>>> Stashed changes
 =======
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 >>>>>>> Stashed changes
@@ -326,6 +351,7 @@ INSERT INTO sport_type(sport_nm, sport_memo, use_yn, reg_dt, upd_dt)
     VALUES ('요가', '몸과 마음을 이완하는 운동입니다.', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 INSERT INTO sport_type(sport_nm, sport_memo, use_yn, reg_dt, upd_dt)
     VALUES ('수영', '생존 수영부터 다양한 영법까지 수영에 대한 모든 것', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
     
     
@@ -382,5 +408,7 @@ desc user_pass;
 
 SELECT user_pass_id, user_id
 FROM fitneedsdb.user_pass;
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
