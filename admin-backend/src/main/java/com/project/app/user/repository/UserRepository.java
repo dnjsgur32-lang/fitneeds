@@ -14,9 +14,6 @@ public interface UserRepository extends JpaRepository<User, String> {
     boolean existsByEmail(String email);
 
     Optional<User> findByUserId(String userId);
-
-    Optional<User> getUserByEmailAndRole(String email, String role);
-
     Optional<User> getUserByEmail(String email);
 
     // 사용자 검색용 (이름 또는 ID로 검색)

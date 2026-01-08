@@ -24,8 +24,8 @@ import com.project.app.user.repository.UserRepository;
  * 제외: @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
  */
 @SpringBootApplication
-@EnableJpaAuditing
 @EnableScheduling
+@EnableJpaAuditing
 public class AppApplication {
 
 	// 애플리케이션 실행 메소드
@@ -36,7 +36,7 @@ public class AppApplication {
 	/**
 	 * RestTemplate Bean 등록 외부 API를 호출할 때 사용하는 HTTP 클라이언트 도구
 	 */
-	@Bean
+//	@Bean
 	public RestTemplate restTemplate() {
 		return new RestTemplate();
 	}

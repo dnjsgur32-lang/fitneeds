@@ -3,13 +3,16 @@ import './styles/Admin.css';
 
 // Pages
 import AdminLayout from './components/AdminLayout';
-import AdminTicketPage from './pages/pass/AdminTicketPage';
-import AdminProductPage from './pages/product/AdminProductPage';
-import AdminReservationPage from './pages/reservation/AdminReservationPage';
-import AdminMarketPostPage from './pages/trade/AdminMarketPostPage';
-import AdminTradePage from './pages/trade/AdminTradePage';
-
-// 임시 제외: 불러올 때 404 발생하는 페이지들은 라우트에서 제거
+import AdminTicketPage from './pages/AdminTicketPage';
+import AdminReservationPage from './pages/AdminReservationPage';
+import AdminTradePage from './pages/AdminTradePage';
+import AdminFaqPage from './pages/FAQ/AdminFaqPage';
+import AdminCommunityPage from './pages/Community/AdminCommunityPage';
+import AdminCommunityDetailPage from './pages/Community/AdminCommunityDetail';
+import AdminNoticePage from './pages/Notice/AdminNoticePage';
+import UserPage from './pages/Users/UsersPage';
+import UsersAdminPage from './pages/UsersAdmin/UsersAdminPage';
+import AdminSportType from './pages/SportType/AdminSportType.jsx';
 
 // 아직 없는 파일은 import 에러가 날 수 있으니 주석 처리하거나 빈 파일 생성 필요
 // import AdminDashboardPage from './pages/AdminDashboardPage'; 
@@ -45,6 +48,9 @@ function App() {
         {/* 2. 관리자 레이아웃 적용 그룹 */}
         {/* AdminLayout을 공통 부모로 사용합니다. */}
         <Route element={<LayoutWrapper />}>
+
+          {/* 운동 종목 관리 */}
+          <Route path="/sporttype" element={<AdminSportType />} />
 
           {/* 이미 만드신 페이지들 */}
           <Route path="/reservations" element={<AdminReservationPage />} />
