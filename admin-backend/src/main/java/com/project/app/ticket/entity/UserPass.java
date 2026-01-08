@@ -1,7 +1,7 @@
 package com.project.app.ticket.entity;
 
 import com.project.app.global.entity.BaseTimeEntity;
-import com.project.app.product.entity.SportType;
+import com.project.app.sportTypes.entity.SportType;
 import com.project.app.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,6 +1,6 @@
-package com.project.app.product.dto;
+package com.project.app.sportTypes.dto;
 
-import com.project.app.product.entity.SportType;
+import com.project.app.sportTypes.entity.SportType;
 
 import java.time.LocalDateTime;
 

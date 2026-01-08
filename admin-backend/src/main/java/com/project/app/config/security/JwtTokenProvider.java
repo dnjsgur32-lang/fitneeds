@@ -1,11 +1,11 @@
 package com.project.app.config.security;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jws;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
-import jakarta.annotation.PostConstruct;
-import lombok.extern.slf4j.Slf4j;
+import java.nio.charset.StandardCharsets; // getBytes()를 위해 추가
+import java.security.Key; // java.security.Key 임포트
+import java.util.Base64;
+import java.util.Date;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -13,10 +13,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.stereotype.Component;
 
-import java.security.Key;
-import java.util.Base64;
-import java.util.Date;
-import java.util.List;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys; // Keys 유틸리티 클래스 임포트
+import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * JWT (JSON Web Token) 토큰 처리 클래스
@@ -26,11 +28,14 @@ import java.util.List;
 @Component
 public class JwtTokenProvider {
 
-    private final long tokenValidTime = 30 * 60 * 1000L;
-    private final UserDetailsService userDetailsService;
     @Value("${jwt.secret}")
     private String secretKeySource; // 원본 문자열 비밀 키
+
     private Key secretKey;
+
+    private final long tokenValidTime = 30 * 60 * 1000L;
+
+    private final UserDetailsService userDetailsService;
 
     public JwtTokenProvider(UserDetailsService userDetailsService) {
         this.userDetailsService = userDetailsService;
@@ -38,8 +43,9 @@ public class JwtTokenProvider {
 
     @PostConstruct
     protected void init() {
-        // secretKeySource를 UTF-8 바이트로 변환 후 HMAC-SHA 키 생성
-        byte[] keyBytes = secretKeySource.getBytes(StandardCharsets.UTF_8);
+        // secretKeySource가 Base64로 인코딩된 문자열이라고 가정합니다.
+        // Base64 디코딩 후 Key 객체로 생성 (HS256에 적합한 HMAC-SHA 키)
+        byte[] keyBytes = Base64.getDecoder().decode(secretKeySource);
         secretKey = Keys.hmacShaKeyFor(keyBytes);
     }
 

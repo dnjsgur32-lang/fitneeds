@@ -2,6 +2,7 @@ package com.project.app.product.entity;
 
 
 import com.project.app.global.entity.BaseTimeEntity;
+import com.project.app.sportTypes.entity.SportType;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;

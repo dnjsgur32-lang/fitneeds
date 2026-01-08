@@ -2,7 +2,7 @@ package com.project.app.ticket.controller;
 
 import com.project.app.global.dto.BasePagingRequest;
 import com.project.app.global.dto.PagedResponse;
-import com.project.app.product.dto.SportSearchResponse;
+import com.project.app.sportTypes.dto.SportSearchResponse;
 import com.project.app.ticket.dto.UserPassCreateRequest;
 import com.project.app.ticket.dto.UserPassResponse;
 import com.project.app.ticket.dto.UserPassSearchRequest;

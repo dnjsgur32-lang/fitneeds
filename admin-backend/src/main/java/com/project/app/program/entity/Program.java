@@ -1,6 +1,7 @@
-package com.project.app.product.entity;
+package com.project.app.program.entity;
 
 import com.project.app.global.entity.BaseTimeEntity;
+import com.project.app.sportTypes.entity.SportType;
 import com.project.app.userAdmin.entity.Branch;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
@@ -57,3 +58,4 @@ public class Program extends BaseTimeEntity {
         this.useYn = true; // Default 설정
     }
 }
+

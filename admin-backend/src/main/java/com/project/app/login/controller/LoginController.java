@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,10 +13,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import com.project.app.config.security.JwtTokenProvider;
+import com.project.app.login.dto.LoginRequestDto;
+import com.project.app.login.dto.LoginResponseDto;
+import com.project.app.login.service.LoginService;
+import com.project.app.user.service.UserService;
+import com.project.app.userAdmin.entity.UserAdmin;
+import com.project.app.userAdmin.service.UserAdminService;
+
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 로그인 처리 컨트롤러
@@ -51,24 +55,24 @@ public class LoginController {
     /**
      * 로그인 API
      * POST /api/login 또는 /api/login
-     * <p>
+     *
      * 요청 본문 예시:
      * {
-     * "email": "user@user.com",
-     * "password": "user"
+     *   "email": "user@user.com",
+     *   "password": "user"
      * }
-     * <p>
+     *
      * 응답 예시:
      * {
-     * "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-     * "user": {
-     * "userId": "eyJhbGciOiJIUzI1NiIsInR5cCI6",
-     * "email": "user@user.com",
-     * "userName": "일반",
-     * "auth": "USER",
-     * "success": true,
-     * "message": "로그인 성공"
-     * }
+     *   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+     *   "user": {
+     *     "userId": "eyJhbGciOiJIUzI1NiIsInR5cCI6",
+     *     "email": "user@user.com",
+     *     "userName": "일반",
+     *     "auth": "USER",
+     *     "success": true,
+     *     "message": "로그인 성공"
+     *   }
      * }
      */
     @PostMapping("/login")
@@ -76,10 +80,10 @@ public class LoginController {
         // 1. 데이터베이스에서 사용자 조회
 //		User user = userService.getUserByEmail(loginRequestDto.getEmail())
 //				.orElse(null); // 사용자가 없으면 null 반환
-		
-		UserAdmin user = userAdminService.getUserByEmail(loginRequestDto.getEmail())
-					.orElse(null); // 사용자가 없으면 null 반환
-		
+
+        UserAdmin user = userAdminService.getUserByEmail(loginRequestDto.getEmail())
+                .orElse(null); // 사용자가 없으면 null 반환
+
         if (user == null) {
             log.warn("Login failed: User not found for email {}", loginRequestDto.getEmail());
             // 401 Unauthorized (인증 실패) 또는 400 Bad Request (잘못된 요청)으로 응답
@@ -109,20 +113,19 @@ public class LoginController {
 
         // 4. JWT 토큰 생성 (사용자 아이디와 권한 정보 포함)
         String token = jwtTokenProvider.createToken(user.getUserId(), roles);
-		// 5. 응답 데이터 구성
-		Map<String, Object> response = new HashMap<>();
-		response.put("token", token); // 클라이언트에서 저장하여 사용할 토큰
-		response.put("user", LoginResponseDto.builder()
-				.userId(user.getUserId())
-				.email(user.getEmail())
-				.userName(user.getUserName())
-				.role(user.getRole())
-				.brchId(Optional.ofNullable(user.getBrchId()) 
-	                    .map(Branch::getBrchId) 
-	                    .orElse(null) )
-				.success(true)
-				.message("로그인 성공")
-				.build());
+
+        // 5. 응답 데이터 구성
+        Map<String, Object> response = new HashMap<>();
+        response.put("token", token); // 클라이언트에서 저장하여 사용할 토큰
+        response.put("user", LoginResponseDto.builder()
+                .userId(user.getUserId())
+                .email(user.getEmail())
+                .brchId(user.getBrchId() != null ? user.getBrchId().getBrchId() : null)
+                .userName(user.getUserName())
+                .role(user.getRole())
+                .success(true)
+                .message("로그인 성공")
+                .build());
 
         // 6. HTTP 200 OK와 함께 응답 반환
         return ResponseEntity.ok(response);

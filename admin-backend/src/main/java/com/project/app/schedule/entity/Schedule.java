@@ -1,7 +1,7 @@
 package com.project.app.schedule.entity;
 
 import com.project.app.global.entity.BaseTimeEntity;
-import com.project.app.product.entity.Program;
+import com.project.app.program.entity.Program;
 import com.project.app.userAdmin.entity.Branch;
 import com.project.app.userAdmin.entity.UserAdmin;
 import jakarta.persistence.*;
