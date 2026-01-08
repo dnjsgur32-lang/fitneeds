@@ -268,9 +268,7 @@ INSERT INTO sport_type(sport_nm, sport_memo, use_yn, reg_dt, upd_dt)
     VALUES ('요가', '몸과 마음을 이완하는 운동입니다.', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 INSERT INTO sport_type(sport_nm, sport_memo, use_yn, reg_dt, upd_dt)
     VALUES ('수영', '생존 수영부터 다양한 영법까지 수영에 대한 모든 것', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    
+
     
 SET @LOGIN_USER_ID = 'adb075fd08a5493e85d3c49bd0960da6';
 
@@ -298,6 +296,7 @@ VALUES
 );
 
 SELECT user_id FROM users;
+SELECT * FROM users;
 
 SELECT *
 FROM user_pass

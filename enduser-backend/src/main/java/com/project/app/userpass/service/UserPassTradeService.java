@@ -1,6 +1,6 @@
 package com.project.app.userpass.service;
 
-import java.time.LocalDateTime;
+
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -57,8 +57,7 @@ public class UserPassTradeService {
             }
         }
 
-        // Auditing이 안 붙어있을 수 있어서 안전하게 세팅
-        sellerPass.setUpdDt(LocalDateTime.now());
+
 
         UserPass saved = userPassRepository.save(sellerPass);
 
@@ -104,8 +103,6 @@ public class UserPassTradeService {
                     created.setInitCnt(0L); // 아래에서 증가분 반영
                     created.setLstProdId(lstProdId);
 
-                    created.setRegDt(LocalDateTime.now());
-                    created.setUpdDt(LocalDateTime.now());
                     return created;
                 });
 
@@ -124,7 +121,6 @@ public class UserPassTradeService {
         buyerPass.setInitCnt(currentInit + tradeCount);
 
         buyerPass.setLstProdId(lstProdId);
-        buyerPass.setUpdDt(LocalDateTime.now());
 
         UserPass saved = userPassRepository.save(buyerPass);
 
