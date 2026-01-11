@@ -6,6 +6,9 @@ import com.project.app.pass_trade.domain.TradeStatus;
 import com.project.app.pass_trade.domain.TransactionStatus;
 import com.project.app.pass_trade.dto.request.PassTradeBuyRequest;
 import com.project.app.pass_trade.dto.request.PassTradePostCreateRequest;
+
+import com.project.app.pass_trade.dto.request.PassTradePostUpdateRequest;
+
 import com.project.app.pass_trade.dto.response.PassTradePostResponse;
 import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade.repository.PassTradePostRepository;
@@ -79,11 +82,59 @@ public class PassTradeService {
         return convertToPostResponse(savedPost);
     }
 
+
+    // 본인 게시글 삭제
+    @Transactional
+    public void deleteMyPost(Long postId, String sellerId) {
+        PassTradePost post = passTradePostRepository
+                .findByPostIdAndSellerIdAndDeletedFalse(postId, sellerId)
+                .orElseThrow(() -> new RuntimeException("삭제할 수 없는 게시글입니다."));
+
+        // SELLING 상태만 삭제 가능
+        if (post.getTradeStatus() != TradeStatus.SELLING) {
+            throw new IllegalStateException("판매 중인 게시글만 삭제할 수 있습니다.");
+        }
+
+        post.setDeleted(true);
+        passTradePostRepository.save(post);
+    }
+
+
+    // 본인 게시글 수정
+    @Transactional
+    public PassTradePostResponse updateMyPost(
+            Long postId,
+            String sellerId,
+            PassTradePostUpdateRequest request
+    ) {
+        PassTradePost post = passTradePostRepository
+                .findByPostIdAndSellerIdAndDeletedFalse(postId, sellerId)
+                .orElseThrow(() -> new RuntimeException("수정할 수 없는 게시글입니다."));
+
+        if (post.getTradeStatus() != TradeStatus.SELLING) {
+            throw new IllegalStateException("판매 중인 게시글만 수정할 수 있습니다.");
+        }
+
+        post.setTitle(request.getTitle());
+        post.setContent(request.getContent());
+        post.setSellCount(request.getSellCount());
+        post.setSaleAmount(request.getSaleAmount());
+
+        PassTradePost saved = passTradePostRepository.save(post);
+        return convertToPostResponse(saved);
+    }
+
+
+
+
     // 활성 거래 게시글 목록 조회
     @Transactional(readOnly = true)
     public List<PassTradePostResponse> getActiveTradePosts() {
         return passTradePostRepository
-                .findByTradeStatusOrderByRegDtDesc(TradeStatus.SELLING)
+
+
+                .findByTradeStatusAndDeletedFalseOrderByRegDtDesc(TradeStatus.SELLING)
+
                 .stream()
                 .map(this::convertToPostResponse)
                 .collect(Collectors.toList());
