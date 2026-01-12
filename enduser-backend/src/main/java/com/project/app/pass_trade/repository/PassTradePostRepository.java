@@ -1,7 +1,7 @@
 package com.project.app.pass_trade.repository;
 
-import com.project.app.pass_trade.domain.PassTradePost;
-import com.project.app.pass_trade.domain.TradeStatus;
+import com.project.app.pass_trade.entity.PassTradePost;
+import com.project.app.pass_trade.entity.TradeStatus;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;

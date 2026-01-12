@@ -1,9 +1,9 @@
 package com.project.app.pass_trade.service;
 
-import com.project.app.pass_trade.domain.PassTradePost;
-import com.project.app.pass_trade.domain.PassTradeTransaction;
-import com.project.app.pass_trade.domain.TradeStatus;
-import com.project.app.pass_trade.domain.TransactionStatus;
+import com.project.app.pass_trade.entity.PassTradePost;
+import com.project.app.pass_trade.entity.PassTradeTransaction;
+import com.project.app.pass_trade.entity.TradeStatus;
+import com.project.app.pass_trade.entity.TransactionStatus;
 import com.project.app.pass_trade.dto.request.PassTradeBuyRequest;
 import com.project.app.pass_trade.dto.request.PassTradePostCreateRequest;
 
@@ -24,6 +24,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -65,7 +67,7 @@ public class PassTradeService {
         }
 
         //   판매 금액 검증
-        if (request.getSaleAmount() == null || request.getSaleAmount() <= 0) {
+        if (request.getSaleAmount() == null ||  request.getSaleAmount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("판매 금액은 1원 이상이어야 합니다.");
         }
 
@@ -175,7 +177,19 @@ public class PassTradeService {
         }
 
         // 5) 금액 계산
-        Integer tradeAmount = (post.getSaleAmount() / post.getSellCount()) * tradeCount;
+        // 단가 = 총판매금액 / 총판매수량
+        BigDecimal unitPrice =
+                post.getSaleAmount()
+                        .divide(
+                                BigDecimal.valueOf(post.getSellCount()),
+                                4,
+                                RoundingMode.HALF_UP
+                        );
+
+// 거래 금액 = 단가 * 구매 수량
+        BigDecimal tradeAmount =
+                unitPrice.multiply(BigDecimal.valueOf(tradeCount));
+
 
         // 6) 거래 트랜잭션 생성 (결제는 나중에 → paymentId는 null)
         PassTradeTransaction transaction = new PassTradeTransaction();
