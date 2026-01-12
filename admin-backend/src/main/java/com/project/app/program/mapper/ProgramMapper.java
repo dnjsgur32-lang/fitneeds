@@ -13,4 +13,5 @@ public interface ProgramMapper {
     int insert(Program program);
     int update(Program program);
     int delete(@Param("progId") Long progId);
+    int deleteSchedulesByProgId(@Param("progId") Long progId);
 }

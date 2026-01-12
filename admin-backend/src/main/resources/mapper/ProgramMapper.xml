@@ -95,6 +95,15 @@
     </update>
 
     <!-- =========================
+         프로그램 ID로 스케줄 삭제
+    ========================= -->
+    <delete id="deleteSchedulesByProgId"
+            parameterType="long">
+        DELETE FROM schedule
+        WHERE prog_id = #{progId}
+    </delete>
+
+    <!-- =========================
          프로그램 삭제
     ========================= -->
     <delete id="delete"

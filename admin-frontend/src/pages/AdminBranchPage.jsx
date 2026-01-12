@@ -25,44 +25,22 @@ function AdminBranchPage() {
     try {
       setLoading(true)
       const response = await branchApi.getAll()
-      console.log('Branch API response:', response)
       
-      // response.data가 배열인지 확인
+      // API는 배열을 직접 반환
       let branches = []
       if (Array.isArray(response)) {
         branches = response
       } else if (Array.isArray(response?.data)) {
         branches = response.data
-      } else if (response?.data) {
-        // 단일 객체인 경우 배열로 변환
-        branches = [response.data]
+      } else {
+        branches = []
       }
       
-      console.log('Branches array:', branches)
-      
-      // 001 (수원본점)을 맨 위로, 새로운 지점들(002, 003...)은 001 바로 아래, 기존 지점들은 그 아래로 정렬
+      // ID 기준으로 정렬
       const sorted = [...branches].sort((a, b) => {
-        // 001은 항상 맨 위 (첫 번째 위치)
-        if (a.brchId === '001') return -1
-        if (b.brchId === '001') return 1
-        
-        // 숫자 형식 ID 여부 확인
-        const aIsNumeric = /^[0-9]+$/.test(a.brchId)
-        const bIsNumeric = /^[0-9]+$/.test(b.brchId)
-        
-        // 새로운 지점들(숫자 형식)이 기존 지점들보다 먼저
-        if (aIsNumeric && !bIsNumeric) return -1
-        if (!aIsNumeric && bIsNumeric) return 1
-        
-        // 둘 다 숫자 형식이면 숫자 순서로 정렬 (002, 003, 004...)
-        if (aIsNumeric && bIsNumeric) {
-          const aNum = parseInt(a.brchId) || 999999
-          const bNum = parseInt(b.brchId) || 999999
-          return aNum - bNum
-        }
-        
-        // 둘 다 숫자가 아니면 문자열 비교
-        return a.brchId.localeCompare(b.brchId)
+        const aId = a.brchId || a.brch_id || 0
+        const bId = b.brchId || b.brch_id || 0
+        return Number(aId) - Number(bId)
       })
       setItems(sorted)
       
@@ -132,12 +110,6 @@ function AdminBranchPage() {
     }
 
     return [...items].sort((a, b) => {
-      // 001은 항상 맨 위에 유지 (정렬 필드가 brchId가 아닐 때만)
-      if (sortField !== 'brchId') {
-        if (a.brchId === '001') return -1
-        if (b.brchId === '001') return 1
-      }
-
       let aVal = a[sortField]
       let bVal = b[sortField]
 

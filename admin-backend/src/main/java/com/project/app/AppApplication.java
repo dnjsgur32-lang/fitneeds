@@ -120,7 +120,7 @@ public class AppApplication {
 			createDefaultBranches(branchService);
 
 			// 각 지점별로 프로그램 2개씩 생성
-			createProgramsForAllBranches(branchService, programService, sportTypeService);
+//			createProgramsForAllBranches(branchService, programService, sportTypeService);
 
 		};
 	}
@@ -140,96 +140,78 @@ public class AppApplication {
 			
 			// 기본 지점 데이터
 			java.util.List<com.project.app.branch.domain.Branch> defaultBranches = new java.util.ArrayList<>();
-			
-			// 1L: 수원본점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(1L)
-				.brchNm("수원본점")
-				.addr("경기도 수원시 영통구 월드컵로 123")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 2L: 강남점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(2L)
-				.brchNm("강남점")
-				.addr("서울특별시 강남구 테헤란로 456")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 3L: 잠실점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(3L)
-				.brchNm("잠실점")
-				.addr("서울특별시 송파구 올림픽로 300")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 4L: 홍대점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(4L)
-				.brchNm("홍대점")
-				.addr("서울특별시 마포구 홍익로 123")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 5L: 강서점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(5L)
-				.brchNm("강서점")
-				.addr("서울특별시 강서구 화곡로 456")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 6L: 영통점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(6L)
-				.brchNm("영통점")
-				.addr("경기도 수원시 영통구 원천동")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 7L: 기흥점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(7L)
-				.brchNm("기흥점")
-				.addr("경기도 용인시 기흥구 기흥로 789")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 8L: 기흥11
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(8L)
-				.brchNm("기흥11")
-				.addr("경기도 용인시 기흥구 기흥로11번길 12")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
-			
-			// 9L: 인계점
-			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
-				.brchId(9L)
-				.brchNm("인계점")
-				.addr("경기도 수원시 팔달구 인계동")
-				.operYn(1)
-				.regDt(LocalDateTime.now().toString())
-				.updDt(LocalDateTime.now().toString())
-				.build());
+//			
+//			// 1L: 수원본점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(1L)
+//				.brchNm("수원본점")
+//				.addr("경기도 수원시 영통구 월드컵로 123")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
+//			
+//			// 2L: 강남점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(2L)
+//				.brchNm("강남점")
+//				.addr("서울특별시 강남구 테헤란로 456")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
+//			
+//			// 3L: 잠실점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(3L)
+//				.brchNm("잠실점")
+//				.addr("서울특별시 송파구 올림픽로 300")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
+//			
+//			// 4L: 홍대점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(4L)
+//				.brchNm("홍대점")
+//				.addr("서울특별시 마포구 홍익로 123")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
+//			
+//			
+//			// 5L: 영통점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(6L)
+//				.brchNm("영통점")
+//				.addr("경기도 수원시 영통구 원천동")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
+//			
+//			// 6L: 기흥점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(7L)
+//				.brchNm("기흥점")
+//				.addr("경기도 용인시 기흥구 기흥로 789")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
+//			
+//			
+//			// 7L: 인계점
+//			defaultBranches.add(com.project.app.branch.domain.Branch.builder()
+//				.brchId(9L)
+//				.brchNm("인계점")
+//				.addr("경기도 수원시 팔달구 인계동")
+//				.operYn(1)
+//				.regDt(LocalDateTime.now().toString())
+//				.updDt(LocalDateTime.now().toString())
+//				.build());
 			
 			// 지점 생성
 			int createdCount = 0;

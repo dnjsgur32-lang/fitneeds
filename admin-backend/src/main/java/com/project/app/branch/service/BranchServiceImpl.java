@@ -119,8 +119,16 @@ public class BranchServiceImpl implements BranchService {
     @Override
     public void delete(Long brchId) {
         try {
-            // 외래키 제약조건을 해결하기 위해 관련 데이터를 먼저 삭제
+            // 외래키 제약조건을 해결하기 위해 관련 데이터를 먼저 삭제 (순서 중요)
+            // 1. 예약 삭제 (schedule과 branch를 참조)
+            branchMapper.deleteReservationsByBrchId(brchId);
+            // 2. 스케줄 삭제 (branch를 참조)
+            branchMapper.deleteSchedulesByBrchId(brchId);
+            // 3. 클래스 스케줄 삭제 (branch를 참조)
+            branchMapper.deleteClassSchedulesByBrchId(brchId);
+            // 4. 지점 정보 삭제 (branch를 참조)
             branchMapper.deleteBranchInfoByBrchId(brchId);
+            // 5. 관리자 사용자 삭제 (branch를 참조)
             branchMapper.deleteAdminUsersByBrchIdLong(brchId);
             
             // 마지막으로 branch 삭제

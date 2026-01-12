@@ -16,6 +16,9 @@ public interface BranchMapper {
     int deleteBranchInfoByBrchId(@Param("brchId") Long brchId);
     int deleteAdminUsersByBrchId(@Param("brchId") String brchId);
     int deleteAdminUsersByBrchIdLong(@Param("brchId") Long brchId);
+    int deleteReservationsByBrchId(@Param("brchId") Long brchId);
+    int deleteSchedulesByBrchId(@Param("brchId") Long brchId);
+    int deleteClassSchedulesByBrchId(@Param("brchId") Long brchId);
     String findMaxBrchIdByYear(@Param("year") String year);
     Long findMaxBrchId();
 }

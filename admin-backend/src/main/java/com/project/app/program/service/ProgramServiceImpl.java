@@ -49,6 +49,11 @@ public class ProgramServiceImpl implements ProgramService {
     @Override
     public void delete(Long progId) {
         try {
+            // 외래키 제약조건을 해결하기 위해 관련 데이터를 먼저 삭제
+            // 1. 스케줄 삭제 (program을 참조, schedule 삭제 시 reservation도 cascade 또는 별도 처리 필요)
+            programMapper.deleteSchedulesByProgId(progId);
+            
+            // 2. 프로그램 삭제
             int result = programMapper.delete(progId);
             if (result == 0) {
                 throw new IllegalArgumentException("Program not found with id: " + progId);
