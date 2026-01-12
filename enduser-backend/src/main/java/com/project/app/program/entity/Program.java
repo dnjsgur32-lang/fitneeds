@@ -55,10 +55,4 @@ public class Program extends BaseTimeEntity {
     @Builder.Default
     private Integer oneTimeAmt = 0;		// 단건 결제 금액
 	
-	@Column(name = "rwd_game_pnt", nullable = false)
-    @ColumnDefault("0")
-    @Builder.Default
-    private Integer rwdGamePnt = 0;		//게이미케이션 포인트
-	
-	
 }

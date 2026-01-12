@@ -35,10 +35,9 @@ CREATE TABLE program (
     type_cd VARCHAR(255) NOT NULL,
     detail_type_cd TEXT,
     one_time_amt INT NOT NULL,
-    rwd_game_point INT NOT NULL,
     use_yn TINYINT(1) DEFAULT 1,
-    reg_dt DATETIME,
-    upd_dt DATETIME
+    reg_dt DATETIME DEFAULT CURRENT_TIMESTAMP,
+    upd_dt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 -- 4. 스케줄 테이블
@@ -96,17 +95,17 @@ INSERT INTO branch_info (brch_id, open_time, close_time, break_start_time, break
 
 
 -- 프로그램 데이터
-INSERT INTO program (prog_nm, sport_id, type_cd, detail_type_cd, one_time_amt, rwd_game_point, reg_dt, upd_dt) VALUES
-('수원본점 요가 기초 클래스', '1', 'PERSONAL', 'BEGINNER', 15000, 100, NOW(), NOW()),
-('강남점 탁구 기초 클래스', '13', 'PERSONAL', 'BEGINNER', 20000, 100, NOW(), NOW()),
-('강남점 러닝 중급 클래스', '15', 'GROUP', 'INTERMEDIATE', 25000, 150, NOW(), NOW()),
-('잠실점 요가 기초 클래스', '1', 'PERSONAL', 'BEGINNER', 20000, 100, NOW(), NOW()),
-('잠실점 탁구 중급 클래스', '13', 'GROUP', 'INTERMEDIATE', 25000, 150, NOW(), NOW()),
-('홍대점 필라테스 고급 클래스', '2', 'GROUP', 'ADVANCED', 30000, 200, NOW(), NOW()),
-('영통점 헬스 기초 클래스', '3', 'PERSONAL', 'BEGINNER', 18000, 120, NOW(), NOW()),
-('기흥점 수영 중급 클래스', '4', 'GROUP', 'INTERMEDIATE', 28000, 180, NOW(), NOW()),
-('인계점 복싱 기초 클래스', '6', 'GROUP', 'BEGINNER', 22000, 140, NOW(), NOW()),
-('분당점 댄스 중급 클래스', '5', 'GROUP', 'INTERMEDIATE', 24000, 160, NOW(), NOW());
+INSERT INTO program (prog_nm, sport_id, type_cd, detail_type_cd, one_time_amt, reg_dt, upd_dt) VALUES
+('수원본점 요가 기초 클래스', '1', 'PERSONAL', 'BEGINNER', 15000, NOW(), NOW()),
+('강남점 탁구 기초 클래스', '13', 'PERSONAL', 'BEGINNER', 20000, NOW(), NOW()),
+('강남점 러닝 중급 클래스', '15', 'GROUP', 'INTERMEDIATE', 25000, NOW(), NOW()),
+('잠실점 요가 기초 클래스', '1', 'PERSONAL', 'BEGINNER', 20000, NOW(), NOW()),
+('잠실점 탁구 중급 클래스', '13', 'GROUP', 'INTERMEDIATE', 25000, NOW(), NOW()),
+('홍대점 필라테스 고급 클래스', '2', 'GROUP', 'ADVANCED', 30000, NOW(), NOW()),
+('영통점 헬스 기초 클래스', '3', 'PERSONAL', 'BEGINNER', 18000, NOW(), NOW()),
+('기흥점 수영 중급 클래스', '4', 'GROUP', 'INTERMEDIATE', 28000, NOW(), NOW()),
+('인계점 복싱 기초 클래스', '6', 'GROUP', 'BEGINNER', 22000, NOW(), NOW()),
+('분당점 댄스 중급 클래스', '5', 'GROUP', 'INTERMEDIATE', 24000, NOW(), NOW());
 
 
 -- 스케줄 데이터

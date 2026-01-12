@@ -28,7 +28,6 @@ public class ScheduleResponseDto {
     private String progNm;
     private boolean progUseYn;
     private Integer oneTimeAmt;
-    private Integer rwdGamePnt;
 
     private Long sportId;
     private String sportNm;
@@ -60,7 +59,6 @@ public class ScheduleResponseDto {
                 .progNm(schedule.getProgram().getProgNm())
                 .progUseYn(schedule.getProgram().isUseYn())
                 .oneTimeAmt(schedule.getProgram().getOneTimeAmt())
-                .rwdGamePnt(schedule.getProgram().getRwdGamePnt())
                 .sportId(schedule.getProgram().getSportType().getSportId())
                 .sportNm(schedule.getProgram().getSportType().getSportNm())
                 .sportMemo(schedule.getProgram().getSportType().getSportMemo())

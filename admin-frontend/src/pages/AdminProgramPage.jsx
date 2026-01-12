@@ -14,7 +14,6 @@ function AdminProgramPage() {
     typeCd: 'PERSONAL',
     useYn: 1,
     oneTimeAmt: '',
-    rwdGamePoint: '',
     detailTypeCd: ''
   })
   const navigate = useNavigate()
@@ -65,7 +64,6 @@ function AdminProgramPage() {
       typeCd: 'PERSONAL',
       useYn: 1,
       oneTimeAmt: '',
-      rwdGamePoint: '',
       detailTypeCd: ''
     })
     setShowModal(true)
@@ -79,7 +77,6 @@ function AdminProgramPage() {
       typeCd: item.typeCd || 'PERSONAL',
       useYn: item.useYn !== undefined ? item.useYn : 1,
       oneTimeAmt: item.oneTimeAmt ? String(item.oneTimeAmt) : '',
-      rwdGamePoint: item.rwdGamePoint ? String(item.rwdGamePoint) : '',
       detailTypeCd: item.detailTypeCd || ''
     })
     setShowModal(true)
@@ -90,7 +87,7 @@ function AdminProgramPage() {
     setFormData(prev => ({
       ...prev,
       [name]: name === 'useYn' ? (value === '1' ? 1 : 0) : 
-              (name === 'oneTimeAmt' || name === 'rwdGamePoint' ? value : value)
+              (name === 'oneTimeAmt' ? value : value)
     }))
   }
 
@@ -113,8 +110,8 @@ function AdminProgramPage() {
       return
     }
     
-    if (!formData.oneTimeAmt || !formData.rwdGamePoint) {
-      alert('1회 금액과 보상 게임 포인트를 선택해주세요.')
+    if (!formData.oneTimeAmt) {
+      alert('1회 금액을 선택해주세요.')
       return
     }
 
@@ -125,8 +122,7 @@ function AdminProgramPage() {
         typeCd: formData.typeCd,
         useYn: formData.useYn,
         oneTimeAmt: parseInt(formData.oneTimeAmt),
-        rwdGamePoint: parseInt(formData.rwdGamePoint),
-        detailTypeCd: formData.detailTypeCd || null
+        detailTypeCd: formData.detailTypeCd && formData.detailTypeCd.trim() !== '' ? formData.detailTypeCd : null
       }
 
       if (editingItem) {
@@ -167,7 +163,6 @@ function AdminProgramPage() {
             <th>Type Code</th>
             <th>Use Y/N</th>
             <th>One Time Amount</th>
-            <th>Reward Game Point</th>
             <th>Registration Date Time</th>
               <th>작업</th>
             </tr>
@@ -183,7 +178,6 @@ function AdminProgramPage() {
                 <td>{item.typeCd}</td>
                 <td>{item.useYn === 1 ? '사용' : '미사용'}</td>
                 <td>{item.oneTimeAmt?.toLocaleString() || 0}원</td>
-                <td>{item.rwdGamePoint || 0}</td>
                 <td>{item.regDt ? new Date(item.regDt).toLocaleString() : '-'}</td>
                 <td>
                   <button 
@@ -430,41 +424,6 @@ function AdminProgramPage() {
                     <option value="40000">40,000원</option>
                     <option value="50000">50,000원</option>
                     <option value="60000">60,000원</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ 
-                    display: 'block', 
-                    marginBottom: '8px', 
-                    fontSize: '14px',
-                    fontWeight: '500'
-                  }}>
-                    보상 게임 포인트 <span style={{color: 'red'}}>*</span>
-                  </label>
-                  <select
-                    name="rwdGamePoint"
-                    value={formData.rwdGamePoint || ''}
-                    onChange={handleFormChange}
-                    required
-                    style={{
-                      width: '100%',
-                      padding: '10px',
-                      border: '1px solid #ddd',
-                      borderRadius: '8px',
-                      fontSize: '14px',
-                      boxSizing: 'border-box'
-                    }}
-                  >
-                    <option value="">선택하세요</option>
-                    <option value="100">100 포인트</option>
-                    <option value="150">150 포인트</option>
-                    <option value="200">200 포인트</option>
-                    <option value="250">250 포인트</option>
-                    <option value="300">300 포인트</option>
-                    <option value="350">350 포인트</option>
-                    <option value="400">400 포인트</option>
-                    <option value="500">500 포인트</option>
                   </select>
                 </div>
               </div>

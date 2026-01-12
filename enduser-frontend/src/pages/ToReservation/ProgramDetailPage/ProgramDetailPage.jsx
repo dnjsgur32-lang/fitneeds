@@ -109,7 +109,6 @@ const ProgramDetailPage = () => {
                     endTm: endTm,       // 종료 시간
                     // 필요한 경우 programDetails의 다른 정보들도 추가
                     oneTimeAmt: programDetails.oneTimeAmt, // 프로그램 단일 금액
-                    rwdGamePnt: programDetails.rwdGamePnt, // 보상 게임 포인트
                 }
             });
             handleCloseModal();

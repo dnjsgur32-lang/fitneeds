@@ -17,7 +17,6 @@ public class ProgramResponseDto {
 	private Long progId;
 	private String progNm;
 	private Integer oneTimeAmt;
-	private Integer rwdGamePnt;
 	private boolean useYn;
 	private Long sportId;
 	private String sportNm;
@@ -30,7 +29,6 @@ public class ProgramResponseDto {
 				.progId(program.getProgId())
 				.progNm(program.getProgNm())
 				.oneTimeAmt(program.getOneTimeAmt())
-				.rwdGamePnt(program.getRwdGamePnt())
 				.useYn(program.isUseYn())
 				.sportId(program.getSportType().getSportId())
 				.sportNm(program.getSportType().getSportNm())

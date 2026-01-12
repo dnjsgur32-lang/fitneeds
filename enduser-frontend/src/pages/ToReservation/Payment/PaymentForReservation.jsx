@@ -19,8 +19,7 @@ const PaymentForReservation = () => {
         progNm,
         strtTm,
         endTm,
-        oneTimeAmt = 0, // 기본값 0
-        rwdGamePnt = 0 // 기본값 0
+        oneTimeAmt = 0 // 기본값 0
     } = location.state || {};
 
     const loggedInUserId = useSelector(state => state.auth.userId);

@@ -271,9 +271,6 @@ public class AppApplication {
 			// 1회 금액 배열 (원)
 			Integer[] oneTimeAmts = {20000, 25000, 30000, 35000};
 			
-			// 보상 포인트 배열
-			Integer[] rwdGamePoints = {100, 150, 200, 250};
-			
 			Random random = new Random();
 			int totalCreated = 0;
 			
@@ -315,16 +312,12 @@ public class AppApplication {
 					// 1회 금액 선택
 					Integer oneTimeAmt = oneTimeAmts[i % oneTimeAmts.length];
 					
-					// 보상 포인트 선택
-					Integer rwdGamePoint = rwdGamePoints[i % rwdGamePoints.length];
-					
 					Program program = Program.builder()
 							.progNm(progNm)
 							.sportId(String.valueOf(sportId))
 							.typeCd(typeCd)
 							.useYn(1)
 							.oneTimeAmt(oneTimeAmt)
-							.rwdGamePoint(rwdGamePoint)
 							.regDt(LocalDateTime.now())
 							.updDt(LocalDateTime.now())
 							.detailTypeCd(detailTypeCd)

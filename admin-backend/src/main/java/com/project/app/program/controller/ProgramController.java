@@ -34,14 +34,46 @@ public class ProgramController {
     }
     
     @PostMapping
-    public ResponseEntity<Program> create(@RequestBody Program program) {
-        return ResponseEntity.ok(programService.create(program));
+    public ResponseEntity<?> create(@RequestBody Program program) {
+        try {
+            // 필수 필드 검증
+            if (program.getProgNm() == null || program.getProgNm().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("프로그램명은 필수입니다.");
+            }
+            if (program.getSportId() == null || program.getSportId().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("스포츠 종목은 필수입니다.");
+            }
+            if (program.getOneTimeAmt() == null || program.getOneTimeAmt() < 0) {
+                return ResponseEntity.badRequest().body("1회 금액은 필수이고 0 이상이어야 합니다.");
+            }
+            
+            return ResponseEntity.ok(programService.create(program));
+        } catch (Exception e) {
+            log.error("Error creating program", e);
+            return ResponseEntity.badRequest().body("프로그램 생성 오류: " + e.getMessage());
+        }
     }
     
     @PutMapping("/{progId}")
-    public ResponseEntity<Program> update(@PathVariable("progId") Long progId, @RequestBody Program program) {
-        program.setProgId(progId);
-        return ResponseEntity.ok(programService.update(program));
+    public ResponseEntity<?> update(@PathVariable("progId") Long progId, @RequestBody Program program) {
+        try {
+            // 필수 필드 검증
+            if (program.getProgNm() == null || program.getProgNm().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("프로그램명은 필수입니다.");
+            }
+            if (program.getSportId() == null || program.getSportId().trim().isEmpty()) {
+                return ResponseEntity.badRequest().body("스포츠 종목은 필수입니다.");
+            }
+            if (program.getOneTimeAmt() == null || program.getOneTimeAmt() < 0) {
+                return ResponseEntity.badRequest().body("1회 금액은 필수이고 0 이상이어야 합니다.");
+            }
+            
+            program.setProgId(progId);
+            return ResponseEntity.ok(programService.update(program));
+        } catch (Exception e) {
+            log.error("Error updating program", e);
+            return ResponseEntity.badRequest().body("프로그램 수정 오류: " + e.getMessage());
+        }
     }
     
     @DeleteMapping("/{progId}")

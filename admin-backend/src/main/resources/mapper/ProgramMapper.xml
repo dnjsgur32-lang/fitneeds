@@ -17,7 +17,6 @@
             type_cd AS typeCd,
             use_yn AS useYn,
             one_time_amt AS oneTimeAmt,
-            rwd_game_point AS rwdGamePoint,
             reg_dt AS regDt,
             upd_dt AS updDt,
             detail_type_cd AS detailTypeCd
@@ -38,7 +37,6 @@
             type_cd AS typeCd,
             use_yn AS useYn,
             one_time_amt AS oneTimeAmt,
-            rwd_game_point AS rwdGamePoint,
             reg_dt AS regDt,
             upd_dt AS updDt,
             detail_type_cd AS detailTypeCd
@@ -59,20 +57,18 @@
             type_cd,
             use_yn,
             one_time_amt,
-            rwd_game_point,
+            detail_type_cd,
             reg_dt,
-            upd_dt,
-            detail_type_cd
+            upd_dt
         ) VALUES (
             #{progNm},
             #{sportId},
             #{typeCd},
             #{useYn},
             #{oneTimeAmt},
-            #{rwdGamePoint},
+            #{detailTypeCd},
             #{regDt},
-            #{updDt},
-            #{detailTypeCd}
+            #{updDt}
         )
     </insert>
 
@@ -88,9 +84,8 @@
             type_cd = #{typeCd},
             use_yn = #{useYn},
             one_time_amt = #{oneTimeAmt},
-            rwd_game_point = #{rwdGamePoint},
-            upd_dt = #{updDt},
-            detail_type_cd = #{detailTypeCd}
+            detail_type_cd = #{detailTypeCd},
+            upd_dt = #{updDt}
         WHERE prog_id = #{progId}
     </update>
 

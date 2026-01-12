@@ -1,0 +1,8 @@
+-- program 테이블 수정 스크립트
+-- 이미 존재하는 테이블의 칼럼을 수정합니다
+
+-- reg_dt에 DEFAULT 값 추가
+ALTER TABLE program MODIFY COLUMN reg_dt DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+-- upd_dt에 DEFAULT 값과 UPDATE 자동 추가
+ALTER TABLE program MODIFY COLUMN upd_dt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
