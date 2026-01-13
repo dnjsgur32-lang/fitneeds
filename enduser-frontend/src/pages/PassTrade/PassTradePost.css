@@ -81,39 +81,3 @@
 .modal-content button:disabled {
   background: #ccc;
 }
-
-.user-pass-summary {
-  background: #f8f9fa;
-  padding: 10px;
-  border-radius: 6px;
-  margin: 10px 0;
-  font-size: 14px;
-}
-
-.modal-content select,
-.modal-content textarea {
-  width: 100%;
-  padding: 8px;
-}
-
-/* ===== 등록 모달 보강 ===== */
-
-.modal-content select,
-.modal-content textarea {
-  width: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-}
-
-.user-pass-summary {
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-}
-
-.modal-content textarea {
-  resize: none;
-  height: 80px;
-}

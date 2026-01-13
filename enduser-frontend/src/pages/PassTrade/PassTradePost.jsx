@@ -106,7 +106,8 @@ const PassTradePost = () => {
       } finally {
         setLoading(false);
       }
-    };
+      return;
+    }
 
     // ===============================
     // JSX 렌더링 영역

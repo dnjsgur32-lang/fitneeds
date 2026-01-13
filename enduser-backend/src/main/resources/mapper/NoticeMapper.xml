@@ -22,9 +22,10 @@
             cp.views        AS views,
             cp.display_end  AS displayEnd,
             cp.created_at   AS createdAt,
+            cp.branch_id    AS branchId,
             b.brch_nm       AS branchName
-        FROM community_post cp
-        LEFT JOIN branch b
+        FROM COMMUNITY_POST cp
+        LEFT JOIN BRANCH b
             ON cp.branch_id = b.brch_id
         WHERE cp.post_type = 'NOTICE'
           AND cp.is_visible = 1
@@ -53,9 +54,10 @@
             cp.views        AS views,
             cp.display_end  AS displayEnd,
             cp.created_at   AS createdAt,
+            cp.branch_id    AS branchId, 
             b.brch_nm       AS branchName
-        FROM community_post cp
-        LEFT JOIN branch b
+        FROM COMMUNITY_POST cp
+        LEFT JOIN BRANCH b
             ON cp.branch_id = b.brch_id
         WHERE cp.post_id = #{postId}
           AND cp.post_type = 'NOTICE'
@@ -73,7 +75,7 @@
     ========================= -->
     <update id="increaseViews" parameterType="long">
 
-        UPDATE community_post
+        UPDATE COMMUNITY_POST
         SET views = IFNULL(views, 0) + 1,
             updated_at = NOW()
         WHERE post_id = #{postId}

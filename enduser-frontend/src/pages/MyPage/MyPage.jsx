@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import SideBar from "./SideBar";
 import '../../components/auth/modalStyles.css';
 import './MyPage.css';
 
@@ -10,7 +9,6 @@ import './MyPage.css';
 import UsageHistorySection from './UsageHistorySection';
 import ReviewWriteSection from './ReviewWriteSection';
 import PaymentHistorySection from './PaymentHistorySection';
-import InquirySection from './InquirySection';
 import AttendanceSection from './AttendanceSection';
 import ProfileSection from './ProfileSection';
 
@@ -75,9 +73,6 @@ function MyPage() {
             setReviewTab={setReviewTab}
           />
         );
-
-      case 'inquiry':
-        return <InquirySection />;
 
       case 'payment-history':
         return <PaymentHistorySection />;
