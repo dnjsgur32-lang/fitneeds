@@ -2000,3 +2000,1136 @@ JDBC:
         DUAL;
 ====================END====================
 2026-01-13T11:23:03.195+09:00  INFO 21904 --- [admin-backend] [restartedMain] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: void com.project.app.config.util.DatabaseConnectionTester.run(String[]), 반환값: null
+2026-01-13T11:23:48.899+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-13T11:23:48.900+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-13T11:23:48.904+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-01-13T11:23:49.153+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:23:49.153+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:23:49.373+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-4] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:23:49.373+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-1] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:23:49.384+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] p6spy                                    : 2026-01-13 11:23:49.384 | 7ms | statement | connection 5
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:23:49.384+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:23:49.384 | 7ms | statement | connection 4
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:23:49.442+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:23:49.442+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:23:49.448+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.449+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.450+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.450+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.563+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:23:49.576+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@126d727d]
+2026-01-13T11:23:49.581+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:23:49.580 | 7ms | statement | connection 6
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        st1_0.sport_id,
+        st1_0.del_dt,
+        st1_0.reg_dt,
+        st1_0.sport_memo,
+        st1_0.sport_nm,
+        st1_0.upd_dt,
+        st1_0.use_yn 
+    from
+        SPORT_TYPE st1_0;
+====================END====================
+2026-01-13T11:23:49.583+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List org.springframework.data.repository.ListCrudRepository.findAll(), 반환값: []
+2026-01-13T11:23:49.583+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.sportTypes.service.SportTypeService.list(), 반환값: []
+2026-01-13T11:23:49.590+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 
+2026-01-13T11:23:49.591+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@c5ccb97] will be managed by Spring
+2026-01-13T11:23:49.599+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] c.p.a.s.controller.SportTypeController   : Successfully retrieved 0 sport types
+2026-01-13T11:23:49.600+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] p6spy                                    : 2026-01-13 11:23:49.599 | 6ms | statement | connection 7
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        brch_id,
+        brch_nm,
+        addr,
+        NULL AS phone,
+        oper_yn,
+        DATE_FORMAT(reg_dt, '%Y-%m-%d %H:%i:%s') AS reg_dt,
+        DATE_FORMAT(upd_dt, '%Y-%m-%d %H:%i:%s') AS upd_dt         
+    FROM
+        BRANCH         
+    ORDER BY
+        brch_id ASC;
+====================END====================
+2026-01-13T11:23:49.603+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.sportTypes.controller.SportTypeController.list(), 반환값: <200 OK OK,[],[]>
+2026-01-13T11:23:49.616+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@126d727d]
+2026-01-13T11:23:49.617+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.mapper.BranchMapper.findAll(), 반환값: [Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)]
+2026-01-13T11:23:49.618+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.service.BranchServiceImpl.findAll(), 반환값: [Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)]
+2026-01-13T11:23:49.620+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@126d727d]
+2026-01-13T11:23:49.622+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@126d727d]
+2026-01-13T11:23:49.623+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-1] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@126d727d]
+2026-01-13T11:23:49.632+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] p6spy                                    : 
+2026-01-13T11:23:49.638+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-1] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchController.findAll(), 반환값: <200 OK OK,[Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)],[]>
+2026-01-13T11:23:49.715+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:23:49.716+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:23:49.723+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-2] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:23:49.723+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-5] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:23:49.731+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] p6spy                                    : 2026-01-13 11:23:49.731 | 6ms | statement | connection 9
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:23:49.731+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] p6spy                                    : 2026-01-13 11:23:49.731 | 7ms | statement | connection 8
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:23:49.732+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:23:49.732+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:23:49.733+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.733+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.733+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.733+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.744+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:23:49.744+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68024f48]
+2026-01-13T11:23:49.744+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@7ef25679] will be managed by Spring
+2026-01-13T11:23:49.753+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] p6spy                                    : 2026-01-13 11:23:49.753 | 7ms | statement | connection 10
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        br_info_id,
+        brch_id,
+        open_time,
+        close_time,
+        break_start_time,
+        break_end_time,
+        holiday_info,
+        policy_info,
+        DATE_FORMAT(creat_at, '%Y-%m-%d %H:%i:%s') AS creat_at,
+        DATE_FORMAT(upd_at, '%Y-%m-%d %H:%i:%s') AS upd_at         
+    FROM
+        BRANCH_INFO         
+    ORDER BY
+        creat_at DESC;
+====================END====================
+2026-01-13T11:23:49.754+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68024f48]
+2026-01-13T11:23:49.754+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.mapper.BranchInfoMapper.findAll(), 반환값: []
+2026-01-13T11:23:49.754+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.service.BranchInfoServiceImpl.findAll(), 반환값: []
+2026-01-13T11:23:49.754+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68024f48]
+2026-01-13T11:23:49.755+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68024f48]
+2026-01-13T11:23:49.755+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-5] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@68024f48]
+2026-01-13T11:23:49.756+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:23:49.757+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52d8310]
+2026-01-13T11:23:49.757+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@48d42148] will be managed by Spring
+2026-01-13T11:23:49.761+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] p6spy                                    : 
+2026-01-13T11:23:49.767+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] p6spy                                    : 2026-01-13 11:23:49.766 | 7ms | statement | connection 11
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        brch_id,
+        brch_nm,
+        addr,
+        NULL AS phone,
+        oper_yn,
+        DATE_FORMAT(reg_dt, '%Y-%m-%d %H:%i:%s') AS reg_dt,
+        DATE_FORMAT(upd_dt, '%Y-%m-%d %H:%i:%s') AS upd_dt         
+    FROM
+        BRANCH         
+    WHERE
+        brch_id = 1;
+====================END====================
+2026-01-13T11:23:49.767+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-5] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchInfoController.findAll(), 반환값: <200 OK OK,[],[]>
+2026-01-13T11:23:49.768+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52d8310]
+2026-01-13T11:23:49.768+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Branch com.project.app.branch.mapper.BranchMapper.findById(Long), 반환값: Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)
+2026-01-13T11:23:49.768+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Branch com.project.app.branch.service.BranchServiceImpl.findById(Long), 반환값: Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)
+2026-01-13T11:23:49.768+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52d8310]
+2026-01-13T11:23:49.768+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52d8310]
+2026-01-13T11:23:49.769+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-2] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52d8310]
+2026-01-13T11:23:49.776+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] p6spy                                    : 
+2026-01-13T11:23:49.783+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-2] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchController.findById(Long), 반환값: <200 OK OK,Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00),[]>
+2026-01-13T11:23:49.803+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:23:49.809+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-3] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:23:49.817+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] p6spy                                    : 2026-01-13 11:23:49.817 | 7ms | statement | connection 12
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:23:49.819+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:23:49.820+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.820+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:49.831+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:23:49.831+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f963ce1]
+2026-01-13T11:23:49.832+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@24c2e07c] will be managed by Spring
+2026-01-13T11:23:49.840+09:00  WARN 21904 --- [admin-backend] [http-nio-8021-exec-3] o.m.jdbc.message.server.ErrorPacket      : Error: 1146-42S02: Table 'fitneedsdb.program' doesn't exist
+2026-01-13T11:23:49.843+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] p6spy                                    : 2026-01-13 11:23:49.842 | 9ms | statement | connection 13
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        prog_id AS progId,
+        prog_nm AS progNm,
+        sport_id AS sportId,
+        type_cd AS typeCd,
+        use_yn AS useYn,
+        one_time_amt AS oneTimeAmt,
+        rwd_game_point AS rwdGamePoint,
+        reg_dt AS regDt,
+        upd_dt AS updDt,
+        detail_type_cd AS detailTypeCd         
+    FROM
+        program         
+    ORDER BY
+        reg_dt DESC;
+====================END====================
+2026-01-13T11:23:49.844+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f963ce1]
+2026-01-13T11:23:50.054+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.mapper.ProgramMapper.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:23:50.055+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.service.ProgramServiceImpl.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:23:50.055+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f963ce1]
+2026-01-13T11:23:50.055+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6f963ce1]
+2026-01-13T11:23:50.063+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] p6spy                                    : 2026-01-13 11:23:50.063 | 6ms | rollback | connection 13
+===================START===================
+2026-01-13T11:23:50.072+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: ResponseEntity com.project.app.program.controller.ProgramController.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:23:50.085+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:23:50.085+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@65567bfb]
+2026-01-13T11:23:50.086+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@273ea797] will be managed by Spring
+2026-01-13T11:23:50.093+09:00  WARN 21904 --- [admin-backend] [http-nio-8021-exec-3] o.m.jdbc.message.server.ErrorPacket      : Error: 1146-42S02: Table 'fitneedsdb.program' doesn't exist
+2026-01-13T11:23:50.094+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] p6spy                                    : 2026-01-13 11:23:50.094 | 7ms | statement | connection 14
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        prog_id AS progId,
+        prog_nm AS progNm,
+        sport_id AS sportId,
+        type_cd AS typeCd,
+        use_yn AS useYn,
+        one_time_amt AS oneTimeAmt,
+        rwd_game_point AS rwdGamePoint,
+        reg_dt AS regDt,
+        upd_dt AS updDt,
+        detail_type_cd AS detailTypeCd         
+    FROM
+        program         
+    ORDER BY
+        reg_dt DESC;
+====================END====================
+2026-01-13T11:23:50.094+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@65567bfb]
+2026-01-13T11:23:50.095+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.mapper.ProgramMapper.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:23:50.095+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.service.ProgramServiceImpl.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:23:50.096+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@65567bfb]
+2026-01-13T11:23:50.096+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-3] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@65567bfb]
+2026-01-13T11:23:50.103+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] p6spy                                    : 2026-01-13 11:23:50.103 | 6ms | rollback | connection 14
+===================START===================
+2026-01-13T11:23:50.110+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: ResponseEntity com.project.app.program.controller.ProgramController.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:23:50.112+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []] with root cause
+
+java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:292) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:91) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:270) ~[mariadb-java-client-3.5.6.jar:na]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java) ~[HikariCP-6.3.3.jar:na]
+	at com.p6spy.engine.wrapper.PreparedStatementWrapper.execute(PreparedStatementWrapper.java:362) ~[p6spy-3.9.0.jar:na]
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142) ~[mybatis-3.5.19.jar:3.5.19]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333) ~[mybatis-spring-3.0.5.jar:3.0.5]
+	at jdk.proxy2/jdk.proxy2.$Proxy159.selectList(Unknown Source) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194) ~[mybatis-spring-3.0.5.jar:3.0.5]
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86) ~[mybatis-3.5.19.jar:3.5.19]
+	at jdk.proxy4/jdk.proxy4.$Proxy185.findAll(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223) ~[spring-aop-6.2.12.jar:6.2.12]
+	at jdk.proxy4/jdk.proxy4.$Proxy186.findAll(Unknown Source) ~[na:na]
+	at com.project.app.program.service.ProgramServiceImpl.findAll(ProgramServiceImpl.java:21) ~[main/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.12.jar:6.2.12]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.12.jar:6.2.12]
+	at com.project.app.program.service.ProgramServiceImpl$$SpringCGLIB$$0.findAll(<generated>) ~[main/:na]
+	at com.project.app.program.controller.ProgramController.findAll(ProgramController.java:24) ~[main/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.12.jar:6.2.12]
+	at com.project.app.program.controller.ProgramController$$SpringCGLIB$$0.findAll(<generated>) ~[main/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.48.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.48.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at com.project.app.config.security.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:56) ~[main/:na]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319) ~[spring-security-config-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240) ~[spring-security-config-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1774) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-01-13T11:23:50.143+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:23:50.153+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-3] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:23:50.162+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] p6spy                                    : 2026-01-13 11:23:50.162 | 7ms | statement | connection 15
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:23:50.163+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:23:50.163+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:23:50.163+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-3] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:38.766+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:38.791+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-6] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:38.802+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] p6spy                                    : 2026-01-13 11:24:38.802 | 9ms | statement | connection 16
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:38.805+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:38.806+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:38.806+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:38.819+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:24:38.820+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc48475]
+2026-01-13T11:24:38.820+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@dbf3e42] will be managed by Spring
+2026-01-13T11:24:38.830+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] p6spy                                    : 2026-01-13 11:24:38.830 | 8ms | statement | connection 17
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        brch_id,
+        brch_nm,
+        addr,
+        NULL AS phone,
+        oper_yn,
+        DATE_FORMAT(reg_dt, '%Y-%m-%d %H:%i:%s') AS reg_dt,
+        DATE_FORMAT(upd_dt, '%Y-%m-%d %H:%i:%s') AS upd_dt         
+    FROM
+        BRANCH         
+    ORDER BY
+        brch_id ASC;
+====================END====================
+2026-01-13T11:24:38.831+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc48475]
+2026-01-13T11:24:38.832+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.mapper.BranchMapper.findAll(), 반환값: [Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)]
+2026-01-13T11:24:38.832+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.service.BranchServiceImpl.findAll(), 반환값: [Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)]
+2026-01-13T11:24:38.833+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc48475]
+2026-01-13T11:24:38.833+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc48475]
+2026-01-13T11:24:38.833+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-6] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3cc48475]
+2026-01-13T11:24:38.863+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] p6spy                                    : 
+2026-01-13T11:24:38.876+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-6] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchController.findAll(), 반환값: <200 OK OK,[Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)],[]>
+2026-01-13T11:24:42.947+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:42.947+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:42.970+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-8] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:42.970+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-7] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:42.978+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] p6spy                                    : 2026-01-13 11:24:42.977 | 6ms | statement | connection 19
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:42.978+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] p6spy                                    : 2026-01-13 11:24:42.978 | 7ms | statement | connection 18
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:42.980+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:42.980+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:42.980+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:42.980+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:42.981+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:42.981+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:42.991+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:24:42.991+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@326fccf5]
+2026-01-13T11:24:42.991+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@1d348842] will be managed by Spring
+2026-01-13T11:24:42.999+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] p6spy                                    : 2026-01-13 11:24:42.999 | 6ms | statement | connection 21
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        brch_id,
+        brch_nm,
+        addr,
+        NULL AS phone,
+        oper_yn,
+        DATE_FORMAT(reg_dt, '%Y-%m-%d %H:%i:%s') AS reg_dt,
+        DATE_FORMAT(upd_dt, '%Y-%m-%d %H:%i:%s') AS upd_dt         
+    FROM
+        BRANCH         
+    ORDER BY
+        brch_id ASC;
+====================END====================
+2026-01-13T11:24:43.000+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@326fccf5]
+2026-01-13T11:24:43.000+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.mapper.BranchMapper.findAll(), 반환값: [Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)]
+2026-01-13T11:24:43.001+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.service.BranchServiceImpl.findAll(), 반환값: [Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)]
+2026-01-13T11:24:43.001+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@326fccf5]
+2026-01-13T11:24:43.001+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@326fccf5]
+2026-01-13T11:24:43.001+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] p6spy                                    : 2026-01-13 11:24:43.001 | 6ms | statement | connection 20
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        st1_0.sport_id,
+        st1_0.del_dt,
+        st1_0.reg_dt,
+        st1_0.sport_memo,
+        st1_0.sport_nm,
+        st1_0.upd_dt,
+        st1_0.use_yn 
+    from
+        SPORT_TYPE st1_0;
+====================END====================
+2026-01-13T11:24:43.001+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-7] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@326fccf5]
+2026-01-13T11:24:43.001+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List org.springframework.data.repository.ListCrudRepository.findAll(), 반환값: []
+2026-01-13T11:24:43.002+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.sportTypes.service.SportTypeService.list(), 반환값: []
+2026-01-13T11:24:43.008+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] p6spy                                    : 
+2026-01-13T11:24:43.008+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] p6spy                                    : 
+2026-01-13T11:24:43.015+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-7] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchController.findAll(), 반환값: <200 OK OK,[Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)],[]>
+2026-01-13T11:24:43.015+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] c.p.a.s.controller.SportTypeController   : Successfully retrieved 0 sport types
+2026-01-13T11:24:43.016+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-8] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.sportTypes.controller.SportTypeController.list(), 반환값: <200 OK OK,[],[]>
+2026-01-13T11:24:43.034+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:43.035+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:43.044+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-9] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:43.044+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-10] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:43.054+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] p6spy                                    : 2026-01-13 11:24:43.053 | 7ms | statement | connection 22
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:43.054+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] p6spy                                    : 2026-01-13 11:24:43.053 | 6ms | statement | connection 23
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:43.055+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:43.055+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:43.057+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.057+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.057+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.057+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.069+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:24:43.069+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:24:43.069+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@618542c1]
+2026-01-13T11:24:43.069+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46d8ebe7]
+2026-01-13T11:24:43.069+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@7bccae1a] will be managed by Spring
+2026-01-13T11:24:43.069+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@398b17eb] will be managed by Spring
+2026-01-13T11:24:43.079+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] p6spy                                    : 2026-01-13 11:24:43.079 | 6ms | statement | connection 25
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        brch_id,
+        brch_nm,
+        addr,
+        NULL AS phone,
+        oper_yn,
+        DATE_FORMAT(reg_dt, '%Y-%m-%d %H:%i:%s') AS reg_dt,
+        DATE_FORMAT(upd_dt, '%Y-%m-%d %H:%i:%s') AS upd_dt         
+    FROM
+        BRANCH         
+    WHERE
+        brch_id = 1;
+====================END====================
+2026-01-13T11:24:43.079+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] p6spy                                    : 2026-01-13 11:24:43.079 | 7ms | statement | connection 24
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        br_info_id,
+        brch_id,
+        open_time,
+        close_time,
+        break_start_time,
+        break_end_time,
+        holiday_info,
+        policy_info,
+        DATE_FORMAT(creat_at, '%Y-%m-%d %H:%i:%s') AS creat_at,
+        DATE_FORMAT(upd_at, '%Y-%m-%d %H:%i:%s') AS upd_at         
+    FROM
+        BRANCH_INFO         
+    ORDER BY
+        creat_at DESC;
+====================END====================
+2026-01-13T11:24:43.080+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@618542c1]
+2026-01-13T11:24:43.081+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46d8ebe7]
+2026-01-13T11:24:43.081+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.mapper.BranchInfoMapper.findAll(), 반환값: []
+2026-01-13T11:24:43.081+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Branch com.project.app.branch.mapper.BranchMapper.findById(Long), 반환값: Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)
+2026-01-13T11:24:43.081+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: List com.project.app.branch.service.BranchInfoServiceImpl.findAll(), 반환값: []
+2026-01-13T11:24:43.081+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Branch com.project.app.branch.service.BranchServiceImpl.findById(Long), 반환값: Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00)
+2026-01-13T11:24:43.081+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@618542c1]
+2026-01-13T11:24:43.081+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46d8ebe7]
+2026-01-13T11:24:43.081+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@618542c1]
+2026-01-13T11:24:43.081+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46d8ebe7]
+2026-01-13T11:24:43.081+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-9] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@618542c1]
+2026-01-13T11:24:43.082+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-10] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@46d8ebe7]
+2026-01-13T11:24:43.089+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] p6spy                                    : 
+2026-01-13T11:24:43.089+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] p6spy                                    : 
+2026-01-13T11:24:43.097+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-9] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchInfoController.findAll(), 반환값: <200 OK OK,[],[]>
+2026-01-13T11:24:43.097+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-10] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: ResponseEntity com.project.app.branch.controller.BranchController.findById(Long), 반환값: <200 OK OK,Branch(brchId=1, brchNm=수원본점, addr=경기도 수원시, phone=null, operYn=1, regDt=2026-01-13 11:22:00, updDt=2026-01-13 11:22:00),[]>
+2026-01-13T11:24:43.118+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:43.128+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-4] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:43.138+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:24:43.138 | 8ms | statement | connection 26
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:43.139+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:43.140+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.140+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.150+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:24:43.150+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@139e4056]
+2026-01-13T11:24:43.151+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@5f81d977] will be managed by Spring
+2026-01-13T11:24:43.158+09:00  WARN 21904 --- [admin-backend] [http-nio-8021-exec-4] o.m.jdbc.message.server.ErrorPacket      : Error: 1146-42S02: Table 'fitneedsdb.program' doesn't exist
+2026-01-13T11:24:43.159+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:24:43.159 | 7ms | statement | connection 27
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        prog_id AS progId,
+        prog_nm AS progNm,
+        sport_id AS sportId,
+        type_cd AS typeCd,
+        use_yn AS useYn,
+        one_time_amt AS oneTimeAmt,
+        rwd_game_point AS rwdGamePoint,
+        reg_dt AS regDt,
+        upd_dt AS updDt,
+        detail_type_cd AS detailTypeCd         
+    FROM
+        program         
+    ORDER BY
+        reg_dt DESC;
+====================END====================
+2026-01-13T11:24:43.159+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@139e4056]
+2026-01-13T11:24:43.160+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.mapper.ProgramMapper.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:24:43.160+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.service.ProgramServiceImpl.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:24:43.160+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@139e4056]
+2026-01-13T11:24:43.160+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@139e4056]
+2026-01-13T11:24:43.167+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:24:43.167 | 6ms | rollback | connection 27
+===================START===================
+2026-01-13T11:24:43.174+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: ResponseEntity com.project.app.program.controller.ProgramController.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:24:43.183+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Creating a new SqlSession
+2026-01-13T11:24:43.183+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d8f848c]
+2026-01-13T11:24:43.183+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] o.m.s.t.SpringManagedTransaction         : JDBC Connection [com.p6spy.engine.wrapper.ConnectionWrapper@4bb1559c] will be managed by Spring
+2026-01-13T11:24:43.190+09:00  WARN 21904 --- [admin-backend] [http-nio-8021-exec-4] o.m.jdbc.message.server.ErrorPacket      : Error: 1146-42S02: Table 'fitneedsdb.program' doesn't exist
+2026-01-13T11:24:43.191+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:24:43.191 | 6ms | statement | connection 28
+===================START===================
+  << Query >>
+MyBatis: 
+    SELECT
+        prog_id AS progId,
+        prog_nm AS progNm,
+        sport_id AS sportId,
+        type_cd AS typeCd,
+        use_yn AS useYn,
+        one_time_amt AS oneTimeAmt,
+        rwd_game_point AS rwdGamePoint,
+        reg_dt AS regDt,
+        upd_dt AS updDt,
+        detail_type_cd AS detailTypeCd         
+    FROM
+        program         
+    ORDER BY
+        reg_dt DESC;
+====================END====================
+2026-01-13T11:24:43.191+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d8f848c]
+2026-01-13T11:24:43.191+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.mapper.ProgramMapper.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:24:43.192+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: List com.project.app.program.service.ProgramServiceImpl.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:24:43.192+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d8f848c]
+2026-01-13T11:24:43.192+09:00 DEBUG 21904 --- [admin-backend] [http-nio-8021-exec-4] org.mybatis.spring.SqlSessionUtils       : Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d8f848c]
+2026-01-13T11:24:43.198+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:24:43.198 | 6ms | rollback | connection 28
+===================START===================
+2026-01-13T11:24:43.205+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [Error] 메소드 실행 중 예외 발생: ResponseEntity com.project.app.program.controller.ProgramController.findAll(), 에러: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []
+2026-01-13T11:24:43.207+09:00 ERROR 21904 --- [admin-backend] [http-nio-8021-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+### The error may exist in file [E:\b_kimmh\fitneeds\admin-backend\bin\main\mapper\ProgramMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT             prog_id AS progId,             prog_nm AS progNm,             sport_id AS sportId,             type_cd AS typeCd,             use_yn AS useYn,             one_time_amt AS oneTimeAmt,             rwd_game_point AS rwdGamePoint,             reg_dt AS regDt,             upd_dt AS updDt,             detail_type_cd AS detailTypeCd         FROM program         ORDER BY reg_dt DESC
+### Cause: java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+; bad SQL grammar []] with root cause
+
+java.sql.SQLSyntaxErrorException: (conn=217) Table 'fitneedsdb.program' doesn't exist
+	at org.mariadb.jdbc.export.ExceptionFactory.createException(ExceptionFactory.java:292) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.export.ExceptionFactory.create(ExceptionFactory.java:386) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.message.ClientMessage.readPacket(ClientMessage.java:187) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.readPacket(StandardClient.java:1376) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.readResults(StandardClient.java:1315) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.readResponse(StandardClient.java:1234) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.client.impl.StandardClient.execute(StandardClient.java:1158) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:91) ~[mariadb-java-client-3.5.6.jar:na]
+	at org.mariadb.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:270) ~[mariadb-java-client-3.5.6.jar:na]
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44) ~[HikariCP-6.3.3.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java) ~[HikariCP-6.3.3.jar:na]
+	at com.p6spy.engine.wrapper.PreparedStatementWrapper.execute(PreparedStatementWrapper.java:362) ~[p6spy-3.9.0.jar:na]
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:90) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142) ~[mybatis-3.5.19.jar:3.5.19]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333) ~[mybatis-spring-3.0.5.jar:3.0.5]
+	at jdk.proxy2/jdk.proxy2.$Proxy159.selectList(Unknown Source) ~[na:na]
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194) ~[mybatis-spring-3.0.5.jar:3.0.5]
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141) ~[mybatis-3.5.19.jar:3.5.19]
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86) ~[mybatis-3.5.19.jar:3.5.19]
+	at jdk.proxy4/jdk.proxy4.$Proxy185.findAll(Unknown Source) ~[na:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:223) ~[spring-aop-6.2.12.jar:6.2.12]
+	at jdk.proxy4/jdk.proxy4.$Proxy186.findAll(Unknown Source) ~[na:na]
+	at com.project.app.program.service.ProgramServiceImpl.findAll(ProgramServiceImpl.java:21) ~[main/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.12.jar:6.2.12]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.12.jar:6.2.12]
+	at com.project.app.program.service.ProgramServiceImpl$$SpringCGLIB$$0.findAll(<generated>) ~[main/:na]
+	at com.project.app.program.controller.ProgramController.findAll(ProgramController.java:24) ~[main/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.aspectj.AspectJAfterAdvice.invoke(AspectJAfterAdvice.java:49) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.12.jar:6.2.12]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.12.jar:6.2.12]
+	at com.project.app.program.controller.ProgramController$$SpringCGLIB$$0.findAll(<generated>) ~[main/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564) ~[tomcat-embed-core-10.1.48.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.48.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at com.project.app.config.security.JwtAuthenticationFilter.doFilter(JwtAuthenticationFilter.java:56) ~[main/:na]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319) ~[spring-security-config-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267) ~[spring-webmvc-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240) ~[spring-security-config-6.5.6.jar:6.5.6]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.2.12.jar:6.2.12]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1774) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.48.jar:10.1.48]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-01-13T11:24:43.218+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: boolean com.project.app.config.security.JwtTokenProvider.validateToken(String), 반환값: true
+2026-01-13T11:24:43.226+09:00 TRACE 21904 --- [admin-backend] [http-nio-8021-exec-4] org.hibernate.orm.jdbc.bind              : binding parameter (1:VARCHAR) <- [ed9d4447328d404faa6f99c6fb3958f1]
+2026-01-13T11:24:43.235+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] p6spy                                    : 2026-01-13 11:24:43.234 | 7ms | statement | connection 29
+===================START===================
+ << Query >>
+Hibernate: 
+    select
+        ua1_0.user_id,
+        ua1_0.agree_at,
+        ua1_0.brch_id,
+        ua1_0.email,
+        ua1_0.is_active,
+        ua1_0.password,
+        ua1_0.phone_number,
+        ua1_0.role,
+        ua1_0.user_name 
+    from
+        USERS_ADMIN ua1_0 
+    where
+        ua1_0.user_id='ed9d4447328d404faa6f99c6fb3958f1';
+====================END====================
+2026-01-13T11:24:43.236+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Optional com.project.app.userAdmin.repository.UserAdminRepository.findByUserId(String), 반환값: Optional[UserAdmin(userId=ed9d4447328d404faa6f99c6fb3958f1, email=admin@naver.com, password=$2a$10$GRulCgRcUsa.lMJ.By4ja.Spr1g1mHdrmMT7gdF2vYoiwMWhDC09y, userName=관리자, phoneNumber=123123, role=USER, agreeAt=2026-01-13T08:59:40, isActive=true, brchId=null)]
+2026-01-13T11:24:43.237+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: UserDetails com.project.app.login.service.CustomUserDetailsService.loadUserByUsername(String), 반환값: org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]]
+2026-01-13T11:24:43.237+09:00  INFO 21904 --- [admin-backend] [http-nio-8021-exec-4] com.project.app.aspect.LoggingAspect     : [AfterReturning] 메소드 실행 성공: Authentication com.project.app.config.security.JwtTokenProvider.getAuthentication(String), 반환값: UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=ed9d4447328d404faa6f99c6fb3958f1, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_USER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_USER]]
