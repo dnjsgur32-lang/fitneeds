@@ -14,8 +14,8 @@
     SELECT
       p.*,
       COUNT(c.comment_id) AS commentCount
-    FROM community_post p
-    LEFT JOIN community_comment c
+    FROM COMMUNITY_POST p
+    LEFT JOIN COMMUNITY_COMMENT c
       ON p.post_id = c.post_id
      AND c.comment_visible = 1
 
@@ -61,8 +61,8 @@
   =============================== -->
   <select id="selectCommunityPostCount" resultType="int">
     SELECT COUNT(DISTINCT p.post_id)
-    FROM community_post p
-    LEFT JOIN community_comment c
+    FROM COMMUNITY_POST p
+    LEFT JOIN COMMUNITY_COMMENT c
       ON p.post_id = c.post_id
      AND c.comment_visible = 1
 
@@ -89,7 +89,7 @@
   =============================== -->
   <select id="selectRecruitJoinCountByPostId" resultType="int">
     SELECT COUNT(*)
-    FROM community_recruit_join
+    FROM COMMUNITY_RECRUIT_JOIN
     WHERE post_id = #{postId}
   </select>
 
@@ -99,7 +99,7 @@
   <select id="selectCommunityPostDetail"
           resultType="com.project.app.community.dto.CommunityPostDto">
     SELECT p.*
-    FROM community_post p
+    FROM COMMUNITY_POST p
     WHERE p.post_id = #{postId}
       AND p.post_type = 'COMMUNITY'
   </select>
@@ -108,7 +108,7 @@
        숨김 / 보이기
   =============================== -->
   <update id="updatePostVisible">
-    UPDATE community_post
+    UPDATE COMMUNITY_POST
     SET post_visible = #{postVisible},
         updated_at = NOW()
     WHERE post_id = #{postId}
@@ -123,7 +123,7 @@
     SELECT
       crj.join_id AS joinId,
       crj.user_id AS userId
-    FROM community_recruit_join crj
+    FROM COMMUNITY_RECRUIT_JOIN crj
     WHERE crj.post_id = #{postId}
     ORDER BY crj.join_id ASC
   </select>
@@ -132,7 +132,7 @@
        ADMIN 모집 참여자 삭제
   =============================== -->
   <delete id="deleteRecruitJoin">
-    DELETE FROM community_recruit_join
+    DELETE FROM COMMUNITY_RECRUIT_JOIN
     WHERE join_id = #{joinId}
   </delete>
 
@@ -140,7 +140,7 @@
        ADMIN 게시글 삭제
   =============================== -->
   <delete id="deleteCommunityPost">
-    DELETE FROM community_post
+    DELETE FROM COMMUNITY_POST
     WHERE post_id = #{postId}
       AND post_type = 'COMMUNITY'
   </delete>

@@ -27,13 +27,10 @@
             cp.created_at,
             cp.updated_at,
 
-            -- 작성자 / 지점 표시용
-            s.staff_nm   AS writerName,
-            b.brch_nm    AS branchName
+            -- 지점명 표시용
+            b.brch_nm AS branch_name
 
-        FROM community_post cp
-        LEFT JOIN staff s
-               ON cp.writer_id = s.staff_id
+        FROM COMMUNITY_POST cp
         LEFT JOIN branch b
                ON cp.branch_id = b.brch_id
 
@@ -63,13 +60,10 @@
             cp.created_at,
             cp.updated_at,
 
-            -- 작성자 / 지점 표시용
-            s.staff_nm   AS writerName,
-            b.brch_nm    AS branchName
+            -- 지점명 표시용
+            b.brch_nm AS branch_name
 
-        FROM community_post cp
-        LEFT JOIN staff s
-               ON cp.writer_id = s.staff_id
+        FROM COMMUNITY_POST cp
         LEFT JOIN branch b
                ON cp.branch_id = b.brch_id
 
@@ -87,7 +81,7 @@
             useGeneratedKeys="true"
             keyProperty="postId">
 
-        INSERT INTO community_post
+        INSERT INTO COMMUNITY_POST
         (
             post_type,
             title,
@@ -120,12 +114,11 @@
 
     <!-- =========================
          공지사항 수정 (ADMIN)
-         - 종료 날짜 수정 가능
     ========================= -->
     <update id="updateNotice"
             parameterType="com.project.app.notice.dto.NoticeDto">
 
-        UPDATE community_post
+        UPDATE COMMUNITY_POST
         SET
             title = #{title},
             content = #{content},
@@ -139,11 +132,10 @@
 
     <!-- =========================
          공지사항 숨김 / 보이기 (ADMIN)
-         - is_visible만 사용
     ========================= -->
     <update id="updateVisible">
 
-        UPDATE community_post
+        UPDATE COMMUNITY_POST
         SET
             is_visible = #{visible},
             updated_at = NOW()
@@ -154,11 +146,10 @@
 
     <!-- =========================
          공지사항 삭제 (ADMIN)
-         - 실제 DELETE
     ========================= -->
     <delete id="deleteNotice">
 
-        DELETE FROM community_post
+        DELETE FROM COMMUNITY_POST
         WHERE post_id = #{postId}
           AND post_type = 'NOTICE'
 
