@@ -1,7 +1,5 @@
 package com.project.app.program.entity;
 
-import java.math.BigDecimal;
-
 import org.hibernate.annotations.ColumnDefault;
 
 import com.project.app.aspect.BaseTimeEntity;
@@ -55,7 +53,15 @@ public class Program extends BaseTimeEntity {
 	@Column(name = "one_time_amt", nullable = false)
     @ColumnDefault("0")
     @Builder.Default
-    private BigDecimal oneTimeAmt = BigDecimal.ZERO; // 단건 결제 금액
-//    private BigDecimal oneTimeAmt = 0;		
+    private Integer oneTimeAmt = 0;		// 단건 결제 금액
 	
+<<<<<<< HEAD
+=======
+	@Column(name = "rwd_game_pnt", nullable = false)
+    @ColumnDefault("0")
+    @Builder.Default
+    private Integer rwdGamePnt = 0;		//게이미케이션 포인트
+	
+	
+>>>>>>> parent of da1f75c (aws db 에 맞게 프로그램 수정 함. 개인 패키지 확인 필요. 및 수정.)
 }

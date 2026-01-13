@@ -1,6 +1,5 @@
 package com.project.app.schedule.dto;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -29,6 +28,10 @@ public class ScheduleResponseDto {
     private String progNm;
     private boolean progUseYn;
     private Integer oneTimeAmt;
+<<<<<<< HEAD
+=======
+    private Integer rwdGamePnt;
+>>>>>>> parent of da1f75c (aws db 에 맞게 프로그램 수정 함. 개인 패키지 확인 필요. 및 수정.)
 
     private Long sportId;
     private String sportNm;
@@ -60,6 +63,10 @@ public class ScheduleResponseDto {
                 .progNm(schedule.getProgram().getProgNm())
                 .progUseYn(schedule.getProgram().isUseYn())
                 .oneTimeAmt(schedule.getProgram().getOneTimeAmt())
+<<<<<<< HEAD
+=======
+                .rwdGamePnt(schedule.getProgram().getRwdGamePnt())
+>>>>>>> parent of da1f75c (aws db 에 맞게 프로그램 수정 함. 개인 패키지 확인 필요. 및 수정.)
                 .sportId(schedule.getProgram().getSportType().getSportId())
                 .sportNm(schedule.getProgram().getSportType().getSportNm())
                 .sportMemo(schedule.getProgram().getSportType().getSportMemo())
