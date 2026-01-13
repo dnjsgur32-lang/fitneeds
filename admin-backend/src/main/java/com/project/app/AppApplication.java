@@ -1,32 +1,9 @@
 package com.project.app;
 
-import java.time.LocalDateTime;
-import java.util.Random;
-
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.client.RestTemplate;
-
-import com.project.app.config.util.UserIdGenerator;
-import com.project.app.user.entity.User;
-import com.project.app.user.repository.UserRepository;
-import com.project.app.userAdmin.entity.UserAdmin;
-import com.project.app.userAdmin.repository.BranchRepository;
-import com.project.app.userAdmin.repository.UserAdminRepository;
-import com.project.app.branch.service.BranchService;
-import com.project.app.sportTypes.service.SportTypeService;
-import com.project.app.sportTypes.entity.SportType;
-import com.project.app.payment.service.PaymentService;
-import com.project.app.payment.service.PassProductService;
-import com.project.app.payment.service.PassLogService;
-import com.project.app.payment.domain.Payment;
-import com.project.app.payment.domain.PassProduct;
-import com.project.app.payment.domain.PassLog;
-import com.project.app.program.service.ProgramService;
-import com.project.app.program.domain.Program;
 
 /**
  * Spring Boot 애플리케이션의 시작점 (메인 클래스)

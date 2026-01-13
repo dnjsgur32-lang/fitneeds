@@ -1,5 +1,7 @@
 package com.project.app.program.dto;
 
+import java.math.BigDecimal;
+
 import com.project.app.admin.dto.TeacherInfoResponseDto;
 import com.project.app.program.entity.Program;
 
