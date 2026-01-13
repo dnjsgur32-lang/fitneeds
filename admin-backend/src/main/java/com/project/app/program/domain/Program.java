@@ -22,7 +22,6 @@ public class Program {
     private String typeCd;
     private Integer useYn;
     private Integer oneTimeAmt;
-    private Integer rwdGamePoint;
     private LocalDateTime regDt;
     private LocalDateTime updDt;
     private String detailTypeCd;

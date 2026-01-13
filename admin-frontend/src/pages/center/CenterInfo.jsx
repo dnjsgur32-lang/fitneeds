@@ -59,7 +59,6 @@ function CenterInfo() {
     typeCd: 'PERSONAL',
     useYn: 1,
     oneTimeAmt: 0,
-    rwdGamePoint: 0,
     detailTypeCd: ''
   })
 
@@ -341,7 +340,6 @@ function CenterInfo() {
       typeCd: 'PERSONAL',
       useYn: 1,
       oneTimeAmt: '',
-      rwdGamePoint: '',
       detailTypeCd: ''
     })
     setShowProgramModal(true)
@@ -366,7 +364,6 @@ function CenterInfo() {
       typeCd: program.typeCd || 'PERSONAL',
       useYn: program.useYn !== undefined ? program.useYn : 1,
       oneTimeAmt: program.oneTimeAmt ? String(program.oneTimeAmt) : '',
-      rwdGamePoint: program.rwdGamePoint ? String(program.rwdGamePoint) : '',
       detailTypeCd: program.detailTypeCd || ''
     })
     setShowProgramModal(true)
@@ -390,7 +387,7 @@ function CenterInfo() {
     setProgramFormData(prev => ({
       ...prev,
       [name]: name === 'useYn' ? (value === '1' ? 1 : 0) : 
-              (name === 'oneTimeAmt' || name === 'rwdGamePoint' ? (value === '' ? '' : parseInt(value)) : value)
+              (name === 'oneTimeAmt' ? (value === '' ? '' : parseInt(value)) : value)
     }))
   }
 
@@ -400,8 +397,8 @@ function CenterInfo() {
       return
     }
     
-    if (!programFormData.oneTimeAmt || !programFormData.rwdGamePoint) {
-      alert('1회 금액과 보상 게임 포인트를 선택해주세요.')
+    if (!programFormData.oneTimeAmt) {
+      alert('1회 금액을 선택해주세요.')
       return
     }
 
@@ -425,8 +422,7 @@ function CenterInfo() {
         typeCd: programFormData.typeCd,
         useYn: programFormData.useYn,
         oneTimeAmt: parseInt(programFormData.oneTimeAmt),
-        rwdGamePoint: parseInt(programFormData.rwdGamePoint),
-        detailTypeCd: programFormData.detailTypeCd || null
+        detailTypeCd: programFormData.detailTypeCd && programFormData.detailTypeCd.trim() !== '' ? programFormData.detailTypeCd : null
       }
 
       if (editingProgram) {
@@ -440,7 +436,9 @@ function CenterInfo() {
       loadPrograms()
     } catch (error) {
       console.error('Failed to save program:', error)
-      alert('저장에 실패했습니다. ' + (error.response?.data?.message || error.message))
+      console.error('Error response:', error.response?.data)
+      const errorMsg = error.response?.data?.message || error.response?.data || error.message
+      alert('저장에 실패했습니다. ' + JSON.stringify(errorMsg))
     }
   }
 
@@ -939,14 +937,6 @@ function CenterInfo() {
                       fontSize: '15px',
                       color: '#212529',
                       whiteSpace: 'nowrap'
-                    }}>보상 포인트</th>
-                    <th style={{
-                      padding: '18px 12px',
-                      textAlign: 'center',
-                      fontWeight: '700',
-                      fontSize: '15px',
-                      color: '#212529',
-                      whiteSpace: 'nowrap'
                     }}>상태</th>
                     <th style={{
                       padding: '18px 12px',
@@ -1078,22 +1068,7 @@ function CenterInfo() {
                         }}>
                           {program.oneTimeAmt?.toLocaleString() || 0}원
                         </td>
-                        <td style={{
-                          padding: '18px 12px',
-                          textAlign: 'center',
-                          fontWeight: '700',
-                          fontSize: '15px',
-                          color: '#2980b9'
-                        }}>
-                          <span style={{
-                            padding: '6px 12px',
-                            background: '#e3f2fd',
-                            borderRadius: '6px',
-                            display: 'inline-block'
-                          }}>
-                            {program.rwdGamePoint || 0} P
-                          </span>
-                        </td>
+                        
                         <td style={{
                           padding: '18px 12px',
                           textAlign: 'center'
@@ -1379,40 +1354,7 @@ function CenterInfo() {
                   </select>
                 </div>
 
-                <div>
-                  <label style={{ 
-                    display: 'block', 
-                    marginBottom: '8px', 
-                    fontSize: '14px',
-                    fontWeight: '500'
-                  }}>
-                    보상 게임 포인트 *
-                  </label>
-                  <select
-                    name="rwdGamePoint"
-                    value={programFormData.rwdGamePoint || ''}
-                    onChange={handleProgramChange}
-                    required
-                    style={{
-                      width: '100%',
-                      padding: '10px',
-                      border: '1px solid #ddd',
-                      borderRadius: '8px',
-                      fontSize: '14px',
-                      boxSizing: 'border-box'
-                    }}
-                  >
-                    <option value="">선택하세요</option>
-                    <option value="100">100 포인트</option>
-                    <option value="150">150 포인트</option>
-                    <option value="200">200 포인트</option>
-                    <option value="250">250 포인트</option>
-                    <option value="300">300 포인트</option>
-                    <option value="350">350 포인트</option>
-                    <option value="400">400 포인트</option>
-                    <option value="500">500 포인트</option>
-                  </select>
-                </div>
+                
               </div>
 
               <div>
