@@ -35,7 +35,7 @@ public class AttendanceService {
 
                     return AttendanceScheduleDto.of(
                         ((Number) s.get("schdId")).longValue(),
-                        (String) s.get("userId"),
+                        (String) s.get("user_id"), // 수정
                         String.valueOf(s.get("strtDt")),
                         String.valueOf(s.get("strtTm")),
                         String.valueOf(s.get("endTm")),
@@ -49,9 +49,6 @@ public class AttendanceService {
                 .toList();
     }
 
-
-    
- // 2️. 상세 조회
     public ScheduleDetailDto getScheduleDetail(Long schdId, String loginUserId) {
 
         Map<String, Object> schedule = scheduleRepository.findBySchdId(schdId);
@@ -59,12 +56,12 @@ public class AttendanceService {
             throw new IllegalArgumentException("출석 스케줄이 없습니다.");
         }
 
-        if (!schedule.get("userId").equals(loginUserId)) {
+        if (!schedule.get("user_id").equals(loginUserId)) { // 수정
             throw new AccessDeniedException("접근 권한 없음");
         }
 
         List<Map<String, Object>> reservations = reservationRepository.findReservationsBySchdId(schdId);
-        
+
         List<ReservationDto> reservationDtos = reservations.stream()
             .map(r -> ReservationDto.of(
                 ((Number) r.get("rsv_id")).longValue(),
@@ -85,12 +82,13 @@ public class AttendanceService {
                 .filter(r -> "ABSENT".equals(r.getSttsCd()))
                 .count();
 
+        // SummaryDto 순서: reserved(total), canceled(absent), attended
         return ScheduleDetailDto.of(
                 SummaryDto.of(total, absent, attended),
                 reservationDtos
         );
     }
-    
+
     @Transactional
     public void updateAttendanceStatus(
             Long schdId,
@@ -103,7 +101,7 @@ public class AttendanceService {
             throw new IllegalArgumentException("출석 스케줄이 없습니다.");
         }
 
-        if (!schedule.get("user_id").equals(loginUserId)) {
+        if (!schedule.get("user_id").equals(loginUserId)) { // 수정
             throw new AccessDeniedException("접근 권한 없음");
         }
 
@@ -115,5 +113,4 @@ public class AttendanceService {
 
         reservationRepository.updateStatus(reservationId, sttsCd);
     }
-
 }
