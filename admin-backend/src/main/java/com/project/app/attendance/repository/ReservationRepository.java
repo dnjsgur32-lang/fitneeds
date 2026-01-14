@@ -1,27 +1,32 @@
 package com.project.app.attendance.repository;
 
 import java.util.List;
+import java.util.Map;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
 
-import com.project.app.attendance.dto.ReservationDto;
-import com.project.app.attendance.entity.Reservation;
+import lombok.RequiredArgsConstructor;
 
-public interface ReservationRepository
-        extends JpaRepository<Reservation, Long> {
+@Repository
+@RequiredArgsConstructor
+public class ReservationRepository {
 
-    // 예약 목록과 사용자 정보를 직접 조인해서 DTO로 반환
-    @Query("SELECT new com.project.app.attendance.dto.ReservationDto(" +
-           "r.rsvId, r.userId, u.userName, u.phoneNumber, " +
-           "r.sttsCd, CAST(r.rsvDt AS string), CAST(r.rsvTime AS string)) " +
-           "FROM Reservation r " +
-           "JOIN User u ON r.userId = u.userId " +
-           "WHERE r.schdId = :schdId")
-    List<ReservationDto> findReservationDtosBySchdId(@Param("schdId") Long schdId);
+    private final JdbcTemplate jdbcTemplate;
 
-    // 기존 메서드 유지
-    List<Reservation> findBySchdId(Long schdId);
+    public List<Map<String, Object>> findReservationsBySchdId(Long schdId) {
+        String sql = """
+            SELECT r.rsv_id, r.user_id, u.user_name, u.phone_number,
+                   r.stts_cd, r.rsv_dt, r.rsv_time, r.schd_id
+            FROM RESERVATION r
+            JOIN USERS u ON r.user_id = u.user_id
+            WHERE r.schd_id = ?
+        """;
+        return jdbcTemplate.queryForList(sql, schdId);
+    }
+
+    public void updateStatus(Long rsvId, String sttsCd) {
+        String sql = "UPDATE RESERVATION SET stts_cd = ? WHERE rsv_id = ?";
+        jdbcTemplate.update(sql, sttsCd, rsvId);
+    }
 }
-

@@ -1,11 +1,5 @@
 package com.project.app.attendance.dto;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
-import com.project.app.attendance.entity.AttendanceSchedule;
-import com.project.app.attendance.repository.AttendanceScheduleView;
-
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,18 +10,12 @@ public class AttendanceScheduleDto {
 
     private final Long schdId;
     private final String userId;
-    private final LocalDate strtDt;
-    private final LocalTime strtTm;
+    private final String strtDt;
+    private final String strtTm;
     private final String sttsCd;
 
-    public static AttendanceScheduleDto from(AttendanceScheduleView view) {
-        return new AttendanceScheduleDto(
-                view.getSchdId(),
-                view.getUserId(),
-                view.getStrtDt(),
-                view.getStrtTm(),
-                view.getSttsCd()
-        );
+    public static AttendanceScheduleDto of(Long schdId, String userId, String strtDt, String strtTm, String sttsCd) {
+        return new AttendanceScheduleDto(schdId, userId, strtDt, strtTm, sttsCd);
     }
 }
 
