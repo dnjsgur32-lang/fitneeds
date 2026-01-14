@@ -3,11 +3,11 @@ package com.project.app.attendance.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -15,6 +15,7 @@ import com.project.app.attendance.dto.AttendanceScheduleDto;
 import com.project.app.attendance.dto.AttendanceUpdateRequest;
 import com.project.app.attendance.dto.ScheduleDetailDto;
 import com.project.app.attendance.service.AttendanceService;
+import com.project.app.config.security.JwtTokenProvider;
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,15 +25,16 @@ import lombok.RequiredArgsConstructor;
 public class AttendanceController {
 
     private final AttendanceService attendanceService;
+    private final JwtTokenProvider jwtTokenProvider;
 
     // 1️ 출석 관리 스케줄 목록
     @GetMapping
     public ResponseEntity<List<AttendanceScheduleDto>> getMySchedules(
-            @AuthenticationPrincipal String loginUserId
+            @RequestHeader(value = "Authorization", required = false) String authHeader
     ) {
+        String loginUserId = extractUserIdFromToken(authHeader);
         return ResponseEntity.ok(
                 attendanceService.getMySchedules(loginUserId)
-//        		 attendanceService.getMySchedules("inst-001")
         );
     }
     
@@ -40,11 +42,11 @@ public class AttendanceController {
     @GetMapping("/{schdId}")
     public ResponseEntity<ScheduleDetailDto> getScheduleDetail(
             @PathVariable("schdId") Long schdId,
-             @AuthenticationPrincipal String loginUserId
+            @RequestHeader(value = "Authorization", required = false) String authHeader
     ) {
+        String loginUserId = extractUserIdFromToken(authHeader);
         return ResponseEntity.ok(
               attendanceService.getScheduleDetail(schdId, loginUserId)
-            //attendanceService.getScheduleDetail(schdId, "inst-001")             
         );
     }
     
@@ -54,8 +56,9 @@ public class AttendanceController {
             @PathVariable("schdId") Long schdId,
             @PathVariable("reservationId") Long reservationId,
             @RequestBody AttendanceUpdateRequest dto,
-            @AuthenticationPrincipal String loginUserId
+            @RequestHeader(value = "Authorization", required = false) String authHeader
     ) {
+        String loginUserId = extractUserIdFromToken(authHeader);
         attendanceService.updateAttendanceStatus(
                 schdId,
                 reservationId,
@@ -64,4 +67,16 @@ public class AttendanceController {
         );
         return ResponseEntity.ok().build();
     }
+    
+    private String extractUserIdFromToken(String authHeader) {
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            if (jwtTokenProvider.validateToken(token)) {
+                return jwtTokenProvider.getUserPk(token);
+            }
+            throw new IllegalArgumentException("Token expired or invalid");
+        }
+        throw new IllegalArgumentException("Invalid or missing Authorization header");
+    }
+
 }

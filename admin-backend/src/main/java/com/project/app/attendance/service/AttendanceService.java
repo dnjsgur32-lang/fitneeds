@@ -3,7 +3,6 @@ package com.project.app.attendance.service;
 import java.util.List;
 
 import java.util.Map;
-import java.util.stream.Collectors;
 
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -30,15 +29,26 @@ public class AttendanceService {
         List<Map<String, Object>> schedules = scheduleRepository.findByUserId(loginUserId);
 
         return schedules.stream()
-                .map(s -> AttendanceScheduleDto.of(
-                    ((Number) s.get("schdId")).longValue(),
-                    (String) s.get("userId"),
-                    String.valueOf(s.get("strtDt")),
-                    String.valueOf(s.get("strtTm")),
-                    (String) s.get("sttsCd")
-                ))
+                .map(s -> {
+                    Number currentCountNum = (Number) s.get("currentCount");
+                    Number maxCountNum = (Number) s.get("maxCount");
+
+                    return AttendanceScheduleDto.of(
+                        ((Number) s.get("schdId")).longValue(),
+                        (String) s.get("userId"),
+                        String.valueOf(s.get("strtDt")),
+                        String.valueOf(s.get("strtTm")),
+                        String.valueOf(s.get("endTm")),
+                        (String) s.get("branchName"),
+                        (String) s.get("programName"),
+                        currentCountNum != null ? currentCountNum.intValue() : 0,
+                        maxCountNum != null ? maxCountNum.intValue() : 0,
+                        (String) s.get("sttsCd")
+                    );
+                })
                 .toList();
     }
+
 
     
  // 2️. 상세 조회
@@ -49,7 +59,7 @@ public class AttendanceService {
             throw new IllegalArgumentException("출석 스케줄이 없습니다.");
         }
 
-        if (!schedule.get("user_id").equals(loginUserId)) {
+        if (!schedule.get("userId").equals(loginUserId)) {
             throw new AccessDeniedException("접근 권한 없음");
         }
 
