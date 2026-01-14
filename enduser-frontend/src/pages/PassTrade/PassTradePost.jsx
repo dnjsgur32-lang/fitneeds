@@ -5,6 +5,12 @@ import api from '../../api';
 
 import PassTradeDetail from './PassTradeDetail';
 import './PassTradePost.css';
+import fitnessPass from '../../assets/passes/pass-fitness.png';
+import swimPass from '../../assets/passes/pass-swim.png';
+import yogaPass from '../../assets/passes/pass-yoga.png';
+import pilatesPass from '../../assets/passes/pass-pilates.png';
+import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
+
 
 /*
   ===============================
@@ -39,12 +45,27 @@ const mockUserPasses = [
 ];
 
 const PassTradePost = () => {
+
+  /* ===============================
+    🔹 pass 이미지 매핑
+    - sportNm → pass 이미지
+    - UI 전용 상수
+    =============================== */
+  const passImageMap = {
+    헬스: fitnessPass,
+    수영: swimPass,
+    요가: yogaPass,
+    필라테스: pilatesPass,
+    주짓수: jujitsuPass,
+  };
+
   /* ===============================
      🔹 로그인 사용자 정보
      =============================== */
   const { isAuthenticated, userId, userName } = useSelector(
     (state) => state.auth
   );
+
 
   /* ===============================
      🔹 상태(state)
@@ -165,6 +186,7 @@ const PassTradePost = () => {
             saleAmount: payload.saleAmount,
             content: payload.content,
             sportNm: payload.sportNm,
+            passImage: passImageMap[payload.sportNm],
           },
           ...prev,
         ]);
@@ -247,6 +269,14 @@ const PassTradePost = () => {
               className="post-card"
               onClick={() => handleCardClick(post)}
             >
+
+              {post.passImage && (
+                <img
+                  src={post.passImage}
+                  alt="이용권"
+                  className="pass-image"
+                />
+              )}
               <h3>{post.title}</h3>
               <p><strong>판매자</strong>: {sellerDisplayName}</p>
               <p>판매 수량: {post.sellCount}</p>

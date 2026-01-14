@@ -107,3 +107,10 @@
   resize: none;
   height: 80px;
 }
+
+
+.pass-image {
+  width: 60px;
+  height: auto;
+  margin-bottom: 8px;
+}
