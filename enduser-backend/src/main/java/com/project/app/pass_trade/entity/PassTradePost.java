@@ -66,7 +66,7 @@ public class PassTradePost {
     @PrePersist
     protected void onCreate() {
         this.regDt = LocalDateTime.now();
-        this.updDt = LocalDateTime.now();
+//        this.updDt = LocalDateTime.now();
         this.deleted = false;
         this.tradeStatus = TradeStatus.SELLING;
     }
@@ -88,16 +88,26 @@ public class PassTradePost {
     @Column(name = "reg_dt")
     private LocalDateTime regDt;
 
-    @Column(name = "upd_dt")
-    private LocalDateTime updDt;
+//    @Column(name = "upd_dt")
+//    private LocalDateTime updDt;
+
+    /* =========================
+     * 게시글 정보
+     * ========================= */
+
+    // 종목명 (헬스 / 수영 / 요가 등)
+// 프론트 표시 + 거래 히스토리용
+    @Column(name = "sport_id", nullable = false)
+    private Long sportId;
+
 
     /* =========================
      * LifeCycle
      * ========================= */
 
-
-    @PreUpdate
-    protected void onUpdate() {
-        this.updDt = LocalDateTime.now();
-    }
+//
+//    @PreUpdate
+//    protected void onUpdate() {
+//        this.updDt = LocalDateTime.now();
+//    }
 }

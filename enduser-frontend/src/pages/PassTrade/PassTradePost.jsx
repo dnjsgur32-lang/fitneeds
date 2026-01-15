@@ -93,7 +93,7 @@ const PassTradePost = () => {
      =============================== */
   const fetchPosts = async () => {
     try {
-      const res = await api.get('/api/pass-trade/posts');
+      const res = await api.get('/pass-trade/posts');
       setPosts(res.data);
     } catch (e) {
       console.error('게시글 조회 실패', e);
@@ -150,7 +150,8 @@ const PassTradePost = () => {
     useEffect(() => {
       const fetchUserPasses = async () => {
         try {
-          const res = await api.get(`/api/pass/passes/api?userId=${userId}`);
+          const res = await api.get(`/pass/passes/api?userId=${userId}`);
+          // await api.get('/pass/passes/api');
           setUserPasses(res.data);
         } catch (e) {
           setUserPasses(mockUserPasses);
@@ -158,6 +159,12 @@ const PassTradePost = () => {
       };
       fetchUserPasses();
     }, []);
+    //   useEffect(() => {
+    //   // 🔴 API 완전히 제거
+    //   setUserPasses(mockUserPasses);
+    // }, []);
+
+
 
     const handleSubmit = async (e) => {
       e.preventDefault();
@@ -174,7 +181,12 @@ const PassTradePost = () => {
 
       try {
         setLoading(true);
-        await api.post('/api/pass-trade/posts', payload);
+        // await api.post('/pass-trade/posts', payload);
+        await api.post(
+          `/pass-trade/posts?sellerId=${userId}`,
+          payload
+        );
+
 
         setPosts(prev => [
           {
@@ -238,6 +250,12 @@ const PassTradePost = () => {
 
             <button type="submit" disabled={isDisabled || loading}>
               등록
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowRegisterModal(false)}
+            >
+              닫기
             </button>
           </form>
         </div>

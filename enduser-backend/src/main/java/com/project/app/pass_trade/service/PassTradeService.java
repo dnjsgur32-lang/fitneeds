@@ -79,6 +79,9 @@ public class PassTradeService {
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
         post.setTradeStatus(TradeStatus.SELLING);
+        post.setSportId(sellerPass.getSportType().getSportId());
+
+
 
         PassTradePost savedPost = passTradePostRepository.save(post);
         return convertToPostResponse(savedPost);
@@ -242,7 +245,8 @@ public class PassTradeService {
         response.setContent(post.getContent());
         response.setTradeStatus(post.getTradeStatus());
         response.setRegDt(post.getRegDt());
-        response.setUpdDt(post.getUpdDt());
+
+//        response.setUpdDt(post.getUpdDt());
         return response;
     }
 

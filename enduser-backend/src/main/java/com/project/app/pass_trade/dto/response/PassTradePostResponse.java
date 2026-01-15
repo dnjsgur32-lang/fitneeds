@@ -41,4 +41,7 @@ public class PassTradePostResponse {
     
     // 수정일시
     private LocalDateTime updDt;
+
+    // 종목
+    private String sportNm;
 }
