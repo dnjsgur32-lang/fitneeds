@@ -1,148 +1,235 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import api from '../../api';
 
 function AdminMemberPage() {
-    // --- State 관리 ---
-    const [schedules, setSchedules] = useState([]);
+    /* ===============================
+       State
+    =============================== */
+    const [userList, setUserList] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
 
-    // 검색 필터 State
-    // 초기값을 ''(빈 문자열)로 설정 -> 처음엔 "전체 날짜" 조회
-    const [searchDate, setSearchDate] = useState('');
-    const [selectedBranch, setSelectedBranch] = useState(''); // '' -> "전체 지점"
+    const ITEMS_PER_PAGE = 8;
 
-    // --- 초기화 (Lifecycle) ---
+    /* ===============================
+       Derived Data (파생 데이터)
+    =============================== */
+    const totalPages = Math.ceil(userList.length / ITEMS_PER_PAGE);
+
+    const currentItems = userList.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+    );
+
+    /* ===============================
+       Lifecycle
+    =============================== */
     useEffect(() => {
         fetchUserList();
     }, []);
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [currentPage]);
+
+    useEffect(() => {
+        if (currentPage > totalPages) {
+            setCurrentPage(1);
+        }
+    }, [userList, totalPages]);
+
+    /* ===============================
+       API
+    =============================== */
     const fetchUserList = async () => {
         setLoading(true);
         try {
-            // 파라미터 동적 구성
-            const params = {};
-
-            const response = await api.get('/user/all', { params });
-            setSchedules(response.data);
+            const response = await api.get('/user/all');
+            setUserList(response.data); // 전체 리스트
         } catch (error) {
-            alert("데이터를 불러오지 못했습니다.");
+            alert('데이터를 불러오지 못했습니다.');
         } finally {
             setLoading(false);
         }
     };
-    const handleIsActiveChange = async (event, userId) => {
-        // 1. 체크박스에서 변경된 새로운 isActive 상태를 가져옵니다.
-        const newIsActive = event.target.checked; // true 또는 false
 
-        // 2. 먼저 프론트엔드 UI를 즉시 업데이트하여 사용자 경험을 향상시킵니다.
-        setUsers(prevUsers =>
-            prevUsers.map(user =>
-                user.userId === userId ? { ...user, isActive: newIsActive } : user
+    /* ===============================
+       Event Handlers
+    =============================== */
+    const handleSearch = () => {
+        setCurrentPage(1);
+        fetchUserList();
+    };
+
+    const handleIsActiveChange = async (e, userId) => {
+        const newIsActive = e.target.checked;
+
+        console.log('User ID:', userId);
+        console.log('newIsActive:', newIsActive);
+
+        setUserList(prev =>
+            prev.map(user =>
+                user.userId === userId
+                    ? { ...user, isActive: newIsActive }
+                    : user
             )
         );
-
-        // 3. 백엔드 API를 호출하여 데이터베이스에 변경사항을 반영합니다.
         try {
-            // TODO: 여기에 실제 백엔드 API 호출 코드를 작성하세요.
-            // 예시: await userService.updateUserIsActive(userId, newIsActive);
-
-            console.log(`${userId}의 활성 상태가 ${newIsActive}로 성공적으로 변경되었습니다.`);
-            // 성공 알림 (옵션)
+            await api.post(`/user/updateUserIsActive`, {
+                isActive: newIsActive,
+                userId: userId
+            });
         } catch (error) {
-            console.error('활성 상태 업데이트 실패:', error);
-            // API 호출 실패 시, 프론트엔드 상태를 원래대로 롤백합니다.
-            setUsers(prevUsers =>
-                prevUsers.map(user =>
-                    user.userId === userId ? { ...user, isActive: !newIsActive } : user // 롤백: 현재 시도된 newIsActive의 반대 값
+            // 실패 시 롤백
+            setUserList(prev =>
+                prev.map(user =>
+                    user.userId === userId
+                        ? { ...user, isActive: !newIsActive }
+                        : user
                 )
             );
-            alert('사용자 활성 상태 업데이트에 실패했습니다.'); // 사용자에게 에러 알림
+            alert('사용자 활성 상태 변경에 실패했습니다.');
         }
     };
 
-    // --- 이벤트 핸들러 ---
-    const handleSearch = () => fetchUserList();
-
+    /* ===============================
+       Render
+    =============================== */
     return (
         <div className="container" style={{ padding: '20px' }}>
             <h1>[관리자] 회원 관리</h1>
 
-            <div className="content-box" style={{ background: '#fff', padding: '20px', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
-
-                {/* 검색 필터 영역 */}
-                <div style={{ marginBottom: '20px', padding: '15px', background: '#f8f9fa', borderRadius: '5px', display: 'flex', alignItems: 'center', gap: '15px', flexWrap: 'wrap' }}>
-                    {/* 버튼 그룹 */}
-                    <div style={{ marginLeft: 'auto' }}>
-                        <button
-                            onClick={handleSearch}
-                            style={{ padding: '8px 16px', background: '#2c3e50', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-                        >
-                            조회하기
-                        </button>
-                    </div>
+            <div
+                className="content-box"
+                style={{
+                    background: '#fff',
+                    padding: '20px',
+                    borderRadius: '8px',
+                    boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                }}
+            >
+                {/* 검색 영역 */}
+                <div
+                    style={{
+                        marginBottom: '20px',
+                        padding: '15px',
+                        background: '#f8f9fa',
+                        borderRadius: '5px',
+                        display: 'flex',
+                        justifyContent: 'flex-end'
+                    }}
+                >
+                    <button
+                        onClick={handleSearch}
+                        style={{
+                            padding: '8px 16px',
+                            background: '#2c3e50',
+                            color: '#fff',
+                            border: 'none',
+                            borderRadius: '4px',
+                            cursor: 'pointer',
+                            fontWeight: 'bold'
+                        }}
+                    >
+                        조회하기
+                    </button>
                 </div>
 
-                {/* 데이터 테이블 */}
+                {/* 테이블 */}
                 {loading ? (
-                    <div style={{ textAlign: 'center', padding: '50px' }}>데이터를 불러오는 중입니다...</div>
+                    <div style={{ textAlign: 'center', padding: '50px' }}>
+                        데이터를 불러오는 중입니다...
+                    </div>
                 ) : (
-                    <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center', fontSize: '14px' }}>
-                        <thead style={{ background: '#ecf0f1', borderBottom: '2px solid #bdc3c7', color: '#2c3e50', height: '40px' }}>
+                    <table
+                        style={{
+                            width: '100%',
+                            borderCollapse: 'collapse',
+                            textAlign: 'center',
+                            fontSize: '14px'
+                        }}
+                    >
+                        <thead
+                            style={{
+                                background: '#ecf0f1',
+                                borderBottom: '2px solid #bdc3c7',
+                                color: '#2c3e50',
+                                height: '40px'
+                            }}
+                        >
                             <tr>
-                                {/* <th>USER ID</th> */}
                                 <th>USER NAME</th>
                                 <th>E-MAIL</th>
                                 <th>PHONE-NUMBER</th>
-                                {/* <th>ROLE</th> */}
-                                <th>CASH POINT</th>
-                                <th>GRADE POINT</th>
                                 <th>AGREE</th>
                                 <th>ACTIVE</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {schedules.length === 0 ? (
+                            {currentItems.length === 0 ? (
                                 <tr>
-                                    <td colSpan="7" style={{ padding: '40px', color: '#7f8c8d' }}>
+                                    <td colSpan="5" style={{ padding: '40px', color: '#7f8c8d' }}>
                                         조회된 회원이 없습니다.
                                     </td>
                                 </tr>
                             ) : (
-                                schedules.map((item, index) => {
-                                    // 상태 뱃지 정보 가져오기
-                                    // const statusInfo = STATUS_MAP[item.status] || { label: item.status, color: '#333' };
-
-                                    return (
-                                        <tr key={item.userId || index} style={{ borderBottom: '1px solid #eee', height: '50px' }}>
-                                            {/* <td>{item.userId}</td> */}
-                                            <td>{item.userName}</td>
-                                            <td>{item.email}</td>
-                                            <td>{item.phoneNumber}</td>
-                                            {/* <td>{item.role}</td> */}
-
-                                            <td>{item.cashPoint}</td>
-                                            <td>{item.gradePoint}</td>
-                                            <td>{item.agreeAt}</td>
-                                            <td>
-                                                <input
-                                                    type="checkbox"
-                                                    checked={item.isActive} // item.isActive 값에 따라 체크박스 상태를 제어 (true면 체크, false면 해제)
-                                                    onChange={(e) => handleIsActiveChange(e, item.userId)}
-                                                />
-                                            </td>
-
-                                        </tr>
-                                    );
-                                })
+                                currentItems.map(user => (
+                                    <tr
+                                        key={user.userId}
+                                        style={{ borderBottom: '1px solid #eee', height: '50px' }}
+                                    >
+                                        <td>{user.userName}</td>
+                                        <td>{user.email}</td>
+                                        <td>{user.phoneNumber}</td>
+                                        <td>{user.agreeAt}</td>
+                                        <td>
+                                            <input
+                                                type="checkbox"
+                                                checked={user.isActive}
+                                                onChange={e =>
+                                                    handleIsActiveChange(e, user.userId)
+                                                }
+                                            />
+                                        </td>
+                                    </tr>
+                                ))
                             )}
                         </tbody>
                     </table>
                 )}
             </div>
+
+            {/* Pagination */}
+            <div style={{ marginTop: '20px', textAlign: 'center' }}>
+                <button
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(prev => prev - 1)}
+                >
+                    이전
+                </button>
+
+                {Array.from({ length: totalPages }, (_, i) => (
+                    <button
+                        key={i}
+                        onClick={() => setCurrentPage(i + 1)}
+                        style={{
+                            margin: '0 4px',
+                            fontWeight: currentPage === i + 1 ? 'bold' : 'normal'
+                        }}
+                    >
+                        {i + 1}
+                    </button>
+                ))}
+
+                <button
+                    disabled={currentPage === totalPages}
+                    onClick={() => setCurrentPage(prev => prev + 1)}
+                >
+                    다음
+                </button>
+            </div>
         </div>
     );
-
 }
 
 export default AdminMemberPage;
