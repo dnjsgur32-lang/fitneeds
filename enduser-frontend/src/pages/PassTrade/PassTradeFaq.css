@@ -1,6 +1,10 @@
 /* passtrade */
 /* Bootstrap classes used, additional styles if needed */
 
+.pass-trade-faq {
+  padding: 24px;
+}
+
 .category-filter {
   display: flex;
   gap: 10px;

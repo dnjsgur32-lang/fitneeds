@@ -34,6 +34,9 @@
   color: red;
 }
 
+/* ===============================
+   등록 모달(공통 Overlay)
+   =============================== */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -46,7 +49,11 @@
   align-items: center;
 }
 
-.modal-content {
+/* ===============================
+   ✅ 등록 모달 Content (전용)
+   - 기존 modal-content에서 분리
+   =============================== */
+.register-modal-content {
   background: white;
   padding: 20px;
   border-radius: 8px;
@@ -54,22 +61,27 @@
   max-width: 90%;
 }
 
-.modal-content form div {
-  margin-bottom: 10px;
+/* ===== 등록 모달 폼 정렬 (전용) ===== */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.modal-content label {
+.register-form label {
   display: block;
   margin-bottom: 5px;
 }
 
-.modal-content input {
+.register-form input,
+.register-form select,
+.register-form textarea {
   width: 100%;
   padding: 8px;
   box-sizing: border-box;
 }
 
-.modal-content button {
+.register-form button {
   padding: 10px 20px;
   background: #007bff;
   color: white;
@@ -78,6 +90,27 @@
   cursor: pointer;
 }
 
-.modal-content button:disabled {
+.register-form button:disabled {
   background: #ccc;
+}
+
+/* 등록 모달: 이용권 요약 박스 */
+.user-pass-summary {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.register-form textarea {
+  resize: none;
+  height: 80px;
+}
+
+
+.pass-image {
+  width: 60px;
+  height: auto;
+  margin-bottom: 8px;
 }
