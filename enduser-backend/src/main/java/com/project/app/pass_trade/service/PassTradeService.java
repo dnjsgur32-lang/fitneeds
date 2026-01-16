@@ -81,7 +81,10 @@ public class PassTradeService {
         post.setTradeStatus(TradeStatus.SELLING);
         post.setSportId(sellerPass.getSportType().getSportId());
 
-
+        // userPass → sportType → sportId 추출해서 반드시 세팅
+        post.setSportId(
+                sellerPass.getSportType().getSportId()
+        );
 
         PassTradePost savedPost = passTradePostRepository.save(post);
         return convertToPostResponse(savedPost);

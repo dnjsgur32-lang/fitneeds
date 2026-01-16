@@ -88,8 +88,12 @@ public class PassTradePost {
     @Column(name = "reg_dt")
     private LocalDateTime regDt;
 
-//    @Column(name = "upd_dt")
-//    private LocalDateTime updDt;
+    @Column(
+            name = "upd_dt",
+            insertable = false,
+            updatable = false
+    )
+    private LocalDateTime updDt;
 
     /* =========================
      * 게시글 정보
@@ -105,9 +109,9 @@ public class PassTradePost {
      * LifeCycle
      * ========================= */
 
-//
-//    @PreUpdate
-//    protected void onUpdate() {
-//        this.updDt = LocalDateTime.now();
-//    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updDt = LocalDateTime.now();
+    }
 }

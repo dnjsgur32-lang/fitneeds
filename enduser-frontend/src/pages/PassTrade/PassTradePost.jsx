@@ -193,8 +193,19 @@ const PassTradePost = () => {
 
       <div className="post-list">
         {posts.map(post => (
-          <div key={post.id} className="post-card">
-            <img src={passImageMap[post.sportNm]} alt="이용권" />
+          <div
+            key={post.id}
+            className="post-card"
+            onClick={() => {
+              setSelectedPost(post);
+              setIsDetailOpen(true);
+            }}
+          >
+            <img
+              src={passImageMap[post.sportNm]}
+              alt="이용권"
+              className="pass-image"
+            />
             <h3>{post.title}</h3>
             <p>판매자: {post.sellerName}</p>
             <p>판매 수량: {post.sellCount}</p>
