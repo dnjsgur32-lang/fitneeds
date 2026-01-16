@@ -249,6 +249,17 @@ public class PassTradeService {
         response.setTradeStatus(post.getTradeStatus());
         response.setRegDt(post.getRegDt());
 
+
+
+        // ✅ 핵심: sportNm 채우기
+        UserPass userPass = userPassRepository
+                .findById(post.getUserPassId())
+                .orElseThrow(() -> new RuntimeException("이용권 정보 없음"));
+
+        response.setSportNm(
+                userPass.getSportType().getSportNm()
+        );
+
 //        response.setUpdDt(post.getUpdDt());
         return response;
     }

@@ -54,6 +54,32 @@ const PassTradePost = () => {
   const [selectedPost, setSelectedPost] = useState(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
 
+
+  /* ===============================
+     ✅ 여기부터 추가
+     =============================== */
+
+  // 🔹 최초 진입 시 localStorage → posts
+  useEffect(() => {
+    const saved = localStorage.getItem('passTradePosts');
+
+    if (saved) {
+      setPosts(JSON.parse(saved));
+    } else {
+      fetchPosts(); // 서버 or 초기값
+    }
+  }, []);
+
+  // 🔹 posts 변경 시 localStorage 저장
+  useEffect(() => {
+    localStorage.setItem(
+      'passTradePosts',
+      JSON.stringify(posts)
+    );
+  }, [posts]);
+
+
+
   const fetchPosts = async () => {
     try {
       const res = await api.get('/pass-trade/posts');
@@ -63,9 +89,9 @@ const PassTradePost = () => {
     }
   };
 
-  useEffect(() => {
-    fetchPosts();
-  }, []);
+  // useEffect(() => {
+  //   fetchPosts();
+  // }, []);
 
   const RegisterModal = () => {
     const [userPasses, setUserPasses] = useState([]);
@@ -91,16 +117,18 @@ const PassTradePost = () => {
       sellCount > (selectedPass?.rmnCnt ?? 0) ||
       unitPrice <= 0;
 
+
     useEffect(() => {
-      const fetchUserPasses = async () => {
-        try {
-          const res = await api.get(`/pass/passes/api?userId=${userId}`);
-          setUserPasses(res.data);
-        } catch (e) {
-          setUserPasses(mockUserPasses);
-        }
-      };
-      fetchUserPasses();
+      // const fetchUserPasses = async () => {
+      //   try {
+      //     const res = await api.get(`/pass/passes/api?userId=${userId}`);
+      //     setUserPasses(res.data);
+      //   } catch (e) {
+      //     setUserPasses(mockUserPasses);
+      //   }
+      // };
+      // fetchUserPasses();
+      setUserPasses(mockUserPasses);
     }, []);
 
     const handleSubmit = async (e) => {
@@ -119,10 +147,10 @@ const PassTradePost = () => {
       try {
         setLoading(true);
 
-        await api.post(
-          `/pass-trade/posts?sellerId=${userId}`,
-          payload
-        );
+        // await api.post(
+        //   `/pass-trade/posts?sellerId=${userId}`,
+        //   payload
+        // );
 
         // ✅ 화면 즉시 반영용 (서버 저장과 무관)
         setPosts(prev => [
@@ -187,9 +215,62 @@ const PassTradePost = () => {
     <div className="pass-trade-post">
       <h1>거래 게시글 목록</h1>
 
-      {isAuthenticated && (
-        <button onClick={() => setShowRegisterModal(true)}>게시글 등록</button>
-      )}
+
+
+      {/* ===============================
+    🔹 거래 게시글 상단 컨트롤 바 (UI 전용)
+   =============================== */}
+      <div className="trade-toolbar">
+
+        {/* 왼쪽 영역 */}
+        <div className="trade-toolbar-left">
+          <button className="filter-btn active">목록으로</button>
+          <button className="filter-btn">내가 등록한 이용권</button>
+
+          <select className="filter-select">
+            <option>전체 종목</option>
+            <option>헬스</option>
+            <option>수영</option>
+            <option>요가</option>
+            <option>필라테스</option>
+            <option>주짓수</option>
+          </select>
+
+          {/* ✅ 가격 */}
+          <select className="filter-select">
+            <option>가격</option>
+            <option>낮은 가격순</option>
+            <option>높은 가격순</option>
+          </select>
+
+          {/* ✅ 수량 */}
+          <select className="filter-select">
+            <option>수량</option>
+            <option>10개 이하</option>
+            <option>20개 이하</option>
+            <option>30개 이하</option>
+            <option>40개 이하</option>
+            <option>50개 이하</option>
+            <option>50개 이상</option>
+          </select>
+
+          {/* ✅ 검색 버튼 */}
+          <button className="search-btn">검색</button>
+        </div>
+
+        {/* 오른쪽 영역 */}
+        <div className="trade-toolbar-right">
+          {isAuthenticated && (
+            <button
+              className="register-btn"
+              onClick={() => setShowRegisterModal(true)}
+            >
+              + 이용권 등록하기
+            </button>
+          )}
+        </div>
+      </div>
+
 
       <div className="post-list">
         {posts.map(post => (
@@ -209,7 +290,29 @@ const PassTradePost = () => {
             <h3>{post.title}</h3>
             <p>판매자: {post.sellerName}</p>
             <p>판매 수량: {post.sellCount}</p>
-            <p>총 금액: {post.saleAmount}원</p>
+            <p>총총 금액: {post.saleAmount}원</p>
+
+            {
+            /* ===============================
+              ⭐ 즐겨찾기 토글 (아이콘)
+              =============================== */}
+            <span
+              className={`favorite-star ${post.isFavorite ? 'active' : ''}`}
+              onClick={(e) => {
+                e.stopPropagation(); // 카드 클릭 방지
+
+                setPosts(prev =>
+                  prev.map(p =>
+                    p.id === post.id
+                      ? { ...p, isFavorite: !p.isFavorite }
+                      : p
+                  )
+                );
+              }}
+            >
+              ★
+            </span>
+
           </div>
         ))}
       </div>

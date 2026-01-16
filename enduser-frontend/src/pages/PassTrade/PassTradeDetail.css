@@ -42,3 +42,9 @@
   gap: 8px;
   margin-top: 20px;
 }
+
+.btn-outline {
+  background-color: #FFC107;
+  border: 1px solid #dee2e6;
+  color: #212529;
+}
