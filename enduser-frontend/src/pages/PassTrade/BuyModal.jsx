@@ -2,6 +2,7 @@
 import { useState, useMemo } from 'react';
 import './BuyModal.css';
 
+
 const BuyModal = ({ post, onClose, onBuy }) => {
   const [buyCount, setBuyCount] = useState(1);
 
@@ -17,8 +18,8 @@ const BuyModal = ({ post, onClose, onBuy }) => {
   const totalPrice = unitPrice * buyCount;
 
   return (
-    <div className="modal-overlay">
-      <div className="buy-modal-container">
+    <div className="buy-modal-container">
+      
         <div className="buy-modal-content">
 
           {/* ===== 제목 ===== */}
@@ -94,7 +95,7 @@ const BuyModal = ({ post, onClose, onBuy }) => {
           </div>
         </div>
       </div>
-    </div>
+   
   );
 };
 

@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import api from '../../api';
 
 import PassTradeDetail from './PassTradeDetail';
+import BuyModal from './BuyModal'; // ✅ [추가] BuyModal을 부모에서 제어 (유지보수용)
 import './PassTradePost.css';
 import fitnessPass from '../../assets/passes/pass-fitness.png';
 import swimPass from '../../assets/passes/pass-swim.png';
@@ -11,7 +12,6 @@ import yogaPass from '../../assets/passes/pass-yoga.png';
 import pilatesPass from '../../assets/passes/pass-pilates.png';
 import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
 import BookmarkButton from '../../components/BookmarkButton';
-
 
 /*
   ===============================
@@ -37,7 +37,6 @@ const mockUserPasses = [
 ];
 
 const PassTradePost = () => {
-
   const passImageMap = {
     헬스: fitnessPass,
     수영: swimPass,
@@ -52,10 +51,15 @@ const PassTradePost = () => {
 
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [showRegisterModal, setShowRegisterModal] = useState(false);
-  const [selectedPost, setSelectedPost] = useState(null);
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
 
+  // ✅ [유지] 기존 모달 상태들 (showRegisterModal, isDetailOpen) 대신
+  // ✅ [추가] 유지보수 쉬운 단일 모달 상태로 교체
+  const [activeModal, setActiveModal] = useState(null);
+  // 'register' | 'detail' | 'buy' | null
+
+  const [showRegisterModal, setShowRegisterModal] = useState(false); // ❌ [삭제대상] 유지: 원본 보존용 (아래에서 사용 안 함)
+  const [selectedPost, setSelectedPost] = useState(null);
+  const [isDetailOpen, setIsDetailOpen] = useState(false); // ❌ [삭제대상] 유지: 원본 보존용 (아래에서 사용 안 함)
 
   /* ===============================
      ✅ 여기부터 추가
@@ -74,13 +78,8 @@ const PassTradePost = () => {
 
   // 🔹 posts 변경 시 localStorage 저장
   useEffect(() => {
-    localStorage.setItem(
-      'passTradePosts',
-      JSON.stringify(posts)
-    );
+    localStorage.setItem('passTradePosts', JSON.stringify(posts));
   }, [posts]);
-
-
 
   const fetchPosts = async () => {
     try {
@@ -95,12 +94,24 @@ const PassTradePost = () => {
   //   fetchPosts();
   // }, []);
 
+  // ✅ [추가] 카드 클릭 시 상세 모달 열기 (단일 모달 상태로)
+  const openDetail = (post) => {
+    setSelectedPost(post);
+    setActiveModal('detail');
+  };
+
+  // ✅ [추가] 등록 모달 열기
+  const openRegister = () => setActiveModal('register');
+
+  // ✅ [추가] 모달 닫기 (단일 진입점)
+  const closeModal = () => setActiveModal(null);
+
   const RegisterModal = () => {
     const [userPasses, setUserPasses] = useState([]);
     const [selectedPassId, setSelectedPassId] = useState('');
 
     const selectedPass = useMemo(
-      () => userPasses.find(p => p.userPassId === Number(selectedPassId)),
+      () => userPasses.find((p) => p.userPassId === Number(selectedPassId)),
       [selectedPassId, userPasses]
     );
 
@@ -118,7 +129,6 @@ const PassTradePost = () => {
       sellCount <= 0 ||
       sellCount > (selectedPass?.rmnCnt ?? 0) ||
       unitPrice <= 0;
-
 
     useEffect(() => {
       // const fetchUserPasses = async () => {
@@ -155,7 +165,7 @@ const PassTradePost = () => {
         // );
 
         // ✅ 화면 즉시 반영용 (서버 저장과 무관)
-        setPosts(prev => [
+        setPosts((prev) => [
           {
             id: Date.now(),
             sellerId: userId,
@@ -164,51 +174,68 @@ const PassTradePost = () => {
             sellCount: payload.sellCount,
             saleAmount: payload.saleAmount,
             content: payload.content,
-            sportNm: selectedPass.sportNm,                 // ⭕ 화면 표시용
+            sportNm: selectedPass.sportNm, // ⭕ 화면 표시용
             passImage: passImageMap[selectedPass.sportNm], // ⭕ 이미지 매핑
           },
           ...prev,
         ]);
-
       } finally {
         setLoading(false);
-        setShowRegisterModal(false);
+        // ✅ [교체] 기존 setShowRegisterModal(false) 대신 단일 모달 닫기
+        closeModal();
       }
     };
 
     return (
-      <div className="modal-overlay">
-        <div className="register-modal-content">
-          <h2>거래 게시글 등록</h2>
+      // ❗ [중요] RegisterModal은 이제 overlay를 직접 만들지 않는다.
+      // 부모가 단일 backdrop을 제공한다.
+      <div className="register-modal-content">
+        <h2>거래 게시글 등록</h2>
 
-          <form onSubmit={handleSubmit} className="register-form">
-            <select
-              value={selectedPassId}
-              onChange={(e) => setSelectedPassId(e.target.value)}
-            >
-              <option value="">선택하세요</option>
-              {userPasses.map(pass => (
-                <option key={pass.userPassId} value={pass.userPassId}>
-                  {pass.passName} ({pass.rmnCnt}회)
-                </option>
-              ))}
-            </select>
+        <form onSubmit={handleSubmit} className="register-form">
+          <select
+            value={selectedPassId}
+            onChange={(e) => setSelectedPassId(e.target.value)}
+          >
+            <option value="">선택하세요</option>
+            {userPasses.map((pass) => (
+              <option key={pass.userPassId} value={pass.userPassId}>
+                {pass.passName} ({pass.rmnCnt}회)
+              </option>
+            ))}
+          </select>
 
-            <input type="number" placeholder="단가" value={unitPrice}
-              onChange={(e) => setUnitPrice(e.target.value)} />
+          <input
+            type="number"
+            placeholder="단가"
+            value={unitPrice}
+            onChange={(e) => setUnitPrice(e.target.value)}
+          />
 
-            <input type="number" placeholder="판매 수량" value={sellCount}
-              onChange={(e) => setSellCount(e.target.value)} />
+          <input
+            type="number"
+            placeholder="판매 수량"
+            value={sellCount}
+            onChange={(e) => setSellCount(e.target.value)}
+          />
 
-            <input type="number" value={totalPrice} readOnly />
+          <input type="number" value={totalPrice} readOnly />
 
-            <textarea placeholder="판매 사유" value={reason}
-              onChange={(e) => setReason(e.target.value)} />
+          <textarea
+            placeholder="판매 사유"
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
 
-            <button type="submit" disabled={isDisabled || loading}>등록</button>
-            <button type="button" onClick={() => setShowRegisterModal(false)}>닫기</button>
-          </form>
-        </div>
+          <button type="submit" disabled={isDisabled || loading}>
+            등록
+          </button>
+
+          {/* ✅ [교체] setShowRegisterModal(false) → closeModal() */}
+          <button type="button" onClick={closeModal}>
+            닫기
+          </button>
+        </form>
       </div>
     );
   };
@@ -217,13 +244,10 @@ const PassTradePost = () => {
     <div className="pass-trade-post">
       <h1>거래 게시글 목록</h1>
 
-
-
       {/* ===============================
     🔹 거래 게시글 상단 컨트롤 바 (UI 전용)
    =============================== */}
       <div className="trade-toolbar">
-
         {/* 왼쪽 영역 */}
         <div className="trade-toolbar-left">
           <button className="filter-btn active">목록으로</button>
@@ -265,7 +289,8 @@ const PassTradePost = () => {
           {isAuthenticated && (
             <button
               className="register-btn"
-              onClick={() => setShowRegisterModal(true)}
+              // ✅ [교체] setShowRegisterModal(true) → 단일 모달 오픈
+              onClick={openRegister}
             >
               + 이용권 등록하기
             </button>
@@ -273,15 +298,14 @@ const PassTradePost = () => {
         </div>
       </div>
 
-
       <div className="post-list">
-        {posts.map(post => (
+        {posts.map((post) => (
           <div
             key={post.id}
             className="post-card"
             onClick={() => {
-              setSelectedPost(post);
-              setIsDetailOpen(true);
+              // ✅ [교체] 기존 isDetailOpen → 단일 모달
+              openDetail(post);
             }}
           >
             <img
@@ -295,18 +319,17 @@ const PassTradePost = () => {
             <p>총 금액: {post.saleAmount}원</p>
 
             {
-            /* ===============================
+              /* ===============================
               ⭐ 즐겨찾기 토글 (아이콘)
-              =============================== */}
+              =============================== */
+            }
             <div className="card-actions">
               <BookmarkButton
                 isFavorite={post.isFavorite}
                 onToggle={() => {
-                  setPosts(prev =>
-                    prev.map(p =>
-                      p.id === post.id
-                        ? { ...p, isFavorite: !p.isFavorite }
-                        : p
+                  setPosts((prev) =>
+                    prev.map((p) =>
+                      p.id === post.id ? { ...p, isFavorite: !p.isFavorite } : p
                     )
                   );
                 }}
@@ -316,9 +339,42 @@ const PassTradePost = () => {
         ))}
       </div>
 
-      {showRegisterModal && <RegisterModal />}
-      {isDetailOpen && selectedPost && (
-        <PassTradeDetail post={selectedPost} onClose={() => setIsDetailOpen(false)} />
+      {/* ❌ [기존] {showRegisterModal && <RegisterModal />}  → 단일 모달로 이동 */}
+      {/* ❌ [기존] {isDetailOpen && selectedPost && (<PassTradeDetail ... />)} → 단일 모달로 이동 */}
+
+      {/* ===============================
+          ✅ [추가] 단일 backdrop + 모달 스위치
+          - 모달이 여러 개라도 backdrop은 여기 1개만 존재
+          - 유지보수 쉬움
+         =============================== */}
+      {activeModal && (
+        <div className="modal-backdrop">
+          {/* 상세 모달 */}
+          {activeModal === 'detail' && selectedPost && (
+            <PassTradeDetail
+              post={selectedPost}
+              onClose={closeModal}
+              // ✅ [추가] Detail → Buy 전환을 부모에서 제어
+              
+              onOpenBuy={() => setActiveModal('buy')}
+            />
+          )}
+
+          {/* 구매 모달 */}
+          {activeModal === 'buy' && selectedPost && (
+            <BuyModal
+              post={selectedPost}
+              onClose={closeModal}
+              onBuy={(buyCount) => {
+                alert(`${buyCount}개 구매 완료`);
+                closeModal();
+              }}
+            />
+          )}
+
+          {/* 등록 모달 */}
+          {activeModal === 'register' && <RegisterModal />}
+        </div>
       )}
     </div>
   );

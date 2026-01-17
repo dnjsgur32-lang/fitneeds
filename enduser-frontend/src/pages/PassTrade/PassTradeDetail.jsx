@@ -18,11 +18,11 @@ const passImageMap = {
   주짓수: jujitsuPass,
 };
 
-function PassTradeDetail({ post, onClose, onOpenBuy }) {
+function PassTradeDetail({ post, onClose }) {
   const loginUserId = useSelector((state) => state.auth.userId);
   const isMyPost = post.sellerId === loginUserId;
-  const [showBuyModal, setShowBuyModal] = useState(false);
 
+  const [showBuyModal, setShowBuyModal] = useState(false);
 
   const sellerDisplayName =
     post.sellerName ?? post.sellerId?.slice(0, 3) + '***';
@@ -36,8 +36,8 @@ function PassTradeDetail({ post, onClose, onOpenBuy }) {
 
   return (
     <>
-      {/* ===== 상세 모달 ===== */}
-      <div className="modal-backdrop">
+      {/* ✅ 상세 모달 backdrop (원래대로 고정) */}
+      {/* <div className="detail-modal-backdrop"> */}
         <div className="detail-modal-content">
 
           {/* ===== 헤더 (이미지 + 제목) ===== */}
@@ -104,9 +104,6 @@ function PassTradeDetail({ post, onClose, onOpenBuy }) {
               >
                 구매하기
               </button>
-
-
-
             ) : (
               <button className="btn btn-secondary" disabled>
                 내가 등록한 게시물입니다
@@ -114,9 +111,9 @@ function PassTradeDetail({ post, onClose, onOpenBuy }) {
             )}
           </div>
         </div>
-      </div>
+      {/* </div> */}
 
-      {/* ===== 구매 모달 ===== */}
+      {/* ✅ BuyModal은 Detail 위에 떠야 한다 */}
       {showBuyModal && (
         <BuyModal
           post={post}
@@ -124,7 +121,6 @@ function PassTradeDetail({ post, onClose, onOpenBuy }) {
           onBuy={(buyCount) => {
             alert(`${buyCount}개 구매 완료`);
             setShowBuyModal(false);
-            onClose(); // 상세 모달 닫기
           }}
         />
       )}

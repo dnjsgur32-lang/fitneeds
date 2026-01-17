@@ -1,16 +1,20 @@
 /* PassTradeDetail.css */
 
 /* 화면 전체를 덮는 반투명 배경 */
-.modal-backdrop {
+
+
+/* ✅ 화면 전체를 덮는 반투명 배경 */
+/* .detail-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 1000;
+ 
+    background: rgba(0, 0, 0, 0.4);   
+   
 
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 /* ===== 모달 박스 ===== */
 .detail-modal-content {

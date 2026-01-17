@@ -9,7 +9,8 @@
   align-items: center;
 
   padding: 16px 24px;
-  margin-bottom: 40px; /* 🔥 카드와 간격 증가 */
+  margin-bottom: 40px;
+  /* 🔥 카드와 간격 증가 */
 
   background-color: #ffffff;
   border-radius: 6px;
@@ -24,7 +25,8 @@
 .trade-toolbar-left {
   display: flex;
   align-items: center;
-  gap: 20px; /* 🔥 버튼 간격 증가 */
+  gap: 20px;
+  /* 🔥 버튼 간격 증가 */
 }
 
 /* 🔥 버튼 크기 1.8배 */
@@ -97,7 +99,8 @@
 
 /* 내가 등록한 이용권 이후 첫 번째 드롭다운 */
 .trade-toolbar-left .filter-select:first-of-type {
-  margin-left: 40px; /* ← 여기서 거리 조절 */
+  margin-left: 40px;
+  /* ← 여기서 거리 조절 */
 }
 
 /* 검색 버튼도 드롭다운 묶음 느낌으로 */
@@ -112,8 +115,10 @@
    =============================== */
 
 .pass-trade-post {
-  padding-left: 32px;   /* 사이드바와 거리 */
-  padding-right: 24px;  /* 오른쪽도 균형 */
+  padding-left: 32px;
+  /* 사이드바와 거리 */
+  padding-right: 24px;
+  /* 오른쪽도 균형 */
 }
 
 .pass-trade-post .post-list {
@@ -123,13 +128,13 @@
 }
 
 .pass-trade-post .post-card {
+  position: relative;
   border: 4px solid #dee2e6;
   border-radius: 8px;
   padding: 10px;
   width: 280px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -165,21 +170,6 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-
-.favorite-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
-  color: gray;
-}
-
-.favorite-btn.active {
-  color: red;
-}
 
 /* ===============================
    등록 모달(공통 Overlay)
@@ -255,27 +245,23 @@
   height: 80px;
 }
 
-.favorite-star {
-  position: absolute;
-
-  
-  bottom: 12px;
-  left: 14px;
-
-  font-size: 22px;
-  cursor: pointer;
-
-  color: #f8f9fa;     /* 기본 흰색 */
-  opacity: 0.9;
-
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
 /* 카드 하단 액션 영역 */
 .card-actions {
   margin-top: auto;
   padding-top: 8px;
 
   display: flex;
-  justify-content: flex-start; /* 왼쪽 아래 */
+  justify-content: flex-start;
+  /* 왼쪽 아래 */
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
