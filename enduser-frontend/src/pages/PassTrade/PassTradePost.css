@@ -271,3 +271,11 @@
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
+/* 카드 하단 액션 영역 */
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+
+  display: flex;
+  justify-content: flex-start; /* 왼쪽 아래 */
+}

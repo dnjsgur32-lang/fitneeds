@@ -10,6 +10,8 @@ import swimPass from '../../assets/passes/pass-swim.png';
 import yogaPass from '../../assets/passes/pass-yoga.png';
 import pilatesPass from '../../assets/passes/pass-pilates.png';
 import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
+import BookmarkButton from '../../components/BookmarkButton';
+
 
 /*
   ===============================
@@ -290,29 +292,26 @@ const PassTradePost = () => {
             <h3>{post.title}</h3>
             <p>판매자: {post.sellerName}</p>
             <p>판매 수량: {post.sellCount}</p>
-            <p>총총 금액: {post.saleAmount}원</p>
+            <p>총 금액: {post.saleAmount}원</p>
 
             {
             /* ===============================
               ⭐ 즐겨찾기 토글 (아이콘)
               =============================== */}
-            <span
-              className={`favorite-star ${post.isFavorite ? 'active' : ''}`}
-              onClick={(e) => {
-                e.stopPropagation(); // 카드 클릭 방지
-
-                setPosts(prev =>
-                  prev.map(p =>
-                    p.id === post.id
-                      ? { ...p, isFavorite: !p.isFavorite }
-                      : p
-                  )
-                );
-              }}
-            >
-              ★
-            </span>
-
+            <div className="card-actions">
+              <BookmarkButton
+                isFavorite={post.isFavorite}
+                onToggle={() => {
+                  setPosts(prev =>
+                    prev.map(p =>
+                      p.id === post.id
+                        ? { ...p, isFavorite: !p.isFavorite }
+                        : p
+                    )
+                  );
+                }}
+              />
+            </div>
           </div>
         ))}
       </div>
