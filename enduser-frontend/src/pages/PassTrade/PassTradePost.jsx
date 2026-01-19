@@ -12,6 +12,7 @@ import yogaPass from '../../assets/passes/pass-yoga.png';
 import pilatesPass from '../../assets/passes/pass-pilates.png';
 import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
 import BookmarkButton from '../../components/BookmarkButton';
+import { mockTradePosts } from './mockTradePosts'; // 가데이터
 
 /*
   ===============================
@@ -83,10 +84,12 @@ const PassTradePost = () => {
 
   const fetchPosts = async () => {
     try {
-      const res = await api.get('/pass-trade/posts');
-      setPosts(res.data);
+      // const res = await api.get('/pass-trade/posts');
+      // setPosts(res.data);
+      setPosts(mockTradePosts);
     } catch (e) {
-      setPosts([]);
+      // setPosts([]);
+       setPosts(mockTradePosts);
     }
   };
 
@@ -176,6 +179,7 @@ const PassTradePost = () => {
             content: payload.content,
             sportNm: selectedPass.sportNm, // ⭕ 화면 표시용
             passImage: passImageMap[selectedPass.sportNm], // ⭕ 이미지 매핑
+            isFavorite: false,
           },
           ...prev,
         ]);

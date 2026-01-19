@@ -1,44 +1,90 @@
 // passtrade
-import React, { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
-import api from '../../api';
-import './PassTradeFavorite.css'; // CSS 파일 생성 필요
+import { useEffect, useState } from 'react';
+import './PassTradePost.css'; // 기존 카드 스타일 재사용
+import fitnessPass from '../../assets/passes/pass-fitness.png';
+import swimPass from '../../assets/passes/pass-swim.png';
+import yogaPass from '../../assets/passes/pass-yoga.png';
+import pilatesPass from '../../assets/passes/pass-pilates.png';
+import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
+import BookmarkButton from '../../components/BookmarkButton';
 
 const PassTradeFavorite = () => {
-  const { isAuthenticated } = useSelector((state) => state.auth);
-  const [favorites, setFavorites] = useState([]);
+  const [posts, setPosts] = useState([]);
 
-  const fetchFavorites = async () => {
-    if (!isAuthenticated) return;
-    try {
-      const response = await api.get('/api/pass-trade-favorite');
-      setFavorites(response.data);
-    } catch (error) {
-      console.error('즐겨찾기 목록 조회 실패:', error);
-    }
+  const passImageMap = {
+    헬스: fitnessPass,
+    수영: swimPass,
+    요가: yogaPass,
+    필라테스: pilatesPass,
+    주짓수: jujitsuPass,
   };
 
   useEffect(() => {
-    fetchFavorites();
-  }, [isAuthenticated]);
+    const saved = localStorage.getItem('passTradePosts');
+    if (!saved) {
+      setPosts([]);
+      return;
+    }
+
+    const allPosts = JSON.parse(saved);
+    const favorites = allPosts.filter((p) => p.isFavorite);
+
+    setPosts(favorites);
+  }, []);
 
   return (
-    <div className="pass-trade-favorite">
+    <div className="pass-trade-post">
       <h1>즐겨찾기</h1>
-      <div className="favorite-list">
-        {favorites.length > 0 ? (
-          favorites.map((fav) => (
-            <div key={fav.id} className="favorite-item">
-              <h3>{fav.post.type}</h3>
-              <p>잔여 횟수: {fav.post.remaining}</p>
-              <p>가격: {fav.post.price}원</p>
-              <p>판매자: {fav.post.seller}</p>
+
+      {posts.length === 0 ? (
+        <p style={{ color: '#6c757d' }}>
+          즐겨찾기한 거래 게시글이 없습니다.
+        </p>
+      ) : (
+        <div className="post-list">
+          {posts.map((post) => (
+            <div key={post.id} className="post-card">
+              <img
+                src={passImageMap[post.sportNm]}
+                alt="이용권"
+                className="pass-image"
+              />
+
+              <h3>{post.title}</h3>
+              <p>판매자: {post.sellerName}</p>
+              <p>판매 수량: {post.sellCount}</p>
+              <p>총 금액: {post.saleAmount}원</p>
+
+              {/* ⭐ 즐겨찾기 유지 (해제 가능) */}
+              <div className="card-actions">
+                <BookmarkButton
+                  isFavorite={true}
+                  onToggle={() => {
+                    const saved = JSON.parse(
+                      localStorage.getItem('passTradePosts')
+                    );
+
+                    const updated = saved.map((p) =>
+                      p.id === post.id
+                        ? { ...p, isFavorite: false }
+                        : p
+                    );
+
+                    localStorage.setItem(
+                      'passTradePosts',
+                      JSON.stringify(updated)
+                    );
+
+                    setPosts((prev) =>
+                      prev.filter((p) => p.id !== post.id)
+                    );
+                  }}
+                />
+              </div>
             </div>
-          ))
-        ) : (
-          <p>즐겨찾기한 게시글이 없습니다.</p>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
