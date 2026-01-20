@@ -175,7 +175,7 @@
 }
 
 .pass-trade-post .post-card:hover {
-  background-color: #FFC107;
+  background-color: #d87bfd;
   color: #212529;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
