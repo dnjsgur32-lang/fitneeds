@@ -2,6 +2,9 @@ package com.project.app.userpass.service;
 
 import java.util.List;
 
+import com.project.app.sporttype.entity.SportType;
+import com.project.app.user.entity.User;
+import com.project.app.user.repository.UserRepository;
 import com.project.app.userpass.dto.UserPassResponseDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +21,7 @@ public class UserPassService {
 
     private final UserPassRepository userPassRepository;
     private final PassLogService passLogService;
+    private final UserRepository userRepository;
 
     /**
      * 특정 사용자 ID에 해당하는 모든 이용권을 조회합니다. 이 메서드는 예약 관련 정보 조회를 위해 사용됩니다.
@@ -105,6 +109,36 @@ public class UserPassService {
                 .stream()
                 .map(UserPassResponseDto::from)
                 .toList();
+    }
+
+    @Transactional
+    public void addPassForTrade(
+            String userId,
+            SportType sportType,
+            int addCount,
+            String reason
+    ) {
+        // 1️⃣ 사용자 조회
+        User user = userRepository.findByUserId(userId)
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
+
+        // 2️⃣ 구매자 기존 이용권 조회 (같은 종목)
+        UserPass userPass = userPassRepository
+                .findByUser_UserIdAndSportType_SportId(
+                        userId,
+                        sportType.getSportId()
+                )
+                .orElseThrow(() ->
+                        new IllegalStateException("해당 종목의 이용권이 존재하지 않습니다.")
+                );
+
+        // 3️⃣ 수량 증가 (엔티티 메서드 ❌, 필드 직접 수정)
+        userPass.setRmnCnt(userPass.getRmnCnt() + addCount);
+
+        // 4️⃣ 저장
+        userPassRepository.save(userPass);
+
+        // 🔕 로그 처리 / increase 메서드는 지금 단계에서 사용하지 않음
     }
 
 

@@ -29,7 +29,7 @@ const BuyModal = ({ post, onClose, onBuy }) => {
           <div className="buy-info">
             <div className="buy-row">
               <span className="label">이용권</span>
-              <span className="value">{post.passName ?? post.title}</span>
+              <span className="value">{post.passName}</span>
             </div>
 
             <div className="buy-row">

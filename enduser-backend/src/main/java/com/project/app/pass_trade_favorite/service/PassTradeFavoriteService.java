@@ -1,6 +1,7 @@
 package com.project.app.pass_trade_favorite.service;
 
 import com.project.app.pass_trade_favorite.dto.PassTradeFavoriteResponse;
+import com.project.app.pass_trade_favorite.entity.Favorite;
 import com.project.app.pass_trade_favorite.repository.PassTradeFavoriteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -45,11 +46,16 @@ public class PassTradeFavoriteService {
      */
     public void addFavorite(String userId, Long postId) {
         if (favoriteRepository.existsByUserIdAndPostId(userId, postId)) {
-            // 중복 즐겨찾기 방지
             throw new IllegalStateException("이미 즐겨찾기에 추가된 게시글입니다.");
         }
-        favoriteRepository.save(userId, postId);
+
+        Favorite favorite = new Favorite();
+        favorite.setUserId(userId);
+        favorite.setPostId(postId);
+
+        favoriteRepository.save(favorite); // ⭐ 실제 INSERT
     }
+
 
     /**
      * 즐겨찾기 해제
@@ -67,6 +73,19 @@ public class PassTradeFavoriteService {
 
     @Transactional(readOnly = true)
     public List<PassTradeFavoriteResponse> getFavorites(String userId) {
-        return favoriteRepository.findByUserId(userId);
+
+        return favoriteRepository.findByUserId(userId)
+                .stream()
+                .map(fav -> {
+                    PassTradeFavoriteResponse dto = new PassTradeFavoriteResponse();
+                    dto.setFavoriteId(fav.getFavoriteId());
+                    dto.setUserId(fav.getUserId());
+                    dto.setPostId(fav.getPostId());
+                    dto.setFavorite(true); // 즐겨찾기 목록이므로 항상 true
+                    dto.setRegDt(null);    // 컬럼 있으면 매핑
+                    return dto;
+                })
+                .toList();
     }
+
 }
