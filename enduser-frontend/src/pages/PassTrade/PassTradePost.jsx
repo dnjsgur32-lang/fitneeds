@@ -58,7 +58,7 @@ const PassTradePost = () => {
   /* ===============================
      검색 버튼 더미
   =============================== */
-  const loadFavoritesFromStorage = () => {};
+  const loadFavoritesFromStorage = () => { };
 
   /* ===============================
      렌더링 목록 결정
@@ -104,14 +104,20 @@ const PassTradePost = () => {
     useEffect(() => {
       const fetchUserPasses = async () => {
         try {
-          const res = await api.get('/user-passes');
+          const res = await api.get('/pass/passes/api', {
+            params: { userId }
+          });
+
+          console.log('내 이용권 목록', res.data); // ✅ 확인용
           setUserPasses(res.data);
+
         } catch (err) {
           console.error('보유 이용권 조회 실패', err);
         }
       };
       fetchUserPasses();
-    }, []);
+    }, [userId]);
+
 
     const selectedPass = userPasses.find(
       (p) => p.userPassId === Number(selectedPassId)
@@ -134,9 +140,10 @@ const PassTradePost = () => {
         const res = await api.post('/pass-trade/posts', {
           userPassId: selectedPass.userPassId,
           sellCount: Number(sellCount),
-          unitPrice: Number(unitPrice),
+          saleAmount: totalPrice,
+          title: `${selectedPass.sportNm} 이용권 판매`,
+          content: '이용권 거래 게시글',
         });
-
         setPosts((prev) => [res.data, ...prev]);
         closeModal();
       } catch (err) {
@@ -156,7 +163,7 @@ const PassTradePost = () => {
             <option value="">이용권 선택</option>
             {userPasses.map((p) => (
               <option key={p.userPassId} value={p.userPassId}>
-                {p.passName} ({p.rmnCnt}회)
+                {p.sportNm} ({p.rmnCnt}회)
               </option>
             ))}
           </select>
@@ -275,16 +282,16 @@ const PassTradePost = () => {
         <div className="post-list">
           {filteredPosts.map((post) => (
             <div
-             key={post.postId}
+              key={post.postId}
               className="post-card"
               onClick={() => openDetail(post)}
             >
               <img
-                src={passImageMap[post.sportNm]}
+                src={passImageMap[post.sportNm] ?? fitnessPass}
                 alt="이용권"
                 className="pass-image"
               />
-              <h3>{post.title}</h3>
+              <h3>{post.sportNm}</h3>
               <p>판매자: {post.sellerName}</p>
               <p>판매 수량: {post.sellCount}</p>
               <p>총 금액: {post.saleAmount}원</p>
@@ -297,11 +304,11 @@ const PassTradePost = () => {
                   isFavorite={post.isFavorite}
                   onToggle={async () => {
                     await api.patch(
-                      `/pass-trade/posts/${post.id}/favorite`
+                      `/pass-trade/posts/${post.postId}/favorite`
                     );
                     setPosts((prev) =>
                       prev.map((p) =>
-                        p.id === post.id
+                        p.postId === post.postId
                           ? { ...p, isFavorite: !p.isFavorite }
                           : p
                       )

@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,14 +36,16 @@ public class PassTradeFavoriteController {
     public ResponseEntity<PassTradeFavoriteResponse> addFavorite(
             @RequestHeader("Authorization") String authorization,
             @RequestBody PassTradeFavoriteRequest request) {
-        
+
         try {
             String userId = extractUserIdFromAuth(authorization);
-            PassTradeFavoriteResponse response = favoriteService.addFavorite(userId, request.getPostId());
-            return ResponseEntity.ok(response);
+
+            favoriteService.addFavorite(userId, request.getPostId());
+            return ResponseEntity.ok().build();
         } catch (Exception e) {
             return ResponseEntity.badRequest().build();
         }
+
     }
 
     // 즐겨찾기 해제
@@ -89,14 +92,16 @@ public class PassTradeFavoriteController {
             @ApiResponse(responseCode = "500", description = "서버 오류")
     })
     @GetMapping("/{postId}")
-    public ResponseEntity<PassTradeFavoriteResponse> isFavorite(
+    public ResponseEntity<Boolean> isFavorite(
             @RequestHeader("Authorization") String authorization,
-            @PathVariable Long postId) {
-        
+            @PathVariable Long postId
+    ) {
+
         String userId = extractUserIdFromAuth(authorization);
-        return favoriteService.isFavorite(userId, postId)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+
+        boolean isFavorite = favoriteService.isFavorite(userId, postId);
+
+        return ResponseEntity.ok(isFavorite);
     }
 
     // Authorization 헤더에서 사용자 ID 추출
@@ -104,4 +109,6 @@ public class PassTradeFavoriteController {
         // TODO: JWT 토큰 파싱하여 사용자 ID 추출
         return authorization.replace("Bearer ", "");
     }
+
+
 }

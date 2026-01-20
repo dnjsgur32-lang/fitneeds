@@ -7,11 +7,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
-// 이용권 거래 게시글 즐겨찾기 서비스
-// 거래 게시글에 대한 즐겨찾기 추가/해제/조회 담당
-// pass_trade와 독립적으로 운영되는 부가 기능
+/**
+ * 이용권 거래 게시글 즐겨찾기 서비스
+ *
+ * ✔ pass_trade 도메인과 분리된 부가 기능
+ * ✔ 즐겨찾기 자체의 CRUD만 담당
+ * ✔ 외부 컨트롤러에 직접 노출되지 않고
+ *   PassTradeService를 통해서만 사용됨
+ */
 @Service
 @Transactional
 @RequiredArgsConstructor
@@ -19,27 +25,48 @@ public class PassTradeFavoriteService {
 
     private final PassTradeFavoriteRepository favoriteRepository;
 
-    // 즐겨찾기 추가
-    // 중복 체크 후 즐겨찾기 등록
-    public PassTradeFavoriteResponse addFavorite(String userId, Long postId) {
-        if (favoriteRepository.existsByUserIdAndPostId(userId, postId)) {
-            throw new RuntimeException("이미 즐겨찾기에 추가된 게시글입니다.");
-        }
-        return favoriteRepository.save(userId, postId);
+    /**
+     * 특정 게시글이 즐겨찾기 상태인지 여부 확인
+     *
+     * @param userId 사용자 ID
+     * @param postId 게시글 ID
+     * @return 즐겨찾기 여부 (true / false)
+     */
+    public boolean isFavorite(String userId, Long postId) {
+        return favoriteRepository.existsByUserIdAndPostId(userId, postId);
     }
 
-    // 즐겨찾기 해제
+    /**
+     * 즐겨찾기 추가
+     *
+     * [설계 포인트]
+     * - toggle 로직은 상위 Service에서 처리
+     * - 여기서는 "추가"만 책임진다
+     */
+    public void addFavorite(String userId, Long postId) {
+        if (favoriteRepository.existsByUserIdAndPostId(userId, postId)) {
+            // 중복 즐겨찾기 방지
+            throw new IllegalStateException("이미 즐겨찾기에 추가된 게시글입니다.");
+        }
+        favoriteRepository.save(userId, postId);
+    }
+
+    /**
+     * 즐겨찾기 해제
+     */
     public void removeFavorite(String userId, Long postId) {
         favoriteRepository.deleteByUserIdAndPostId(userId, postId);
     }
 
-    // 사용자별 즐겨찾기 목록 조회
+    /**
+     * 사용자가 즐겨찾기한 게시글 ID 목록 조회
+     *
+     * ✔ 메인 거래 게시글 목록에서 isFavorite 표시용
+     */
+
+
+    @Transactional(readOnly = true)
     public List<PassTradeFavoriteResponse> getFavorites(String userId) {
         return favoriteRepository.findByUserId(userId);
-    }
-
-    // 특정 게시글 즐겨찾기 여부 확인
-    public Optional<PassTradeFavoriteResponse> isFavorite(String userId, Long postId) {
-        return favoriteRepository.findByUserIdAndPostId(userId, postId);
     }
 }

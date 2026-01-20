@@ -277,7 +277,7 @@ const PassTradeFavorite = () => {
         <div className="post-list">
           {filteredPosts.map((post) => (
             <div
-              key={post.id}
+              key={post.postId}
               className="post-card"
               onClick={() => openDetail(post)}
             >
@@ -296,12 +296,8 @@ const PassTradeFavorite = () => {
                 <BookmarkButton
                   isFavorite={true}
                   onToggle={async () => {
-                    await api.patch(
-                      `/pass-trade/posts/${post.id}/favorite`
-                    );
-                    setFavoritePosts((prev) =>
-                      prev.filter((p) => p.id !== post.id)
-                    );
+                    await api.patch(`/pass-trade/posts/${post.postId}/favorite`);
+                    await loadFavorites(); // ⭐ 이것만
                   }}
                 />
               </div>

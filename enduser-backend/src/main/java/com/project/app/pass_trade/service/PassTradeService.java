@@ -14,7 +14,10 @@ import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade.repository.PassTradePostRepository;
 import com.project.app.pass_trade.repository.PassTradeTransactionRepository;
 
+import com.project.app.pass_trade_favorite.service.PassTradeFavoriteService;
 import com.project.app.payment.service.PaymentService;
+import com.project.app.user.entity.User;
+import com.project.app.user.repository.UserRepository;
 import com.project.app.userpass.entity.PassStatusCd;
 import com.project.app.userpass.entity.UserPass;
 import com.project.app.userpass.repository.UserPassRepository;
@@ -44,6 +47,10 @@ public class PassTradeService {
 
     //  결제 생성용
     private final PaymentService paymentService;
+
+    private final UserRepository userRepository;
+
+    private final PassTradeFavoriteService passTradeFavoriteService;
 
     // 거래 게시글 등록
     @Transactional
@@ -79,15 +86,16 @@ public class PassTradeService {
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
         post.setTradeStatus(TradeStatus.SELLING);
-        post.setSportId(sellerPass.getSportType().getSportId());
 
-        // userPass → sportType → sportId 추출해서 반드시 세팅
-        post.setSportId(
-                sellerPass.getSportType().getSportId()
+
+        // userPass → sportType  추출해서 반드시 세팅
+        post.setSportType(
+                sellerPass.getSportType()
         );
-
         PassTradePost savedPost = passTradePostRepository.save(post);
         return convertToPostResponse(savedPost);
+
+
     }
 
 
@@ -138,11 +146,10 @@ public class PassTradeService {
     // 활성 거래 게시글 목록 조회
     @Transactional(readOnly = true)
     public List<PassTradePostResponse> getActiveTradePosts() {
+
+
         return passTradePostRepository
-
-
-                .findByTradeStatusAndDeletedFalseOrderByRegDtDesc(TradeStatus.SELLING)
-
+                .findActiveWithSport(TradeStatus.SELLING)
                 .stream()
                 .map(this::convertToPostResponse)
                 .collect(Collectors.toList());
@@ -251,16 +258,17 @@ public class PassTradeService {
 
 
 
-        // ✅ 핵심: sportNm 채우기
-        UserPass userPass = userPassRepository
-                .findById(post.getUserPassId())
-                .orElseThrow(() -> new RuntimeException("이용권 정보 없음"));
-
+        // ✅ 종목명
         response.setSportNm(
-                userPass.getSportType().getSportNm()
+                post.getSportType().getSportNm()
         );
 
-//        response.setUpdDt(post.getUpdDt());
+        // ✅ 판매자 닉네임 (이게 핵심)
+        User seller = userRepository.findByUserId(post.getSellerId())
+                .orElseThrow(() -> new RuntimeException("판매자 정보 없음"));
+
+        response.setSellerName(seller.getUserName());
+
         return response;
     }
 
@@ -277,5 +285,21 @@ public class PassTradeService {
         response.setRegDt(transaction.getRegDt());
 //        response.setUpdDt(transaction.getUpdDt());
         return response;
+    }
+
+    // 즐겨찾기 토글
+    @Transactional
+    public void toggleFavorite(String userId, Long postId) {
+
+        // 이미 즐겨찾기 되어 있는지 확인
+        boolean isFavorite = passTradeFavoriteService.isFavorite(userId, postId);
+
+        if (isFavorite) {
+            // 이미 즐겨찾기 상태 → 제거
+            passTradeFavoriteService.removeFavorite(userId, postId);
+        } else {
+            // 즐겨찾기 안 된 상태 → 추가
+            passTradeFavoriteService.addFavorite(userId, postId);
+        }
     }
 }
