@@ -41,7 +41,7 @@ const PassTradeFavorite = () => {
   =============================== */
   const loadFavorites = async () => {
     try {
-      const res = await api.get('/api/pass-trade/posts/favorites');
+      const res = await api.get('/pass-trade/posts/favorites');
       setFavoritePosts(res.data);
     } catch (e) {
       setFavoritePosts([]);
@@ -108,7 +108,7 @@ const PassTradeFavorite = () => {
 
     useEffect(() => {
       const fetchUserPasses = async () => {
-        const res = await api.get('/api/user-passes');
+        const res = await api.get('/user-passes');
         setUserPasses(res.data);
       };
       fetchUserPasses();
@@ -137,7 +137,7 @@ const PassTradeFavorite = () => {
       try {
         setLoading(true);
 
-        await api.post('/api/pass-trade/posts', {
+        await api.post('/pass-trade/posts', {
           userPassId: selectedPass.userPassId,
           sellCount: Number(sellCount),
           unitPrice: Number(unitPrice),
@@ -297,7 +297,7 @@ const PassTradeFavorite = () => {
                   isFavorite={true}
                   onToggle={async () => {
                     await api.patch(
-                      `/api/pass-trade/posts/${post.id}/favorite`
+                      `/pass-trade/posts/${post.id}/favorite`
                     );
                     setFavoritePosts((prev) =>
                       prev.filter((p) => p.id !== post.id)

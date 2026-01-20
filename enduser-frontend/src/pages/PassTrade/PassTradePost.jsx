@@ -46,7 +46,7 @@ const PassTradePost = () => {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const res = await api.get('/api/pass-trade/posts');
+        const res = await api.get('/pass-trade/posts');
         setPosts(res.data);
       } catch (err) {
         console.error('거래 게시글 조회 실패', err);
@@ -104,7 +104,7 @@ const PassTradePost = () => {
     useEffect(() => {
       const fetchUserPasses = async () => {
         try {
-          const res = await api.get('/api/user-passes');
+          const res = await api.get('/user-passes');
           setUserPasses(res.data);
         } catch (err) {
           console.error('보유 이용권 조회 실패', err);
@@ -131,7 +131,7 @@ const PassTradePost = () => {
       if (isDisabled) return;
 
       try {
-        const res = await api.post('/api/pass-trade/posts', {
+        const res = await api.post('/pass-trade/posts', {
           userPassId: selectedPass.userPassId,
           sellCount: Number(sellCount),
           unitPrice: Number(unitPrice),
@@ -275,7 +275,7 @@ const PassTradePost = () => {
         <div className="post-list">
           {filteredPosts.map((post) => (
             <div
-              key={post.id}
+             key={post.postId}
               className="post-card"
               onClick={() => openDetail(post)}
             >
@@ -297,7 +297,7 @@ const PassTradePost = () => {
                   isFavorite={post.isFavorite}
                   onToggle={async () => {
                     await api.patch(
-                      `/api/pass-trade/posts/${post.id}/favorite`
+                      `/pass-trade/posts/${post.id}/favorite`
                     );
                     setPosts((prev) =>
                       prev.map((p) =>

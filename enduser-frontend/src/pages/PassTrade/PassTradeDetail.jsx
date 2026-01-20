@@ -28,7 +28,7 @@ const PassTradeFaq = () => {
      ========================= */
   const fetchFaqs = async () => {
     try {
-      const res = await api.get('/api/pass-trade/faqs');
+      const res = await api.get('/pass-trade/faqs');
       const data = res.data;
 
       setFaqs(data);
