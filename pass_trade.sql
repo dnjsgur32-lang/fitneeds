@@ -242,7 +242,7 @@ COMMENT='이용권 거래 내역';
 -- ======================================================
 -- 10) FAQ
 -- ======================================================
-CREATE TABLE faq (
+CREATE TABLE FAQ (
   faq_id    BIGINT       NOT NULL AUTO_INCREMENT COMMENT 'PK, FAQ 식별자',
   title     VARCHAR(255) NOT NULL COMMENT 'FAQ 제목',
   content   TEXT         NOT NULL COMMENT 'FAQ 내용',
@@ -259,6 +259,29 @@ CREATE TABLE faq (
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_general_ci
 COMMENT='이용권 FAQ';
+
+ALTER TABLE FAQ
+ADD COLUMN ans_at DATETIME NULL COMMENT '답변일시';
+ALTER TABLE FAQ
+ADD COLUMN ans_by VARCHAR(255) NULL COMMENT '답변자';
+ALTER TABLE FAQ
+ADD COLUMN ans_stat VARCHAR(20) NOT NULL COMMENT '답변 상태 (WAIT / DONE)';
+ALTER TABLE FAQ
+ADD COLUMN content TEXT NOT NULL COMMENT '문의 내용';
+ALTER TABLE FAQ
+ADD COLUMN reg_dt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '등록일시';
+ALTER TABLE FAQ
+-- 제목
+ADD COLUMN title VARCHAR(255) NOT NULL COMMENT '질문 제목',
+
+
+-- 조회수
+ADD COLUMN view_cnt INT NOT NULL DEFAULT 0 COMMENT '조회수',
+
+-- 수정일
+ADD COLUMN upd_dt DATETIME NULL COMMENT '수정일시';
+
+
 
 -- ======================================================
 -- 11) FAVORITE (즐겨찾기)
