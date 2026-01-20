@@ -1,24 +1,22 @@
 // passtrade
 import React, { useState, useEffect } from 'react';
-// import { useSelector } from 'react-redux';      // ❌ API/로그인 연결 전
-// import api from '../../api';                    // ❌ API 연결 전
-import { mockTradeHistory } from './mockTradeHistory';
+import { useSelector } from 'react-redux';
+import api from '../../api';
 import './PassTradeTransaction.css';
 
 const PassTradeTransaction = () => {
-  // 🔴 기존 로그인 정보 (API 연결 전이라 주석)
-  // const { isAuthenticated, userId } = useSelector((state) => state.auth);
-
-  // ✅ 가데이터 기준 로그인 상태
-  const isAuthenticated = true;
+  // ✅ 실제 로그인 정보 사용
+  const { isAuthenticated, userId } = useSelector((state) => state.auth);
 
   const [activeTab, setActiveTab] = useState('buy'); // 'buy' | 'sell'
   const [transactions, setTransactions] = useState([]);
 
-  // 🔴 기존 API 호출 코드 (보존용 주석)
-  /*
+  /* ===============================
+     거래 내역 API 호출
+  =============================== */
   const fetchTransactions = async (type) => {
     if (!isAuthenticated) return;
+
     try {
       const endpoint =
         type === 'buy'
@@ -30,19 +28,6 @@ const PassTradeTransaction = () => {
     } catch (error) {
       console.error('거래 내역 조회 실패:', error);
     }
-  };
-  */
-
-  // ✅ 가데이터 기준 거래 내역 필터링
-  const fetchTransactions = (type) => {
-    if (!isAuthenticated) return;
-
-    const filtered =
-      type === 'buy'
-        ? mockTradeHistory.filter(tx => tx.type === 'BUY')
-        : mockTradeHistory.filter(tx => tx.type === 'SELL');
-
-    setTransactions(filtered);
   };
 
   useEffect(() => {
@@ -98,7 +83,11 @@ const PassTradeTransaction = () => {
       <div className="transaction-list">
         {transactions.map((tx) => (
           <div key={tx.txId} className="transaction-item">
-            <span className={`transaction-type ${tx.type === 'BUY' ? 'buy' : 'sell'}`}>
+            <span
+              className={`transaction-type ${
+                tx.type === 'BUY' ? 'buy' : 'sell'
+              }`}
+            >
               {tx.type === 'BUY' ? '구매' : '판매'}
             </span>
             <span>{tx.title}</span>

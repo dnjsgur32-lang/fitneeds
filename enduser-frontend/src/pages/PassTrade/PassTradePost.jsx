@@ -1,6 +1,7 @@
 // PassTradePost.jsx
 import { useState, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import api from '../../api';
 
 import PassTradeDetail from './PassTradeDetail';
 import BuyModal from './BuyModal';
@@ -13,15 +14,6 @@ import pilatesPass from '../../assets/passes/pass-pilates.png';
 import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
 
 import BookmarkButton from '../../components/BookmarkButton';
-import { mockTradePosts } from './mockTradePosts';
-
-/* ===============================
-   가데이터: 사용자 이용권
-=============================== */
-const mockUserPasses = [
-  { userPassId: 1, sportNm: '헬스', passName: '헬스 이용권', rmnCnt: 5 },
-  { userPassId: 2, sportNm: '수영', passName: '수영 이용권', rmnCnt: 3 },
-];
 
 const PassTradePost = () => {
   const passImageMap = {
@@ -40,53 +32,46 @@ const PassTradePost = () => {
      상태
   =============================== */
   const [posts, setPosts] = useState([]);
-  const [activeModal, setActiveModal] = useState(null); // detail | buy | register
+  const [activeModal, setActiveModal] = useState(null);
   const [selectedPost, setSelectedPost] = useState(null);
-  const [viewMode, setViewMode] = useState('all'); // all | mine
+  const [viewMode, setViewMode] = useState('all');
 
-  // 🔹 필터 UI 상태 (지우지 않음)
   const [sportFilter, setSportFilter] = useState('전체 종목');
   const [priceFilter, setPriceFilter] = useState('가격');
   const [qtyFilter, setQtyFilter] = useState('수량');
 
   /* ===============================
-     초기 로딩
+     게시글 목록 API
   =============================== */
   useEffect(() => {
-    const saved = localStorage.getItem('passTradePosts');
-    if (saved) {
-      setPosts(JSON.parse(saved));
-    } else {
-      setPosts(mockTradePosts);
-    }
+    const fetchPosts = async () => {
+      try {
+        const res = await api.get('/api/pass-trade/posts');
+        setPosts(res.data);
+      } catch (err) {
+        console.error('거래 게시글 조회 실패', err);
+      }
+    };
+    fetchPosts();
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem('passTradePosts', JSON.stringify(posts));
-  }, [posts]);
-
   /* ===============================
-     검색 버튼용 (에러 방지용 더미)
-     ❗ UX 유지용, 실제 필터는 useMemo
+     검색 버튼 더미
   =============================== */
-  const loadFavoritesFromStorage = () => {
-    // 일부러 비워둠 (지우면 에러남)
-  };
+  const loadFavoritesFromStorage = () => {};
 
   /* ===============================
-     핵심: 렌더링 목록 결정
+     렌더링 목록 결정
   =============================== */
   const filteredPosts = useMemo(() => {
     let result = [...posts];
 
-    // 내가 등록한 이용권
     if (viewMode === 'mine') {
       result = result.filter(
         (post) => String(post.sellerId) === String(userId)
       );
     }
 
-    // 종목 필터 (UI 유지용, 실제 적용)
     if (sportFilter !== '전체 종목') {
       result = result.filter((post) => post.sportNm === sportFilter);
     }
@@ -108,14 +93,27 @@ const PassTradePost = () => {
   };
 
   /* ===============================
-     등록 모달
+     등록 모달 (API 적용)
   =============================== */
   const RegisterModal = () => {
+    const [userPasses, setUserPasses] = useState([]);
     const [selectedPassId, setSelectedPassId] = useState('');
     const [unitPrice, setUnitPrice] = useState('');
     const [sellCount, setSellCount] = useState('');
 
-    const selectedPass = mockUserPasses.find(
+    useEffect(() => {
+      const fetchUserPasses = async () => {
+        try {
+          const res = await api.get('/api/user-passes');
+          setUserPasses(res.data);
+        } catch (err) {
+          console.error('보유 이용권 조회 실패', err);
+        }
+      };
+      fetchUserPasses();
+    }, []);
+
+    const selectedPass = userPasses.find(
       (p) => p.userPassId === Number(selectedPassId)
     );
 
@@ -128,25 +126,22 @@ const PassTradePost = () => {
       sellCount > (selectedPass?.rmnCnt ?? 0) ||
       unitPrice <= 0;
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
       if (isDisabled) return;
 
-      setPosts((prev) => [
-        {
-          id: Date.now(),
-          sellerId: userId,
-          sellerName: userName,
-          title: `${selectedPass.passName} 판매`,
+      try {
+        const res = await api.post('/api/pass-trade/posts', {
+          userPassId: selectedPass.userPassId,
           sellCount: Number(sellCount),
-          saleAmount: totalPrice,
-          sportNm: selectedPass.sportNm,
-          isFavorite: false,
-        },
-        ...prev,
-      ]);
+          unitPrice: Number(unitPrice),
+        });
 
-      closeModal();
+        setPosts((prev) => [res.data, ...prev]);
+        closeModal();
+      } catch (err) {
+        console.error('게시글 등록 실패', err);
+      }
     };
 
     return (
@@ -159,7 +154,7 @@ const PassTradePost = () => {
             onChange={(e) => setSelectedPassId(e.target.value)}
           >
             <option value="">이용권 선택</option>
-            {mockUserPasses.map((p) => (
+            {userPasses.map((p) => (
               <option key={p.userPassId} value={p.userPassId}>
                 {p.passName} ({p.rmnCnt}회)
               </option>
@@ -200,7 +195,6 @@ const PassTradePost = () => {
     <div className="pass-trade-post">
       <h1>거래 게시글 목록</h1>
 
-      {/* 🔹 상단 툴바 (절대 삭제 안 함) */}
       <div className="trade-toolbar">
         <div className="trade-toolbar-left">
           <button
@@ -271,7 +265,6 @@ const PassTradePost = () => {
         </div>
       </div>
 
-      {/* 🔹 목록 */}
       {filteredPosts.length === 0 ? (
         <p style={{ color: '#6c757d' }}>
           {viewMode === 'mine'
@@ -302,15 +295,18 @@ const PassTradePost = () => {
               >
                 <BookmarkButton
                   isFavorite={post.isFavorite}
-                  onToggle={() =>
+                  onToggle={async () => {
+                    await api.patch(
+                      `/api/pass-trade/posts/${post.id}/favorite`
+                    );
                     setPosts((prev) =>
                       prev.map((p) =>
                         p.id === post.id
                           ? { ...p, isFavorite: !p.isFavorite }
                           : p
                       )
-                    )
-                  }
+                    );
+                  }}
                 />
               </div>
             </div>
@@ -318,7 +314,6 @@ const PassTradePost = () => {
         </div>
       )}
 
-      {/* 🔹 모달 */}
       {activeModal && (
         <div className="modal-backdrop">
           {activeModal === 'detail' && selectedPost && (

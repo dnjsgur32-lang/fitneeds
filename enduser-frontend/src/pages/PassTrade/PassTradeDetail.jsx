@@ -1,131 +1,200 @@
-// PassTradeDetail.jsx
-import React, { useState } from 'react';
-import { useSelector } from 'react-redux';
-import './PassTradeDetail.css';
-import BuyModal from './BuyModal';
+// passtrade
+import React, { useState, useEffect } from 'react';
+import api from '../../api';
+import './PassTradeFaq.css';
+import QnaDetailModal from './QnaDetailModal';
+import QnaWriteModal from './QnaWriteModal';
 
-import fitnessPass from '../../assets/passes/pass-fitness.png';
-import swimPass from '../../assets/passes/pass-swim.png';
-import yogaPass from '../../assets/passes/pass-yoga.png';
-import pilatesPass from '../../assets/passes/pass-pilates.png';
-import jujitsuPass from '../../assets/passes/pass-jujitsu.png';
+const PassTradeFaq = () => {
+  const [faqs, setFaqs] = useState([]);
+  const [filteredFaqs, setFilteredFaqs] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('all');
 
-const passImageMap = {
-  헬스: fitnessPass,
-  수영: swimPass,
-  요가: yogaPass,
-  필라테스: pilatesPass,
-  주짓수: jujitsuPass,
-};
+  /* =========================
+     Q&A 목록 (API)
+     ========================= */
+  const [qnaList, setQnaList] = useState([]);
 
-function PassTradeDetail({ post, onClose }) {
-  const loginUserId = useSelector((state) => state.auth.userId);
-  const isMyPost = post.sellerId === loginUserId;
+  /* =========================
+     ✅ 단일 모달 상태 (핵심)
+     ========================= */
+  const [activeModal, setActiveModal] = useState(null);
+  // 'detail' | 'write' | null
+  const [selectedQna, setSelectedQna] = useState(null);
 
-  const [showBuyModal, setShowBuyModal] = useState(false);
+  /* =========================
+     FAQ 조회 (API)
+     ========================= */
+  const fetchFaqs = async () => {
+    try {
+      const res = await api.get('/api/pass-trade/faqs');
+      const data = res.data;
 
-  const sellerDisplayName =
-    post.sellerName ?? post.sellerId?.slice(0, 3) + '***';
+      setFaqs(data);
+      setFilteredFaqs(data);
 
-  const passImage = passImageMap[post.sportNm];
+      const cats = [...new Set(data.map((faq) => faq.category))];
+      setCategories(cats);
+    } catch (error) {
+      console.error('FAQ 조회 실패:', error);
+    }
+  };
 
-  const unitPrice =
-    post.sellCount > 0
-      ? Math.floor(post.saleAmount / post.sellCount)
-      : 0;
+  /* =========================
+     Q&A 조회 (API)
+     ========================= */
+  const fetchQnaList = async () => {
+    try {
+      const res = await api.get('/api/pass-trade/qna');
+      setQnaList(res.data);
+    } catch (error) {
+      console.error('QnA 조회 실패:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchFaqs();
+    fetchQnaList();
+  }, []);
+
+  useEffect(() => {
+    if (selectedCategory === 'all') {
+      setFilteredFaqs(faqs);
+    } else {
+      setFilteredFaqs(faqs.filter((faq) => faq.category === selectedCategory));
+    }
+  }, [selectedCategory, faqs]);
+
+  /* =========================
+     QnA 모달 제어
+     ========================= */
+  const openDetail = (qna) => {
+    setSelectedQna(qna);
+    setActiveModal('detail');
+  };
+
+  const openWrite = () => {
+    setSelectedQna(null);
+    setActiveModal('write');
+  };
+
+  const closeModal = () => {
+    setSelectedQna(null);
+    setActiveModal(null);
+  };
 
   return (
-    <>
-      {/* ✅ 상세 모달 backdrop (원래대로 고정) */}
-      {/* <div className="detail-modal-backdrop"> */}
-        <div className="detail-modal-content">
+    <div className="pass-trade-faq">
+      {/* =========================
+          FAQ 영역 (기존 그대로)
+         ========================= */}
+      <div className="faq-section">
+        <h1>이용권 FAQ</h1>
 
-          {/* ===== 헤더 (이미지 + 제목) ===== */}
-          <div className="detail-header">
-            {passImage && (
-              <img
-                src={passImage}
-                alt={post.sportNm}
-                className="detail-pass-image"
-              />
-            )}
+        <div className="category-filter">
+          <button
+            className={selectedCategory === 'all' ? 'active' : ''}
+            onClick={() => setSelectedCategory('all')}
+          >
+            전체
+          </button>
 
-            <div className="detail-header-text">
-              <h3 className="detail-title">이용권 거래 상세</h3>
-              <p className="detail-pass-name">
-                {post.passName ?? post.title}
-              </p>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className={selectedCategory === cat ? 'active' : ''}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="accordion" id="faqAccordion">
+        {filteredFaqs.map((faq, index) => (
+          <div key={faq.id} className="accordion-item">
+            <h2 className="accordion-header" id={`heading${index}`}>
+              <button
+                className="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target={`#collapse${index}`}
+              >
+                {faq.question}
+              </button>
+            </h2>
+
+            <div
+              id={`collapse${index}`}
+              className="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div className="accordion-body">{faq.answer}</div>
             </div>
           </div>
+        ))}
+      </div>
 
-          {/* ===== 기본 정보 ===== */}
-          <div className="detail-row">
-            <strong>종목</strong>
-            <span>{post.sportNm ?? '-'}</span>
-          </div>
+      {/* =========================
+          Q&A 게시판
+         ========================= */}
+      <div className="qna-section">
+        <hr className="qna-divider" />
+        <h1>문의 게시판</h1>
 
-          <div className="detail-row">
-            <strong>판매자</strong>
-            <span>{sellerDisplayName}</span>
-          </div>
-
-          <div className="detail-row">
-            <strong>1장당 가격</strong>
-            <span>{unitPrice.toLocaleString()}원</span>
-          </div>
-
-          {/* ===== 거래 정보 ===== */}
-          <div className="detail-row">
-            <strong>판매 수량</strong>
-            <span>{post.sellCount}</span>
-          </div>
-
-          <div className="detail-row amount">
-            <strong>총 금액</strong>
-            <span>{post.saleAmount?.toLocaleString()}원</span>
-          </div>
-
-          {/* ===== 판매 사유 ===== */}
-          <div className="detail-row reason">
-            <strong>판매 사유</strong>
-            <span>{post.content ?? '-'}</span>
-          </div>
-
-          {/* ===== 버튼 ===== */}
-          <div className="modal-actions">
-            <button className="btn-outline" onClick={onClose}>
-              닫기
-            </button>
-
-            {!isMyPost ? (
-              <button
-                className="btn btn-primary"
-                onClick={() => setShowBuyModal(true)}
-              >
-                구매하기
-              </button>
-            ) : (
-              <button className="btn btn-secondary" disabled>
-                내가 등록한 게시물입니다
-              </button>
-            )}
-          </div>
+        <div className="qna-header">
+          <button className="qna-write-btn" onClick={openWrite}>
+            문의하기
+          </button>
         </div>
-      {/* </div> */}
 
-      {/* ✅ BuyModal은 Detail 위에 떠야 한다 */}
-      {showBuyModal && (
-        <BuyModal
-          post={post}
-          onClose={() => setShowBuyModal(false)}
-          onBuy={(buyCount) => {
-            alert(`${buyCount}개 구매 완료`);
-            setShowBuyModal(false);
-          }}
-        />
+        <div className="qna-table-header">
+          <span>상태</span>
+          <span>제목</span>
+          <span>작성자</span>
+          <span>작성일</span>
+        </div>
+
+        <div className="qna-table-body">
+          {qnaList.map((qna) => (
+            <div
+              key={qna.id}
+              className="qna-row"
+              onClick={() => openDetail(qna)}
+            >
+              <span
+                className={`badge ${
+                  qna.answer ? 'answered' : 'waiting'
+                }`}
+              >
+                {qna.answer ? '답변완료' : '미답변'}
+              </span>
+              <span>{qna.title}</span>
+              <span>{qna.isMine ? '나' : qna.writer[0] + '**'}</span>
+              <span>{qna.createdAt}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* =========================
+          ✅ 단일 모달 영역
+         ========================= */}
+      {activeModal && (
+        <div className="qna-modal-backdrop">
+          {activeModal === 'detail' && selectedQna && (
+            <QnaDetailModal qna={selectedQna} onClose={closeModal} />
+          )}
+
+          {activeModal === 'write' && (
+            <QnaWriteModal onClose={closeModal} />
+          )}
+        </div>
       )}
-    </>
+    </div>
   );
-}
+};
 
-export default PassTradeDetail;
+export default PassTradeFaq;
