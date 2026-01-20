@@ -187,3 +187,50 @@
   display: flex;
 }
 
+/* ===============================
+   QnA 작성 모달 입력폼
+   =============================== */
+
+.qna-input,
+.qna-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+}
+
+.qna-input:focus,
+.qna-textarea:focus {
+  outline: none;
+  border-color: #FFC107;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.2);
+}
+
+.qna-textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+/* 버튼 */
+.qna-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.qna-btn.cancel {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.qna-btn.submit {
+  background: #FFC107;
+  color: #000000;
+}
+
+.qna-btn.submit:hover {
+  background: #f58c03;
+}

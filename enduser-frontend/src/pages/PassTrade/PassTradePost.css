@@ -122,10 +122,18 @@
 }
 
 .pass-trade-post .post-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  display: grid;
+
+  /* 🔥 한 줄 4개 고정 */
+ grid-template-columns: repeat(4, 260px); /* ← 카드 폭 */
+
+  /* 🔥 카드 간격 */
+  gap: 90px;
+
+  /* 혹시 상단 정렬 흐트러지면 */
+  align-items: start;
 }
+
 
 .pass-trade-post .post-card {
   position: relative;
@@ -133,6 +141,9 @@
   border-radius: 8px;
   padding: 10px;
   width: 280px;
+ 
+  padding: 14px;
+
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   display: flex;
@@ -172,96 +183,137 @@
 
 
 /* ===============================
-   등록 모달(공통 Overlay)
+   공통 모달 백드롭
    =============================== */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* ===============================
-   ✅ 등록 모달 Content (전용)
-   - 기존 modal-content에서 분리
-   =============================== */
-.register-modal-content {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  width: 400px;
-  max-width: 90%;
-}
-
-/* ===== 등록 모달 폼 정렬 (전용) ===== */
-.register-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.register-form label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.register-form input,
-.register-form select,
-.register-form textarea {
-  width: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-}
-
-.register-form button {
-  padding: 10px 20px;
-  background: #007bff;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.register-form button:disabled {
-  background: #ccc;
-}
-
-/* 등록 모달: 이용권 요약 박스 */
-.user-pass-summary {
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-}
-
-.register-form textarea {
-  resize: none;
-  height: 80px;
-}
-
-/* 카드 하단 액션 영역 */
-.card-actions {
-  margin-top: auto;
-  padding-top: 8px;
-
-  display: flex;
-  justify-content: flex-start;
-  /* 왼쪽 아래 */
-}
-
 .modal-backdrop {
   position: fixed;
   inset: 0;
-
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 999;
 
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* ===============================
+   거래 등록 모달 컨테이너
+   =============================== */
+.register-modal-content {
+  width: 420px;
+  max-width: 92%;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 24px 20px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  animation: modalFadeUp 0.2s ease-out;
+}
+
+/* 모달 제목 */
+.register-modal-content h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+  color: #212529;
+}
+
+/* ===============================
+   등록 폼 레이아웃
+   =============================== */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* select / input / textarea 공통 */
+.register-form select,
+.register-form input,
+.register-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background-color: #fff;
+}
+
+.register-form select:focus,
+.register-form input:focus,
+.register-form textarea:focus {
+  outline: none;
+  border-color: #ffc107;
+  box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.25);
+}
+
+/* textarea */
+.register-form textarea {
+  resize: none;
+  min-height: 90px;
+}
+
+/* ===============================
+   금액 입력 영역 강조
+   =============================== */
+.register-form input[readonly] {
+  background-color: #f8f9fa;
+  font-weight: 700;
+  color: #212529;
+  border: 1px dashed #adb5bd;
+}
+
+/* ===============================
+   버튼 영역
+   =============================== */
+.register-form button {
+  height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+/* 등록 버튼 */
+.register-form button[type='submit'] {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.register-form button[type='submit']:hover {
+  background-color: #f5b700;
+}
+
+/* 비활성 */
+.register-form button:disabled {
+  background-color: #dee2e6;
+  color: #868e96;
+  cursor: not-allowed;
+}
+
+/* 닫기 버튼 */
+.register-form button[type='button'] {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.register-form button[type='button']:hover {
+  background-color: #ced4da;
+}
+
+/* ===============================
+   모달 등장 애니메이션
+   =============================== */
+@keyframes modalFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

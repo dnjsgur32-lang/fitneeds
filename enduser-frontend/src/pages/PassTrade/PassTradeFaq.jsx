@@ -1,9 +1,10 @@
 // passtrade
 import React, { useState, useEffect } from 'react';
 import api from '../../api';
-import { mockFaqs } from './mockFaqs'; // ✅ 가데이터 추가
+import { mockFaqs } from './mockFaqs';
 import './PassTradeFaq.css';
 import QnaDetailModal from './QnaDetailModal';
+import QnaWriteModal from './QnaWriteModal';
 
 const PassTradeFaq = () => {
   const [faqs, setFaqs] = useState([]);
@@ -11,10 +12,10 @@ const PassTradeFaq = () => {
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // =========================
-  // Q&A 관련 state (추가)
-  // =========================
-  const [qnaList, setQnaList] = useState([
+  /* =========================
+     Q&A 가데이터 (유지)
+     ========================= */
+  const [qnaList] = useState([
     {
       id: 1,
       title: '환불 문의',
@@ -35,21 +36,22 @@ const PassTradeFaq = () => {
     }
   ]);
 
+  /* =========================
+     ✅ 단일 모달 상태 (핵심)
+     ========================= */
+  const [activeModal, setActiveModal] = useState(null); 
+  // 'detail' | 'write' | null
   const [selectedQna, setSelectedQna] = useState(null);
-  const [isWriteOpen, setIsWriteOpen] = useState(false);
 
-  // ✅ 지금은 가데이터 기준
+  /* =========================
+     FAQ 조회 (가데이터)
+     ========================= */
   const fetchFaqs = async () => {
     try {
-      // 🔽 나중에 API 붙일 자리
-      // const response = await api.get('/api/passfaq');
-      // const data = response.data;
-
-      const data = mockFaqs; // ✅ 임시 데이터
+      const data = mockFaqs;
       setFaqs(data);
       setFilteredFaqs(data);
 
-      // 카테고리 추출
       const cats = [...new Set(data.map(faq => faq.category))];
       setCategories(cats);
     } catch (error) {
@@ -69,11 +71,30 @@ const PassTradeFaq = () => {
     }
   }, [selectedCategory, faqs]);
 
+  /* =========================
+     QnA 모달 제어
+     ========================= */
+  const openDetail = (qna) => {
+    setSelectedQna(qna);
+    setActiveModal('detail');
+  };
+
+  const openWrite = () => {
+    setSelectedQna(null);
+    setActiveModal('write');
+  };
+
+  const closeModal = () => {
+    setSelectedQna(null);
+    setActiveModal(null);
+  };
 
   return (
     <div className="pass-trade-faq">
 
-      {/* FAQ 영역 (스크롤 영역) */}
+      {/* =========================
+          FAQ 영역 (기존 그대로)
+         ========================= */}
       <div className="faq-section">
         <h1>이용권 FAQ</h1>
 
@@ -102,12 +123,10 @@ const PassTradeFaq = () => {
           <div key={faq.id} className="accordion-item">
             <h2 className="accordion-header" id={`heading${index}`}>
               <button
-                className="accordion-button collapsed" // ✅ 초기 접힘
+                className="accordion-button collapsed"
                 type="button"
                 data-bs-toggle="collapse"
                 data-bs-target={`#collapse${index}`}
-                aria-expanded="false"
-                aria-controls={`collapse${index}`}
               >
                 {faq.question}
               </button>
@@ -116,7 +135,6 @@ const PassTradeFaq = () => {
             <div
               id={`collapse${index}`}
               className="accordion-collapse collapse"
-              aria-labelledby={`heading${index}`}
               data-bs-parent="#faqAccordion"
             >
               <div className="accordion-body">
@@ -128,19 +146,14 @@ const PassTradeFaq = () => {
       </div>
 
       {/* =========================
-          Q&A 게시판 영역 (추가)
+          Q&A 게시판
          ========================= */}
-
       <div className="qna-section">
         <hr className="qna-divider" />
-
         <h1>문의 게시판</h1>
 
         <div className="qna-header">
-          <button
-            className="qna-write-btn"
-            onClick={() => setIsWriteOpen(true)}
-          >
+          <button className="qna-write-btn" onClick={openWrite}>
             문의하기
           </button>
         </div>
@@ -157,7 +170,7 @@ const PassTradeFaq = () => {
             <div
               key={qna.id}
               className="qna-row"
-              onClick={() => setSelectedQna(qna)}
+              onClick={() => openDetail(qna)}
             >
               <span className={`badge ${qna.answer ? 'answered' : 'waiting'}`}>
                 {qna.answer ? '답변완료' : '미답변'}
@@ -170,16 +183,23 @@ const PassTradeFaq = () => {
         </div>
       </div>
 
-      {selectedQna && (
-        <QnaDetailModal
-          qna={selectedQna}
-          onClose={() => setSelectedQna(null)}
-        />
+      {/* =========================
+          ✅ 단일 모달 영역
+         ========================= */}
+      {activeModal && (
+        <div className="qna-modal-backdrop">
+          {activeModal === 'detail' && selectedQna && (
+            <QnaDetailModal
+              qna={selectedQna}
+              onClose={closeModal}
+            />
+          )}
+
+          {activeModal === 'write' && (
+            <QnaWriteModal onClose={closeModal} />
+          )}
+        </div>
       )}
-
-      {/* selectedQna && <QnaDetailModal /> */}
-      {/* isWriteOpen && <QnaWriteModal /> */}
-
     </div>
   );
 };
