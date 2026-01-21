@@ -37,6 +37,24 @@ const PassTradeFavorite = () => {
   const [priceFilter, setPriceFilter] = useState('가격');
   const [qtyFilter, setQtyFilter] = useState('수량');
 
+  const handleCompleteTrade = async (buyCount) => {
+  await api.post(
+    `/pass-trade/${selectedPost.postId}/complete`,
+    null,
+    {
+      params: {
+        buyerId: userId,
+        buyCount,
+      },
+    }
+  );
+
+  alert('구매 완료');
+  closeModal();
+  loadFavorites();
+};
+
+
   /* ===============================
      즐겨찾기 목록 API
   =============================== */
@@ -343,7 +361,11 @@ const PassTradeFavorite = () => {
           )}
 
           {activeModal === 'buy' && selectedPost && (
-            <BuyModal post={selectedPost} onClose={closeModal} />
+            <BuyModal
+              post={selectedPost}
+              onClose={closeModal}
+              onBuy={handleCompleteTrade}
+            />
           )}
 
           {activeModal === 'register' && <RegisterModal />}

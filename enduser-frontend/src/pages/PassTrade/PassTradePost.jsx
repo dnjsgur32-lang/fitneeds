@@ -84,6 +84,35 @@ const PassTradePost = () => {
     setSelectedPost(null);
   };
 
+
+
+  // 거래 완료 처리 (구매 버튼 클릭 시)
+  const handleCompleteTrade = async (buyCount) => {
+    console.log('🔥 handleCompleteTrade 호출됨', buyCount);
+
+    try {
+      await api.post(
+        `/pass-trade/${selectedPost.postId}/complete`,
+        null,
+        {
+          params: { buyCount }
+        }
+      );
+
+      console.log('🔥 axios 이후');
+
+      alert('구매가 완료되었습니다.');
+      closeModal();
+    } catch (e) {
+      console.error('거래 완료 실패', e);
+      alert('구매 처리 중 오류 발생');
+    }
+  };
+
+
+
+
+
   /* ===============================
    게시글 재조회 (구매 후 갱신용)
 =============================== */
@@ -147,26 +176,28 @@ const PassTradePost = () => {
       unitPrice <= 0 ||
       !sellReason.trim(); // 🔥 판매사유 필수
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
       if (isDisabled) return;
 
-      setPosts((prev) => [
-        {
-          postId: Date.now(),
-          sellerId: userId,
-          sellerName: userName,
+      try {
+        await api.post('/pass-trade/posts', {
+          userPassId: selectedPassId,
           sellCount: Number(sellCount),
           saleAmount: totalPrice,
-          sportNm: selectedPass.sportNm,
-          sellReason,              // 🔥 판매 사유 저장
-          isFavorite: false,
-        },
-        ...prev,
-      ]);
+          title: selectedPass.sportNm + ' 이용권',
+          content: sellReason,
+        });
 
-      closeModal();
+        // 등록 후 반드시 재조회
+        await reloadPosts();
+        closeModal();
+      } catch (e) {
+        console.error(e);
+        alert('게시글 등록 실패');
+      }
     };
+
 
     return (
       <div className="register-modal-content">
@@ -358,6 +389,10 @@ const PassTradePost = () => {
               onBuy={handleCompleteTrade}
             />
           )}
+
+
+
+
 
 
           {activeModal === 'register' && <RegisterModal />}

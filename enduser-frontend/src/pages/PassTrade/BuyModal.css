@@ -106,3 +106,17 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+/* ===== 구매 버튼 ===== */
+.buy-modal-actions .btn-primary {
+  background-color: #FFC107;   /* 노란색 */
+  color: #212529;              /* 검정 텍스트 */
+  border: none;                /* ❌ 보더 제거 */
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.buy-modal-actions .btn-primary:hover {
+  background-color: #ffb300;   /* 살짝 진한 노랑 */
+ 
+}

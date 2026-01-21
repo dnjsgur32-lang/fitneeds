@@ -6,6 +6,7 @@ import com.project.app.sporttype.entity.SportType;
 import com.project.app.user.entity.User;
 import com.project.app.user.repository.UserRepository;
 import com.project.app.userpass.dto.UserPassResponseDto;
+import com.project.app.userpass.entity.PassStatusCd;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -111,35 +112,89 @@ public class UserPassService {
                 .toList();
     }
 
+    // ------------------------pass_trade
+
     @Transactional
-    public void addPassForTrade(
-            String userId,
+    public UserPass usePassForTrade(Long userPassId, int buyCount, String reason) {
+        UserPass userPass = userPassRepository.findById(userPassId)
+                .orElseThrow(() -> new IllegalArgumentException("이용권을 찾을 수 없습니다."));
+
+        if (buyCount <= 0) {
+            throw new IllegalArgumentException("구매 수량은 1 이상이어야 합니다.");
+        }
+
+        if (userPass.getRmnCnt() < buyCount) {
+            throw new IllegalArgumentException("잔여 횟수가 부족합니다.");
+        }
+
+        // ✅ 판매자 잔여 차감
+        userPass.setRmnCnt(userPass.getRmnCnt() - buyCount);
+
+        // ✅ 상태 자동 반영
+        if (userPass.getRmnCnt() == 0) {
+            userPass.setPassStatusCd(PassStatusCd.SUSPENDED);
+        }
+
+        UserPass updated = userPassRepository.save(userPass);
+
+        // ✅ 로그 (enum은 프로젝트에 있는 값 사용)
+        passLogService.createPassLog(
+                updated,
+                PassLogChgTypeCd.USE,
+                -buyCount,
+                reason,
+                null
+        );
+
+        return updated;
+    }
+
+
+    @Transactional
+    public UserPass addPassForTrade(
+            String buyerId,
             SportType sportType,
-            int addCount,
+            int buyCount,
             String reason
     ) {
-        // 1️⃣ 사용자 조회
-        User user = userRepository.findByUserId(userId)
-                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을 수 없습니다."));
+        if (buyCount <= 0) {
+            throw new IllegalArgumentException("구매 수량은 1 이상이어야 합니다.");
+        }
 
-        // 2️⃣ 구매자 기존 이용권 조회 (같은 종목)
+        User buyer = userRepository.findByUserId(buyerId)
+                .orElseThrow(() -> new IllegalArgumentException("구매자 정보 없음"));
+
         UserPass userPass = userPassRepository
-                .findByUser_UserIdAndSportType_SportId(
-                        userId,
-                        sportType.getSportId()
-                )
-                .orElseThrow(() ->
-                        new IllegalStateException("해당 종목의 이용권이 존재하지 않습니다.")
+                .findByUser_UserIdAndSportType_SportId(buyerId, sportType.getSportId())
+                .orElseGet(() -> UserPass.builder()
+                        .user(buyer)
+                        .sportType(sportType)
+                        .passStatusCd(PassStatusCd.ACTIVE)
+                        .rmnCnt(0)
+                        .initCnt(0)
+                        .build()
                 );
 
-        // 3️⃣ 수량 증가 (엔티티 메서드 ❌, 필드 직접 수정)
-        userPass.setRmnCnt(userPass.getRmnCnt() + addCount);
+        // ✅ 거래이므로 rmnCnt + initCnt 같이 증가
+        userPass.setRmnCnt(userPass.getRmnCnt() + buyCount);
+        userPass.setInitCnt(userPass.getInitCnt() + buyCount);
+        userPass.setPassStatusCd(PassStatusCd.ACTIVE);
 
-        // 4️⃣ 저장
-        userPassRepository.save(userPass);
+        UserPass saved = userPassRepository.save(userPass);
 
-        // 🔕 로그 처리 / increase 메서드는 지금 단계에서 사용하지 않음
+        passLogService.createPassLog(
+                saved,
+                PassLogChgTypeCd.USE,   // (있으면 TRADE_BUY로 교체 가능)
+                buyCount,
+                reason,
+                null
+        );
+
+        return saved;
     }
+
+
+
 
 
 }

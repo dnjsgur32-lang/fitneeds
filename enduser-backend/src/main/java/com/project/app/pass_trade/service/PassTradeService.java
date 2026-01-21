@@ -56,6 +56,7 @@ public class PassTradeService {
     @Transactional
     public PassTradePostResponse createTradePost(String sellerId, PassTradePostCreateRequest request) {
 
+        // 1️⃣ 판매자 이용권 조회
         UserPass sellerPass = userPassRepository
                 .findByUserPassIdAndUser_UserId(request.getUserPassId(), sellerId)
                 .orElseThrow(() -> new RuntimeException("보유하지 않은 이용권입니다."));
@@ -68,35 +69,39 @@ public class PassTradeService {
             throw new RuntimeException("판매 수량이 보유 수량을 초과합니다.");
         }
 
-        //   판매 수량 검증
         if (request.getSellCount() == null || request.getSellCount() <= 0) {
             throw new IllegalArgumentException("판매 수량은 1 이상이어야 합니다.");
         }
 
-        //   판매 금액 검증
-        if (request.getSaleAmount() == null ||  request.getSaleAmount().compareTo(BigDecimal.ZERO) <= 0) {
+        if (request.getSaleAmount() == null
+                || request.getSaleAmount().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("판매 금액은 1원 이상이어야 합니다.");
         }
 
+        // 2️⃣ 게시글 생성 (여기서부터 post 사용)
         PassTradePost post = new PassTradePost();
+
         post.setSellerId(sellerId);
         post.setUserPassId(request.getUserPassId());
         post.setSellCount(request.getSellCount());
         post.setSaleAmount(request.getSaleAmount());
         post.setTitle(request.getTitle());
         post.setContent(request.getContent());
+
+        // ⭐ 핵심: 상태 명시
         post.setTradeStatus(TradeStatus.SELLING);
+        post.setDeleted(false);
 
+        // sportType 반드시 세팅
+        post.setSportType(sellerPass.getSportType());
 
-        // userPass → sportType  추출해서 반드시 세팅
-        post.setSportType(
-                sellerPass.getSportType()
-        );
+        // 3️⃣ 저장
         PassTradePost savedPost = passTradePostRepository.save(post);
+
         return convertToPostResponse(savedPost);
 
-
     }
+
 
 
     // 본인 게시글 삭제

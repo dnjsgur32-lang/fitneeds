@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -47,10 +48,14 @@ public class PassTradeTransactionController {
     @Operation(summary = "판매 거래 내역 조회")
     @GetMapping("/sell")
     public ResponseEntity<List<PassTradeTransactionResponse>> getSellTransactions(
-            @RequestParam String userId) {
+            Authentication authentication) {
 
-        return ResponseEntity.ok(transactionService.getSellTransactions(userId));
+        String sellerId = authentication.getName();
+        return ResponseEntity.ok(
+                transactionService.getSellTransactions(sellerId)
+        );
     }
+
 
     // 내가 구매한 거래
     @Operation(summary = "구매 거래 내역 조회")
