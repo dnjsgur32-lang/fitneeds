@@ -1,8 +1,9 @@
+// PassTradeFavorite.jsx
 // passtrade
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import api from '../../api';
-import './PassTradePost.css';
+import './PassTradeFavorite.css'; // ✅ 즐겨찾기 전용 CSS 사용 (post랑 분리)
 
 import fitnessPass from '../../assets/passes/pass-fitness.png';
 import swimPass from '../../assets/passes/pass-swim.png';
@@ -23,7 +24,7 @@ const PassTradeFavorite = () => {
     주짓수: jujitsuPass,
   };
 
-  const { userId, userName } = useSelector((state) => state.auth);
+  const { isAuthenticated, userId } = useSelector((state) => state.auth);
 
   const [activeModal, setActiveModal] = useState(null);
   const [selectedPost, setSelectedPost] = useState(null);
@@ -41,9 +42,21 @@ const PassTradeFavorite = () => {
   =============================== */
   const loadFavorites = async () => {
     try {
-      const res = await api.get('/pass-trade/posts/favorites');
-      setFavoritePosts(res.data);
+      // 1️⃣ 즐겨찾기 postId 목록
+      const favRes = await api.get('/pass-trade-favorite');
+      const favoritePostIds = new Set(favRes.data.map((f) => f.postId));
+
+      // 2️⃣ 전체 게시글
+      const postsRes = await api.get('/pass-trade/posts');
+
+      // 3️⃣ 즐겨찾기 게시글만 추출
+      const favoritePostList = postsRes.data
+        .filter((p) => favoritePostIds.has(p.postId))
+        .map((p) => ({ ...p, isFavorite: true }));
+
+      setFavoritePosts(favoritePostList);
     } catch (e) {
+      console.error('즐겨찾기 로딩 실패', e);
       setFavoritePosts([]);
     }
   };
@@ -52,6 +65,9 @@ const PassTradeFavorite = () => {
     loadFavorites();
   }, []);
 
+  /* ===============================
+     모달 제어
+  =============================== */
   const openDetail = (post) => {
     setSelectedPost(post);
     setActiveModal('detail');
@@ -97,7 +113,7 @@ const PassTradeFavorite = () => {
   }, [favoritePosts, viewMode, sportFilter, qtyFilter, priceFilter, userId]);
 
   /* ===============================
-     등록 모달 (API)
+     등록 모달 (API) - 기존 그대로
   =============================== */
   const RegisterModal = () => {
     const [userPasses, setUserPasses] = useState([]);
@@ -108,7 +124,7 @@ const PassTradeFavorite = () => {
 
     useEffect(() => {
       const fetchUserPasses = async () => {
-        const res = await api.get('/user-passes');
+        const res = await api.get('/pass/passes/api');
         setUserPasses(res.data);
       };
       fetchUserPasses();
@@ -203,9 +219,10 @@ const PassTradeFavorite = () => {
   };
 
   return (
-    <div className="pass-trade-post">
+    <div className="pass-trade-favorite">
       <h1>즐겨찾기</h1>
 
+      {/* ✅ POST 페이지와 동일한 상단 툴바 UI */}
       <div className="trade-toolbar">
         <div className="trade-toolbar-left">
           <button
@@ -259,15 +276,18 @@ const PassTradeFavorite = () => {
             <option>50개 이상</option>
           </select>
 
+          {/* ✅ 즐겨찾기 페이지의 검색 버튼은 실제로 loadFavorites 재호출 */}
           <button className="search-btn" onClick={loadFavorites}>
             검색
           </button>
         </div>
 
         <div className="trade-toolbar-right">
-          <button className="register-btn" onClick={openRegister}>
-            + 이용권 등록하기
-          </button>
+          {isAuthenticated && (
+            <button className="register-btn" onClick={openRegister}>
+              + 이용권 등록하기
+            </button>
+          )}
         </div>
       </div>
 
@@ -282,7 +302,7 @@ const PassTradeFavorite = () => {
               onClick={() => openDetail(post)}
             >
               <img
-                src={passImageMap[post.sportNm]}
+                src={passImageMap[post.sportNm] ?? fitnessPass}
                 alt="이용권"
                 className="pass-image"
               />
@@ -292,12 +312,18 @@ const PassTradeFavorite = () => {
               <p>판매 수량: {post.sellCount}</p>
               <p>총 금액: {post.saleAmount}원</p>
 
-              <div className="card-actions" onClick={(e) => e.stopPropagation()}>
+              {/* ⭐ 즐겨찾기 버튼: 항상 보임 */}
+              <div
+                className="card-actions"
+                onClick={(e) => e.stopPropagation()}
+              >
                 <BookmarkButton
                   isFavorite={true}
                   onToggle={async () => {
-                    await api.patch(`/pass-trade/posts/${post.postId}/favorite`);
-                    await loadFavorites(); // ⭐ 이것만
+                    await api.delete(`/pass-trade-favorite/${post.postId}`);
+                    setFavoritePosts((prev) =>
+                      prev.filter((p) => p.postId !== post.postId)
+                    );
                   }}
                 />
               </div>

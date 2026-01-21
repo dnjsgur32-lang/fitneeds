@@ -24,64 +24,56 @@ const PassTradePost = () => {
     주짓수: jujitsuPass,
   };
 
-  const { isAuthenticated, userId, userName } = useSelector(
-    (state) => state.auth
-  );
+  const { isAuthenticated, userId, userName } = useSelector((state) => state.auth);
 
-  /* ===============================
-     상태
-  =============================== */
   const [posts, setPosts] = useState([]);
   const [activeModal, setActiveModal] = useState(null);
   const [selectedPost, setSelectedPost] = useState(null);
   const [viewMode, setViewMode] = useState('all');
 
+  // 🔹 드롭다운에서 만지는 값 (임시)
+  const [tmpSportFilter, setTmpSportFilter] = useState('전체 종목');
+  const [tmpPriceFilter, setTmpPriceFilter] = useState('가격');
+  const [tmpQtyFilter, setTmpQtyFilter] = useState('수량');
+
+  // 🔹 실제 필터에 쓰는 값 (검색 버튼 눌렀을 때만 변경)
   const [sportFilter, setSportFilter] = useState('전체 종목');
   const [priceFilter, setPriceFilter] = useState('가격');
   const [qtyFilter, setQtyFilter] = useState('수량');
 
+
   /* ===============================
-     게시글 목록 API
+     게시글 + 즐겨찾기 병합
   =============================== */
   useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const res = await api.get('/pass-trade/posts');
-        setPosts(res.data);
-      } catch (err) {
-        console.error('거래 게시글 조회 실패', err);
-      }
-    };
-    fetchPosts();
+    reloadPosts();
   }, []);
 
-  /* ===============================
-     검색 버튼 더미
-  =============================== */
-  const loadFavoritesFromStorage = () => { };
+  const loadFavorites = () => {
+    setSportFilter(tmpSportFilter);
+    setPriceFilter(tmpPriceFilter);
+    setQtyFilter(tmpQtyFilter);
+  };
 
   /* ===============================
-     렌더링 목록 결정
+     필터링
   =============================== */
   const filteredPosts = useMemo(() => {
     let result = [...posts];
 
     if (viewMode === 'mine') {
       result = result.filter(
-        (post) => String(post.sellerId) === String(userId)
+        post => String(post.sellerId) === String(userId)
       );
     }
 
     if (sportFilter !== '전체 종목') {
-      result = result.filter((post) => post.sportNm === sportFilter);
+      result = result.filter(post => post.sportNm === sportFilter);
     }
 
     return result;
   }, [posts, viewMode, sportFilter, userId]);
 
-  /* ===============================
-     모달 제어
-  =============================== */
   const openDetail = (post) => {
     setSelectedPost(post);
     setActiveModal('detail');
@@ -93,13 +85,36 @@ const PassTradePost = () => {
   };
 
   /* ===============================
-     등록 모달 (API 적용)
-  =============================== */
+   게시글 재조회 (구매 후 갱신용)
+=============================== */
+  const reloadPosts = async () => {
+    try {
+      const postsRes = await api.get('/pass-trade/posts');
+      const favRes = await api.get('/pass-trade-favorite');
+
+      const favoritePostIds = new Set(favRes.data.map(f => f.postId));
+
+      const merged = postsRes.data.map(post => ({
+        ...post,
+        isFavorite: favoritePostIds.has(post.postId),
+      }));
+
+      setPosts(merged);
+    } catch (e) {
+      console.error('게시글 재조회 실패', e);
+    }
+  };
+
+
+  /* ===============================
+    🔥 등록 모달 (API 연동 버전)
+ =============================== */
   const RegisterModal = () => {
     const [userPasses, setUserPasses] = useState([]);
     const [selectedPassId, setSelectedPassId] = useState('');
     const [unitPrice, setUnitPrice] = useState('');
     const [sellCount, setSellCount] = useState('');
+    const [sellReason, setSellReason] = useState(''); // 🔥 판매 사유
 
     useEffect(() => {
       const fetchUserPasses = async () => {
@@ -108,19 +123,18 @@ const PassTradePost = () => {
             params: { userId }
           });
 
-          console.log('내 이용권 목록', res.data); // ✅ 확인용
+          console.log('내 이용권 목록:', res.data); // ✅ 확인용
           setUserPasses(res.data);
-
         } catch (err) {
           console.error('보유 이용권 조회 실패', err);
         }
       };
+
       fetchUserPasses();
     }, [userId]);
 
-
     const selectedPass = userPasses.find(
-      (p) => p.userPassId === Number(selectedPassId)
+      (p) => Number(p.userPassId) === Number(selectedPassId)
     );
 
     const totalPrice =
@@ -130,25 +144,28 @@ const PassTradePost = () => {
       !selectedPass ||
       sellCount <= 0 ||
       sellCount > (selectedPass?.rmnCnt ?? 0) ||
-      unitPrice <= 0;
+      unitPrice <= 0 ||
+      !sellReason.trim(); // 🔥 판매사유 필수
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
       e.preventDefault();
       if (isDisabled) return;
 
-      try {
-        const res = await api.post('/pass-trade/posts', {
-          userPassId: selectedPass.userPassId,
+      setPosts((prev) => [
+        {
+          postId: Date.now(),
+          sellerId: userId,
+          sellerName: userName,
           sellCount: Number(sellCount),
           saleAmount: totalPrice,
-          title: `${selectedPass.sportNm} 이용권 판매`,
-          content: '이용권 거래 게시글',
-        });
-        setPosts((prev) => [res.data, ...prev]);
-        closeModal();
-      } catch (err) {
-        console.error('게시글 등록 실패', err);
-      }
+          sportNm: selectedPass.sportNm,
+          sellReason,              // 🔥 판매 사유 저장
+          isFavorite: false,
+        },
+        ...prev,
+      ]);
+
+      closeModal();
     };
 
     return (
@@ -181,8 +198,14 @@ const PassTradePost = () => {
             value={sellCount}
             onChange={(e) => setSellCount(e.target.value)}
           />
-
           <input type="number" value={totalPrice} readOnly />
+
+          <textarea
+            placeholder="판매 사유를 입력해주세요"
+            value={sellReason}
+            onChange={(e) => setSellReason(e.target.value)}
+            rows={3}
+          />
 
           <button type="submit" disabled={isDisabled}>
             등록
@@ -195,13 +218,13 @@ const PassTradePost = () => {
     );
   };
 
-  /* ===============================
-     렌더
-  =============================== */
+
+
   return (
     <div className="pass-trade-post">
       <h1>거래 게시글 목록</h1>
 
+      {/* 🔥 상단 툴바 */}
       <div className="trade-toolbar">
         <div className="trade-toolbar-left">
           <button
@@ -220,15 +243,15 @@ const PassTradePost = () => {
 
           <select
             className="filter-select"
-            value={sportFilter}
-            onChange={(e) => setSportFilter(e.target.value)}
+            value={tmpSportFilter}
+            onChange={(e) => setTmpSportFilter(e.target.value)}
           >
-            <option>전체 종목</option>
-            <option>헬스</option>
-            <option>수영</option>
-            <option>요가</option>
-            <option>필라테스</option>
-            <option>주짓수</option>
+            <option value="전체 종목">전체 종목</option>
+            <option value="PT">피트니스</option>
+            <option value="수영">수영</option>
+            <option value="요가">요가</option>
+            <option value="필라테스">필라테스</option>
+            <option value="주짓수">주짓수</option>
           </select>
 
           <select
@@ -255,7 +278,7 @@ const PassTradePost = () => {
             <option>50개 이상</option>
           </select>
 
-          <button className="search-btn" onClick={loadFavoritesFromStorage}>
+          <button className="search-btn" onClick={loadFavorites}>
             검색
           </button>
         </div>
@@ -272,55 +295,52 @@ const PassTradePost = () => {
         </div>
       </div>
 
-      {filteredPosts.length === 0 ? (
-        <p style={{ color: '#6c757d' }}>
-          {viewMode === 'mine'
-            ? '내가 등록한 이용권이 없습니다.'
-            : '등록된 거래 게시글이 없습니다.'}
-        </p>
-      ) : (
-        <div className="post-list">
-          {filteredPosts.map((post) => (
+      <div className="post-list">
+        {filteredPosts.map((post) => (
+          <div
+            key={post.postId}
+            className="post-card"
+            onClick={() => openDetail(post)}
+          >
+            <img
+              src={passImageMap[post.sportNm] ?? fitnessPass}
+              alt="이용권"
+              className="pass-image"
+            />
+
+            <h3>{post.sportNm}</h3>
+            <p>판매자: {post.sellerName}</p>
+            <p>판매 수량: {post.sellCount}</p>
+            <p>총 금액: {post.saleAmount}원</p>
+
             <div
-              key={post.postId}
-              className="post-card"
-              onClick={() => openDetail(post)}
+              className="card-actions"
+              onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={passImageMap[post.sportNm] ?? fitnessPass}
-                alt="이용권"
-                className="pass-image"
+              <BookmarkButton
+                isFavorite={post.isFavorite}
+                onToggle={async () => {
+                  if (post.isFavorite) {
+                    await api.delete(`/pass-trade-favorite/${post.postId}`);
+                  } else {
+                    await api.post('/pass-trade-favorite', { postId: post.postId });
+                  }
+
+                  setPosts(prev =>
+                    prev.map(p =>
+                      p.postId === post.postId
+                        ? { ...p, isFavorite: !p.isFavorite }
+                        : p
+                    )
+                  );
+                }}
               />
-              <h3>{post.sportNm}</h3>
-              <p>판매자: {post.sellerName}</p>
-              <p>판매 수량: {post.sellCount}</p>
-              <p>총 금액: {post.saleAmount}원</p>
-
-              <div
-                className="card-actions"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <BookmarkButton
-                  isFavorite={post.isFavorite}
-                  onToggle={async () => {
-                    await api.patch(
-                      `/pass-trade/posts/${post.postId}/favorite`
-                    );
-                    setPosts((prev) =>
-                      prev.map((p) =>
-                        p.postId === post.postId
-                          ? { ...p, isFavorite: !p.isFavorite }
-                          : p
-                      )
-                    );
-                  }}
-                />
-              </div>
             </div>
-          ))}
-        </div>
-      )}
+          </div>
+        ))}
+      </div>
 
+      {/* 🔥 모달 */}
       {activeModal && (
         <div className="modal-backdrop">
           {activeModal === 'detail' && selectedPost && (
@@ -332,8 +352,13 @@ const PassTradePost = () => {
           )}
 
           {activeModal === 'buy' && selectedPost && (
-            <BuyModal post={selectedPost} onClose={closeModal} />
+            <BuyModal
+              post={selectedPost}
+              onClose={closeModal}
+              onBuy={handleCompleteTrade}
+            />
           )}
+
 
           {activeModal === 'register' && <RegisterModal />}
         </div>

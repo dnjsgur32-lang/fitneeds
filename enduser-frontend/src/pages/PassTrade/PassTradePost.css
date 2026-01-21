@@ -1,6 +1,20 @@
-/* passtrade */
 /* ===============================
-   거래 게시글 상단 툴바 (업그레이드)
+   거래 게시글 페이지 전체
+   =============================== */
+
+.pass-trade-post {
+  padding-left: 32px;
+  padding-right: 24px;
+}
+
+/* 제목 */
+.pass-trade-post h1 {
+  margin-left: 24px;
+  margin-bottom: 16px;
+}
+
+/* ===============================
+   🔹 상단 툴바 (검색 / 필터 / 버튼)
    =============================== */
 
 .trade-toolbar {
@@ -10,15 +24,9 @@
 
   padding: 16px 24px;
   margin-bottom: 40px;
-  /* 🔥 카드와 간격 증가 */
 
   background-color: #ffffff;
   border-radius: 6px;
-}
-
-/* 제목과 라인 맞추기 */
-.pass-trade-post h1 {
-  margin-left: 24px;
 }
 
 /* 왼쪽 영역 */
@@ -26,10 +34,9 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  /* 🔥 버튼 간격 증가 */
 }
 
-/* 🔥 버튼 크기 1.8배 */
+/* 버튼 / 셀렉트 공통 */
 .filter-btn,
 .filter-select,
 .search-btn {
@@ -51,17 +58,17 @@
   font-weight: 700;
 }
 
-/* 드롭다운 */
+/* 셀렉트 */
 .filter-select {
   border: 1px solid #ced4da;
-  background-color: #fff;
+  background-color: #ffffff;
 }
 
 /* 검색 버튼 */
 .search-btn {
   border: none;
   background-color: #0d6efd;
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
   cursor: pointer;
 }
@@ -84,6 +91,7 @@
 
   background-color: #ffc107;
   color: #212529;
+
   border: none;
   border-radius: 24px;
   cursor: pointer;
@@ -94,58 +102,33 @@
 }
 
 /* ===============================
-   🔹 드롭다운 + 검색 묶음 간격 조정
+   🔹 게시글 카드 리스트
    =============================== */
 
-/* 내가 등록한 이용권 이후 첫 번째 드롭다운 */
-.trade-toolbar-left .filter-select:first-of-type {
-  margin-left: 40px;
-  /* ← 여기서 거리 조절 */
-}
-
-/* 검색 버튼도 드롭다운 묶음 느낌으로 */
-.trade-toolbar-left .search-btn {
-  margin-left: 6px;
-}
-
-
-
-/* ===============================
-   거래 게시글 리스트
-   =============================== */
-
-.pass-trade-post {
-  padding-left: 32px;
-  /* 사이드바와 거리 */
-  padding-right: 24px;
-  /* 오른쪽도 균형 */
-}
-
-.pass-trade-post .post-list {
+.post-list {
   display: grid;
-
-  /* 🔥 한 줄 4개 고정 */
- grid-template-columns: repeat(4, 260px); /* ← 카드 폭 */
-
-  /* 🔥 카드 간격 */
+  grid-template-columns: repeat(4, 260px);
   gap: 90px;
-
-  /* 혹시 상단 정렬 흐트러지면 */
   align-items: start;
 }
 
+/* ===============================
+   🔹 카드
+   =============================== */
 
-.pass-trade-post .post-card {
+.post-card {
   position: relative;
-  border: 4px solid #dee2e6;
-  border-radius: 8px;
-  padding: 10px;
+
   width: 280px;
- 
   padding: 14px;
 
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 4px solid #dee2e6;
+  border-radius: 8px;
+  background-color: #ffffff;
+
+  box-shadow: 0 5px 6px rgba(0, 0, 0, 0.08);
   cursor: pointer;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -155,41 +138,50 @@
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background-color 0.2s ease;
-
-  box-shadow: 0 5px 6px rgba(0, 0, 0, 0.08);
-  transition: all 0.2s ease;
 }
 
+/* hover 효과 */
+.post-card:hover {
+  background-color: #d87bfd;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.12);
+}
 
-
-.pass-trade-post .post-card h3 {
+/* 카드 제목 */
+.post-card h3 {
   margin-top: 0;
 }
 
-
-.post-card .pass-image {
+/* 이용권 이미지 */
+.pass-image {
   width: 250px;
   height: auto;
-
   margin-bottom: 8px;
 }
 
-.pass-trade-post .post-card:hover {
-  background-color: #d87bfd;
-  color: #212529;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+/* ===============================
+   ⭐ 즐겨찾기 버튼 (항상 보임)
+   =============================== */
+
+.card-actions {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+
+  opacity: 1;            /* hover 의존 제거 */
+  pointer-events: auto;
 }
 
-
 /* ===============================
-   공통 모달 백드롭
+   🔹 공통 모달 백드롭
    =============================== */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
+
   background: rgba(0, 0, 0, 0.45);
-  z-index: 999;
+  z-index: 100000;
 
   display: flex;
   align-items: center;
@@ -197,47 +189,54 @@
 }
 
 /* ===============================
-   거래 등록 모달 컨테이너
+   🔹 모달 공통 컨테이너
    =============================== */
+
+.register-modal-content,
+.pass-trade-detail,
+.buy-modal {
+  background: #ffffff;
+  border-radius: 12px;
+ 
+}
+
+/* ===============================
+   🔹 등록 모달
+   =============================== */
+
 .register-modal-content {
   width: 420px;
   max-width: 92%;
-  background: #ffffff;
-  border-radius: 12px;
   padding: 24px 24px 20px;
-
+   position: relative; 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
   animation: modalFadeUp 0.2s ease-out;
 }
 
-/* 모달 제목 */
 .register-modal-content h2 {
   margin: 0 0 20px;
   font-size: 20px;
   font-weight: 800;
   text-align: center;
-  color: #212529;
 }
 
-/* ===============================
-   등록 폼 레이아웃
-   =============================== */
+/* 등록 폼 */
 .register-form {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-/* select / input / textarea 공통 */
 .register-form select,
 .register-form input,
 .register-form textarea {
   width: 100%;
   padding: 10px 12px;
   font-size: 14px;
+
   border-radius: 8px;
   border: 1px solid #ced4da;
-  background-color: #fff;
+  background-color: #ffffff;
 }
 
 .register-form select:focus,
@@ -248,35 +247,28 @@
   box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.25);
 }
 
-/* textarea */
 .register-form textarea {
   resize: none;
   min-height: 90px;
 }
 
-/* ===============================
-   금액 입력 영역 강조
-   =============================== */
 .register-form input[readonly] {
   background-color: #f8f9fa;
   font-weight: 700;
-  color: #212529;
   border: 1px dashed #adb5bd;
 }
 
-/* ===============================
-   버튼 영역
-   =============================== */
+/* 버튼 */
 .register-form button {
   height: 44px;
   font-size: 15px;
   font-weight: 700;
+
   border-radius: 10px;
   border: none;
   cursor: pointer;
 }
 
-/* 등록 버튼 */
 .register-form button[type='submit'] {
   background-color: #ffc107;
   color: #212529;
@@ -286,17 +278,14 @@
   background-color: #f5b700;
 }
 
-/* 비활성 */
 .register-form button:disabled {
   background-color: #dee2e6;
   color: #868e96;
   cursor: not-allowed;
 }
 
-/* 닫기 버튼 */
 .register-form button[type='button'] {
   background-color: #e9ecef;
-  color: #495057;
 }
 
 .register-form button[type='button']:hover {
@@ -304,14 +293,14 @@
 }
 
 /* ===============================
-   모달 등장 애니메이션
+   모달 애니메이션
    =============================== */
+
 @keyframes modalFadeUp {
   from {
     opacity: 0;
     transform: translateY(12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
