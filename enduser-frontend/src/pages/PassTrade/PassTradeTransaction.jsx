@@ -5,11 +5,15 @@ import api from '../../api';
 import './PassTradeTransaction.css';
 
 const PassTradeTransaction = () => {
-  // ✅ 실제 로그인 정보 사용
+  // 로그인 정보
   const { isAuthenticated, userId } = useSelector((state) => state.auth);
+  console.log('로그인 userId =', userId);
 
-  const [activeTab, setActiveTab] = useState('buy'); // 'buy' | 'sell'
+  const [activeTab, setActiveTab] = useState('buy'); // buy | sell
   const [transactions, setTransactions] = useState([]);
+
+  const [selectedTx, setSelectedTx] = useState(null);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
 
   /* ===============================
      거래 내역 API 호출
@@ -20,13 +24,28 @@ const PassTradeTransaction = () => {
     try {
       const endpoint =
         type === 'buy'
-          ? '/api/pass-trade-transactions/buy'
-          : '/api/pass-trade-transactions/sell';
+          ? '/pass-trade-transactions/buy'
+          : '/pass-trade-transactions/sell';
 
-      const response = await api.get(`${endpoint}?userId=${userId}`);
-      setTransactions(response.data);
-    } catch (error) {
-      console.error('거래 내역 조회 실패:', error);
+      const res = await api.get(endpoint);
+
+      const mapped = res.data.map((tx) => ({
+        txId: tx.transactionId,
+        type: type === 'buy' ? 'BUY' : 'SELL',
+        title: `게시글 #${tx.postId}`, // 임시
+        counterParty:
+          type === 'buy'
+            ? '판매자'        // 현재 백엔드 미제공
+            : tx.buyerId,
+        quantity: tx.buyQty,
+        price: tx.tradeAmt,
+        status: tx.sttsCd,
+        tradedAt: tx.regDt?.replace('T', ' ')
+      }));
+
+      setTransactions(mapped);
+    } catch (e) {
+      console.error('거래 내역 조회 실패', e);
     }
   };
 
@@ -46,6 +65,12 @@ const PassTradeTransaction = () => {
       default:
         return 'gray';
     }
+  };
+
+  // 상세 모달 열기 (API 호출 ❌)
+  const openDetail = (tx) => {
+    setSelectedTx(tx);
+    setIsDetailOpen(true);
   };
 
   return (
@@ -82,12 +107,12 @@ const PassTradeTransaction = () => {
       {/* 거래 내역 리스트 */}
       <div className="transaction-list">
         {transactions.map((tx) => (
-          <div key={tx.txId} className="transaction-item">
-            <span
-              className={`transaction-type ${
-                tx.type === 'BUY' ? 'buy' : 'sell'
-              }`}
-            >
+          <div
+            key={tx.txId}
+            className="transaction-item"
+            onClick={() => openDetail(tx)}
+          >
+            <span className={`transaction-type ${tx.type === 'BUY' ? 'buy' : 'sell'}`}>
               {tx.type === 'BUY' ? '구매' : '판매'}
             </span>
             <span>{tx.title}</span>
@@ -101,6 +126,24 @@ const PassTradeTransaction = () => {
           </div>
         ))}
       </div>
+
+      {/* 거래 상세 모달 */}
+      {isDetailOpen && selectedTx && (
+        <div className="modal-overlay" onClick={() => setIsDetailOpen(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <h2>거래 상세</h2>
+
+            <p>거래 ID: {selectedTx.txId}</p>
+            <p>구분: {selectedTx.type === 'BUY' ? '구매' : '판매'}</p>
+            <p>수량: {selectedTx.quantity}</p>
+            <p>금액: {selectedTx.price.toLocaleString()}원</p>
+            <p>상태: {selectedTx.status}</p>
+            <p>거래일: {selectedTx.tradedAt}</p>
+
+            <button onClick={() => setIsDetailOpen(false)}>닫기</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

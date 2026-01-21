@@ -18,11 +18,12 @@ public class PassTradeTransactionResponse {
     private BigDecimal tradeAmt;    // 거래 금액
 
     private TransactionStatus sttsCd; // 거래 상태
-    private LocalDateTime regDt;       // 거래 일시
+    private LocalDateTime regDt;
+    private Long paymentId; // 거래 일시
 
-    /* =========================
+    /**
      * Entity → DTO 변환
-     * ========================= */
+     */
     public static PassTradeTransactionResponse from(PassTradeTransaction tx) {
         PassTradeTransactionResponse res = new PassTradeTransactionResponse();
         res.setTransactionId(tx.getTransactionId());
@@ -32,6 +33,7 @@ public class PassTradeTransactionResponse {
         res.setTradeAmt(tx.getTradeAmt());
         res.setSttsCd(tx.getSttsCd());
         res.setRegDt(tx.getRegDt());
+
         return res;
     }
 }

@@ -10,9 +10,9 @@ import com.project.app.pass_trade.dto.request.PassTradePostCreateRequest;
 import com.project.app.pass_trade.dto.request.PassTradePostUpdateRequest;
 
 import com.project.app.pass_trade.dto.response.PassTradePostResponse;
-import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
+import com.project.app.pass_trade_transaction.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade.repository.PassTradePostRepository;
-import com.project.app.pass_trade.repository.PassTradeTransactionRepository;
+import com.project.app.pass_trade_transaction.repository.PassTradeTransactionRepository;
 
 import com.project.app.pass_trade_favorite.service.PassTradeFavoriteService;
 import com.project.app.payment.service.PaymentService;

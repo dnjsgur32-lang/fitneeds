@@ -6,7 +6,6 @@ import com.project.app.pass_trade.dto.request.PassTradePostCreateRequest;
 import com.project.app.pass_trade.dto.request.PassTradePostUpdateRequest;
 
 import com.project.app.pass_trade.dto.response.PassTradePostResponse;
-import com.project.app.pass_trade.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade.service.PassTradeService;
 import com.project.app.pass_trade_favorite.dto.PassTradeFavoriteResponse;
 import com.project.app.pass_trade_favorite.service.PassTradeFavoriteService;
@@ -16,7 +15,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import java.util.List;
@@ -68,15 +66,15 @@ public class PassTradeController {
             @ApiResponse(responseCode = "400", description = "잘못된 요청")
     })
     @PostMapping("/posts/{postId}/buy")
-    public ResponseEntity<PassTradeTransactionResponse> buyTrade(
+    public ResponseEntity<Void> buyTrade(
             @PathVariable Long postId,
             @RequestParam String buyerId,
             @RequestBody PassTradeBuyRequest request) {
 
-        PassTradeTransactionResponse response =
+
                 passTradeService.buyTrade(postId, buyerId, request);
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok().build();
     }
 
 
