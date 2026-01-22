@@ -119,7 +119,10 @@ const PassTradePost = () => {
   const reloadPosts = async () => {
     try {
       const postsRes = await api.get('/pass-trade/posts');
-      const favRes = await api.get('/pass-trade-favorite');
+      const favRes = await api.get('/pass-trade-favorite', {
+        params: { userId }
+      });
+
 
       const favoritePostIds = new Set(favRes.data.map(f => f.postId));
 
@@ -352,9 +355,16 @@ const PassTradePost = () => {
                 isFavorite={post.isFavorite}
                 onToggle={async () => {
                   if (post.isFavorite) {
-                    await api.delete(`/pass-trade-favorite/${post.postId}`);
+                    await api.delete(
+                      `/pass-trade-favorite/${post.postId}`,
+                      { params: { userId } }
+                    );
+
                   } else {
-                    await api.post('/pass-trade-favorite', { postId: post.postId });
+                    await api.post('/pass-trade-favorite', {
+                      userId,
+                      postId: post.postId
+                    });
                   }
 
                   setPosts(prev =>
