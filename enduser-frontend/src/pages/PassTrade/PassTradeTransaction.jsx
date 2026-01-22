@@ -69,6 +69,7 @@ const PassTradeTransaction = () => {
 
   // 상세 모달 열기 (API 호출 ❌)
   const openDetail = (tx) => {
+    console.log('openDetail called', tx);
     setSelectedTx(tx);
     setIsDetailOpen(true);
   };
@@ -127,10 +128,14 @@ const PassTradeTransaction = () => {
         ))}
       </div>
 
+     
       {/* 거래 상세 모달 */}
       {isDetailOpen && selectedTx && (
-        <div className="modal-overlay" onClick={() => setIsDetailOpen(false)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="transaction-modal-content" onClick={() => setIsDetailOpen(false)}>
+          <div
+            className="transaction-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h2>거래 상세</h2>
 
             <p>거래 ID: {selectedTx.txId}</p>
@@ -144,6 +149,7 @@ const PassTradeTransaction = () => {
           </div>
         </div>
       )}
+
     </div>
   );
 };
