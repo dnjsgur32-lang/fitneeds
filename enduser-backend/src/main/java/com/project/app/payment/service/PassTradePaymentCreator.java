@@ -23,7 +23,7 @@ public class PassTradePaymentCreator {
     private final UserRepository userRepository;
 
     @Transactional
-    public void create(
+    public Payment create(
             String buyerId,
             BigDecimal amount,
             Long postId,
@@ -34,14 +34,14 @@ public class PassTradePaymentCreator {
 
         Payment payment = Payment.builder()
                 .user(user)
-                .payTypeCd(PaymentPayTypeCd.PASS_TRADE)   // ✅ 이용권 거래
-                .payMethod(PaymentPayMethod.PASS)         // ✅ PASS
-                .sttsCd(PaymentSttsCd.PAID)               // ✅ 결제 완료
+                .payTypeCd(PaymentPayTypeCd.PASS_TRADE)
+                .payMethod(PaymentPayMethod.PASS)
+                .sttsCd(PaymentSttsCd.PAID)
                 .payAmt(amount)
                 .targetId(postId)
-                .targetName(targetName)                   // ⚠️ NOT NULL
+                .targetName(targetName)
                 .build();
 
-        paymentRepository.save(payment);
+        return paymentRepository.save(payment); // ⭐ 핵심
     }
 }

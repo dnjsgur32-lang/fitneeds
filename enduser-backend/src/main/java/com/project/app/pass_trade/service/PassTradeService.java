@@ -1,17 +1,16 @@
 package com.project.app.pass_trade.service;
 
 import com.project.app.pass_trade.entity.PassTradePost;
-import com.project.app.pass_trade.entity.PassTradeTransaction;
 import com.project.app.pass_trade.entity.TradeStatus;
-import com.project.app.pass_trade.entity.TransactionStatus;
 import com.project.app.pass_trade.dto.request.PassTradeBuyRequest;
 import com.project.app.pass_trade.dto.request.PassTradePostCreateRequest;
-
+import com.project.app.pass_trade_transaction.entity.PassTradeTransaction;
 import com.project.app.pass_trade.dto.request.PassTradePostUpdateRequest;
 
 import com.project.app.pass_trade.dto.response.PassTradePostResponse;
 import com.project.app.pass_trade_transaction.dto.response.PassTradeTransactionResponse;
 import com.project.app.pass_trade.repository.PassTradePostRepository;
+import com.project.app.pass_trade_transaction.entity.TransactionStatus;
 import com.project.app.pass_trade_transaction.repository.PassTradeTransactionRepository;
 
 import com.project.app.pass_trade_favorite.service.PassTradeFavoriteService;

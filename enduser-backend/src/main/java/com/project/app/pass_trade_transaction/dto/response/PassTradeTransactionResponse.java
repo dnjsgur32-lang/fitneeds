@@ -1,7 +1,6 @@
 package com.project.app.pass_trade_transaction.dto.response;
-
-import com.project.app.pass_trade.entity.PassTradeTransaction;
-import com.project.app.pass_trade.entity.TransactionStatus;
+import com.project.app.pass_trade_transaction.entity.PassTradeTransaction;
+import com.project.app.pass_trade_transaction.entity.TransactionStatus;
 import lombok.Data;
 
 import java.math.BigDecimal;

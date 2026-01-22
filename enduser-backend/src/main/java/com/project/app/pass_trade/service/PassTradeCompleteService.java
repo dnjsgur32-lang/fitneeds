@@ -3,6 +3,10 @@ package com.project.app.pass_trade.service;
 import com.project.app.pass_trade.entity.PassTradePost;
 import com.project.app.pass_trade.entity.TradeStatus;
 import com.project.app.pass_trade.repository.PassTradePostRepository;
+import com.project.app.pass_trade_transaction.entity.PassTradeTransaction;
+import com.project.app.pass_trade_transaction.entity.TransactionStatus;
+import com.project.app.pass_trade_transaction.repository.PassTradeTransactionRepository;
+import com.project.app.payment.entity.Payment;
 import com.project.app.payment.service.PassTradePaymentCreator;
 import com.project.app.userpass.service.UserPassService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +24,7 @@ public class PassTradeCompleteService {
     private final PassTradePostRepository passTradePostRepository;
     private final UserPassService userPassService;
     private final PassTradePaymentCreator passTradePaymentCreator;
+    private final PassTradeTransactionRepository passTradeTransactionRepository;
 
     @Transactional
     public void completeTrade(Long postId, String buyerId, int buyCount) {
@@ -79,14 +84,34 @@ public class PassTradeCompleteService {
         }
 
         // 6️⃣ 결제 생성
-        passTradePaymentCreator.create(
+        log.error("① COMPLETE START");
+
+// 6️⃣ 결제 생성
+        log.error("② BEFORE PAYMENT CREATE");
+        Payment payment = passTradePaymentCreator.create(
                 buyerId,
                 totalAmount,
                 postId,
                 "이용권 거래 - " + post.getSportType().getSportNm()
         );
+        log.error("③ AFTER PAYMENT CREATE");
 
+// 7️⃣ 거래내역 생성 + 저장
+        PassTradeTransaction tx = new PassTradeTransaction();
+        tx.setPostId(postId);
+        tx.setBuyerId(buyerId);
+        tx.setBuyQty(buyCount);
+        tx.setTradeAmt(totalAmount);
+        tx.setSttsCd(TransactionStatus.COMPLETED);
+        tx.setPaymentId(payment.getPayId());
+
+        passTradeTransactionRepository.save(tx);
+        log.error("④ AFTER TX SAVE");
+
+// 8️⃣ 게시글 저장
         passTradePostRepository.save(post);
+        log.error("⑤ AFTER POST SAVE");
+
     }
 
-}
+    }
