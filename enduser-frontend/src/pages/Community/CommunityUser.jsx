@@ -40,26 +40,47 @@ function CommunityUser() {
     fetchPosts(1);
   }, []);
 
-  /* =========================
-     검색 / 필터 적용
-  ========================= */
-  const handleSearch = () => {
+  // 🔥 실시간 검색 / 필터 반영
+  useEffect(() => {
     let result = [...posts];
 
     if (category !== '전체') {
-      result = result.filter((post) => post.category === category);
+      result = result.filter(post => post.category === category);
     }
 
     if (keyword.trim()) {
       const lowerKeyword = keyword.toLowerCase();
       result = result.filter(
-        (post) =>
+        post =>
           post.title?.toLowerCase().includes(lowerKeyword) ||
           post.content?.toLowerCase().includes(lowerKeyword)
       );
     }
 
     setFilteredPosts(result);
+  }, [category, keyword, posts]);
+
+  /* =========================
+     검색 / 필터 적용
+  ========================= */
+  const handleSearch = () => {
+    setPage(1);
+    //   let result = [...posts];
+
+    //   if (category !== '전체') {
+    //     result = result.filter((post) => post.category === category);
+    //   }
+
+    //   if (keyword.trim()) {
+    //     const lowerKeyword = keyword.toLowerCase();
+    //     result = result.filter(
+    //       (post) =>
+    //         post.title?.toLowerCase().includes(lowerKeyword) ||
+    //         post.content?.toLowerCase().includes(lowerKeyword)
+    //     );
+    //   }
+
+    //   setFilteredPosts(result);
   };
 
   const getCategoryClass = (category) => {
@@ -85,9 +106,8 @@ function CommunityUser() {
 
     return (
       <span
-        className={`recruit-status-badge ${
-          isClosed ? 'recruit-closed' : 'recruit-open'
-        }`}
+        className={`recruit-status-badge ${isClosed ? 'recruit-closed' : 'recruit-open'
+          }`}
       >
         {post.recruitStatus}
       </span>
