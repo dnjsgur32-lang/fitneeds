@@ -70,9 +70,31 @@ const PassTradePost = () => {
     if (sportFilter !== '전체 종목') {
       result = result.filter(post => post.sportNm === sportFilter);
     }
+ // 3️⃣ 수량 필터
+  if (qtyFilter !== '수량') {
+    const qty = parseInt(qtyFilter.replace(/[^0-9]/g, ''), 10);
 
-    return result;
-  }, [posts, viewMode, sportFilter, userId]);
+    if (!Number.isNaN(qty)) {
+      if (qtyFilter.includes('이하')) {
+        result = result.filter(post => post.sellCount <= qty);
+      }
+      if (qtyFilter.includes('이상')) {
+        result = result.filter(post => post.sellCount >= qty);
+      }
+    }
+  }
+
+  // 4️⃣ 가격 정렬
+  if (priceFilter === '낮은 가격순') {
+    result.sort((a, b) => a.saleAmount - b.saleAmount);
+  }
+
+  if (priceFilter === '높은 가격순') {
+    result.sort((a, b) => b.saleAmount - a.saleAmount);
+  }
+
+  return result;
+}, [posts, viewMode, sportFilter, priceFilter, qtyFilter, userId]);
 
   const openDetail = (post) => {
     setSelectedPost(post);
@@ -275,18 +297,7 @@ const PassTradePost = () => {
             내가 등록한 이용권
           </button>
 
-          <select
-            className="filter-select"
-            value={tmpSportFilter}
-            onChange={(e) => setTmpSportFilter(e.target.value)}
-          >
-            <option value="전체 종목">전체 종목</option>
-            <option value="PT">피트니스</option>
-            <option value="수영">수영</option>
-            <option value="요가">요가</option>
-            <option value="필라테스">필라테스</option>
-            <option value="주짓수">주짓수</option>
-          </select>
+       
 
           <select
             className="filter-select"
@@ -310,6 +321,20 @@ const PassTradePost = () => {
             <option>40개 이하</option>
             <option>50개 이하</option>
             <option>50개 이상</option>
+          </select>
+
+
+             <select
+            className="filter-select"
+            value={tmpSportFilter}
+            onChange={(e) => setTmpSportFilter(e.target.value)} //  검색버튼 눌렀을 때 반영됨
+          >
+            <option value="전체 종목">전체 종목</option>
+            <option value="PT">피트니스</option>
+            <option value="수영">수영</option>
+            <option value="요가">요가</option>
+            <option value="필라테스">필라테스</option>
+            <option value="주짓수">주짓수</option>
           </select>
 
           <button className="search-btn" onClick={loadFavorites}>

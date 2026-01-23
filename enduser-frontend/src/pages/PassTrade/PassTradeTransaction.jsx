@@ -136,7 +136,7 @@ const PassTradeTransaction = () => {
             className="transaction-modal"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2>거래 상세</h2>
+            <h1>거래 상세</h1>
 
             <p>거래 ID: {selectedTx.txId}</p>
             <p>구분: {selectedTx.type === 'BUY' ? '구매' : '판매'}</p>
