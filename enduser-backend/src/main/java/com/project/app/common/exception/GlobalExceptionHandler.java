@@ -23,6 +23,7 @@ import io.swagger.v3.oas.annotations.Hidden;
 
 public class GlobalExceptionHandler {
 
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> handleIllegalArgument(
             IllegalArgumentException e,

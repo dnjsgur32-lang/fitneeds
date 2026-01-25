@@ -94,6 +94,20 @@
   box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.25);
 }
 
+.qna-ans-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.qna-ans-btn:hover {
+ background-color: #f58c03;
+}
+
 /* ===============================
    하단 버튼 영역
    =============================== */
@@ -117,8 +131,8 @@
 .qna-footer-right button {
   padding: 6px 14px;          /* 다른 버튼과 동일 */
   font-size: 14px;
-  line-height: 1.4;           /* 🔥 텍스트 세로 가운데 */
-  display: inline-flex;       /* 🔥 정렬 핵심 */
+  line-height: 1.4;           /* 텍스트 세로 가운데 */
+  display: inline-flex;       /*  정렬  */
   align-items: center;
   justify-content: center;
 }
@@ -141,13 +155,22 @@
 
 /* 수정 */
 .btn-edit {
-  background: #e9ecef;
-  color: #495057;
+  background: #ffc107;
+  color: #212529;
+}
+
+.btn-edit:hover {
+ background-color: #f58c03;
 }
 
 /* 삭제 */
 .btn-delete {
   background: #dc3545;
+  color: #ffffff;
+}
+
+.btn-delete:hover {
+  background: #af2a37;
   color: #ffffff;
 }
 
@@ -165,7 +188,7 @@
 
 .btn-save:hover,
 .btn-answer:hover {
-  background: #e0a800;
+  background: #f58c03;
 }
 
 /* 닫기 */

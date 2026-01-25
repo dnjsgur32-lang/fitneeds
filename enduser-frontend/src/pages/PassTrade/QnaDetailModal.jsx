@@ -148,7 +148,7 @@ const QnaDetailModal = ({ faqId, onClose, loginUserId, onSuccess }) => {
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
             />
-            <button onClick={submitAnswer}>답변 등록</button>
+            <button className='qna-ans-btn' onClick={submitAnswer}>답변 등록</button>
           </div>
         )}
 
@@ -176,7 +176,7 @@ const QnaDetailModal = ({ faqId, onClose, loginUserId, onSuccess }) => {
 
           {/* ➡️ 오른쪽 버튼 영역 */}
           <div className="qna-footer-right">
-            <button className="btn-close" onClick={onClose}>
+            <button className="btn btn-primary" onClick={onClose}>
               닫기
             </button>
           </div>
