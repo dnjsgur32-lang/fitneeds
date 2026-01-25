@@ -44,14 +44,6 @@
   margin: 0;
 }
 
-.qna-modal-header button {
-  background: none;
-  border: none;
-  font-size: 22px;
-  cursor: pointer;
-  line-height: 1;
-}
-
 /* ===============================
    메타 정보
    =============================== */
@@ -79,14 +71,6 @@
   line-height: 1.6;
   color: #212529;
   margin-bottom: 20px;
-}
-
-/* ===============================
-   답변 대기 텍스트
-   =============================== */
-
-.qna-modal p:has(+ p) {
-  margin-bottom: 0;
 }
 
 /* ===============================
@@ -123,14 +107,27 @@
   margin-top: 10px;
 }
 
-/* 좌측 액션 버튼 */
-.qna-modal-footer > div:first-child {
+/* 좌 / 우 버튼 그룹 */
+.qna-footer-left,
+.qna-footer-right {
   display: flex;
   gap: 8px;
 }
 
-/* 버튼 공통 */
-.qna-modal button {
+.qna-footer-right button {
+  padding: 6px 14px;          /* 다른 버튼과 동일 */
+  font-size: 14px;
+  line-height: 1.4;           /* 🔥 텍스트 세로 가운데 */
+  display: inline-flex;       /* 🔥 정렬 핵심 */
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===============================
+   버튼 공통
+   =============================== */
+
+.qna-modal-footer button {
   padding: 6px 14px;
   font-size: 14px;
   border-radius: 6px;
@@ -138,25 +135,45 @@
   cursor: pointer;
 }
 
-/* 수정 / 삭제 */
-.qna-modal-footer button:nth-child(1) {
+/* ===============================
+   버튼 개별 스타일
+   =============================== */
+
+/* 수정 */
+.btn-edit {
   background: #e9ecef;
   color: #495057;
 }
 
-.qna-modal-footer button:nth-child(2) {
+/* 삭제 */
+.btn-delete {
   background: #dc3545;
   color: #ffffff;
 }
 
-/* 답변 달기 */
-.qna-modal-footer button {
+/* 저장 / 답변 (노란색) */
+.btn-save,
+.btn-answer {
+    padding: 6px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
   background: #ffc107;
   color: #000000;
 }
 
-/* 닫기 버튼 */
-.qna-modal-footer > div:last-child button {
+.btn-save:hover,
+.btn-answer:hover {
+  background: #e0a800;
+}
+
+/* 닫기 */
+.btn-close {
   background: #0d6efd;
   color: #ffffff;
+   padding: 8px 18px;     /* 세로 여유 */
+  line-height: 1.2;      /* 글자 높이 안정화 */
+  white-space: nowrap;  /* 줄바꿈 방지 */
+  height: auto;          /* 고정 높이 제거 */
 }

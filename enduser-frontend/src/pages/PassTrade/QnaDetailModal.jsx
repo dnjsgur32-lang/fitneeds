@@ -87,7 +87,7 @@ const QnaDetailModal = ({ faqId, onClose, loginUserId, onSuccess }) => {
       await fetchDetail();
       onSuccess?.();
     } catch (e) {
-      alert(e.response?.data?.message || '수정 실패');
+      alert(e.response?.data || '수정 실패');
     }
   };
 
@@ -131,7 +131,7 @@ const QnaDetailModal = ({ faqId, onClose, loginUserId, onSuccess }) => {
                 value={editContent}
                 onChange={(e) => setEditContent(e.target.value)}
               />
-              <button onClick={submitEdit}>저장</button>
+              <butto className="btn-save" onClick={submitEdit}>저장</butto>
             </>
           )}
         </div>
@@ -153,17 +153,36 @@ const QnaDetailModal = ({ faqId, onClose, loginUserId, onSuccess }) => {
         )}
 
         <div className="qna-modal-footer">
-          {isMine && (
-            <>
-              <button onClick={() => setIsEditMode(true)}>수정</button>
-              <button onClick={submitDelete}>삭제</button>
-            </>
-          )}
-          {!isMine && !isAnswered && !showAnswerForm && (
-            <button onClick={() => setShowAnswerForm(true)}>답변 달기</button>
-          )}
-          <button onClick={onClose}>닫기</button>
+
+          {/* ⬅️ 왼쪽 버튼 영역 */}
+          <div className="qna-footer-left">
+            {isMine && (
+              <>
+                <button className="btn-edit" onClick={() => setIsEditMode(true)}>
+                  수정
+                </button>
+                <button className="btn-delete" onClick={submitDelete}>
+                  삭제
+                </button>
+              </>
+            )}
+
+            {!isMine && !isAnswered && !showAnswerForm && (
+              <button className="btn-answer" onClick={() => setShowAnswerForm(true)}>
+                답변 달기
+              </button>
+            )}
+          </div>
+
+          {/* ➡️ 오른쪽 버튼 영역 */}
+          <div className="qna-footer-right">
+            <button className="btn-close" onClick={onClose}>
+              닫기
+            </button>
+          </div>
+
         </div>
+
 
       </div>
     </div>
