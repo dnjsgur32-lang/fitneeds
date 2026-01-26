@@ -59,23 +59,6 @@ public class PassTradeController {
         return ResponseEntity.ok(passTradeService.getActiveTradePosts());
     }
 
-    // 즉시 구매
-    @Operation(summary = "이용권 즉시 구매", description = "게시된 이용권을 즉시 구매하여 거래를 완료합니다.")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "거래 완료"),
-            @ApiResponse(responseCode = "400", description = "잘못된 요청")
-    })
-    @PostMapping("/posts/{postId}/buy")
-    public ResponseEntity<Void> buyTrade(
-            @PathVariable Long postId,
-            @RequestParam String buyerId,
-            @RequestBody PassTradeBuyRequest request) {
-
-
-                passTradeService.buyTrade(postId, buyerId, request);
-
-        return ResponseEntity.ok().build();
-    }
 
 
     // 본인 거래 게시글 삭제
