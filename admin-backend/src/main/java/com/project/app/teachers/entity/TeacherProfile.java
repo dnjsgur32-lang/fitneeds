@@ -28,7 +28,11 @@ public class TeacherProfile {
     public void update(Long brchId, String intro, String profileImgUrl, String updUserId) {
         if (brchId != null) this.brchId = brchId;
         if (intro != null) this.intro = intro;
-        if (profileImgUrl != null) this.profileImgUrl = profileImgUrl;
+
+        if (profileImgUrl != null) {
+            String v = profileImgUrl.trim();
+            this.profileImgUrl = v.isEmpty() ? null : v;
+        }
         if (updUserId != null) this.updUserId = updUserId;
         this.updDt = LocalDateTime.now();
     }
