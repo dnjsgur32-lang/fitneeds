@@ -1,8 +1,8 @@
 /* ===============================
-   QnA 상세 모달 (Detail Modal)
+   QnA 상세 / 답변 공용 모달
    =============================== */
 
-/* 배경 */
+/* 배경 (상세 / 답변 공용) */
 .qna-modal-backdrop {
   position: fixed;
   top: 0;
@@ -57,7 +57,7 @@
 }
 
 /* ===============================
-   본문 섹션
+   본문
    =============================== */
 
 .qna-modal h4 {
@@ -74,8 +74,14 @@
 }
 
 /* ===============================
-   답변 작성 영역
+   입력 영역
    =============================== */
+
+.qna-input {
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
 
 .qna-modal textarea {
   width: 100%;
@@ -94,20 +100,6 @@
   box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.25);
 }
 
-.qna-ans-btn {
-  padding: 8px 16px;
-  font-size: 14px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  background-color: #ffc107;
-  color: #212529;
-}
-
-.qna-ans-btn:hover {
- background-color: #f58c03;
-}
-
 /* ===============================
    하단 버튼 영역
    =============================== */
@@ -121,82 +113,51 @@
   margin-top: 10px;
 }
 
-/* 좌 / 우 버튼 그룹 */
 .qna-footer-left,
 .qna-footer-right {
   display: flex;
   gap: 8px;
 }
 
-.qna-footer-right button {
-  padding: 6px 14px;          /* 다른 버튼과 동일 */
-  font-size: 14px;
-  line-height: 1.4;           /* 텍스트 세로 가운데 */
-  display: inline-flex;       /*  정렬  */
-  align-items: center;
-  justify-content: center;
-}
-
 /* ===============================
-   버튼 공통
+   버튼 스타일
    =============================== */
 
-.qna-modal-footer button {
-  padding: 6px 14px;
+.btn-edit,
+.btn-save,
+.btn-answer {
+  background: #ffc107;
+  color: #212529;
+  padding: 8px 14px;
   font-size: 14px;
   border-radius: 6px;
   border: none;
   cursor: pointer;
+
 }
 
-/* ===============================
-   버튼 개별 스타일
-   =============================== */
-
-/* 수정 */
-.btn-edit {
-  background: #ffc107;
-  color: #212529;
+.btn-edit:hover,
+.btn-save:hover,
+.btn-answer:hover {
+  background: #e0a800;
 }
 
-.btn-edit:hover {
- background-color: #f58c03;
-}
 
-/* 삭제 */
 .btn-delete {
   background: #dc3545;
   color: #ffffff;
-}
-
-.btn-delete:hover {
-  background: #af2a37;
-  color: #ffffff;
-}
-
-/* 저장 / 답변 (노란색) */
-.btn-save,
-.btn-answer {
-    padding: 6px 14px;
+  padding: 8px 14px;
   font-size: 14px;
   border-radius: 6px;
   border: none;
   cursor: pointer;
-  background: #ffc107;
-  color: #000000;
 }
 
-.btn-save:hover,
-.btn-answer:hover {
-  background: #f58c03;
+.btn-delete:hover {
+  background: #c82333;
 }
 
-/* 닫기 */
-.btn-close {
-  background: #0d6efd;
-  color: #ffffff;
-   padding: 8px 18px;     /* 세로 여유 */
-  line-height: 1.2;      /* 글자 높이 안정화 */
-  white-space: nowrap;  /* 줄바꿈 방지 */
-  height: auto;          /* 고정 높이 제거 */
+.qna-textarea::placeholder {
+  color: #adb5bd;
+  font-size: 13px;
 }
