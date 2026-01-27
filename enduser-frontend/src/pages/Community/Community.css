@@ -430,7 +430,7 @@
 ========================= */
 .community-detail-page {
   max-width: 900px;
-  margin: 0 auto;
+  margin-left: 110px;
   padding: 30px 20px;
   background: #f5f6f8;
   /* display: flex;

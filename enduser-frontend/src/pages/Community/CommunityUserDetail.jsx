@@ -186,7 +186,10 @@ function CommunityUserDetail() {
   const isRecruitClosed = post.recruitStatus === "모집종료";
 
   return (
-    <div className="community-detail-page">
+    <div className="community-detail-page" style={{
+      marginLeft: "auto",
+      marginRight: "auto",
+    }}>
       <button
         className="community-action-btn"
         onClick={() => navigate(-1)}
