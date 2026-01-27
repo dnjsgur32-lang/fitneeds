@@ -20,7 +20,6 @@ const PassTradePost = () => {
 
   const navigate = useNavigate();
   const location = useLocation(); // 거래등록연결 추가
-  
   const passImageMap = {
     헬스: fitnessPass,
     수영: swimPass,
@@ -48,6 +47,7 @@ const PassTradePost = () => {
   const [sportFilter, setSportFilter] = useState('전체 종목');
   const [priceFilter, setPriceFilter] = useState('가격');
   const [qtyFilter, setQtyFilter] = useState('수량');
+
 
 
   /* ===============================
@@ -124,7 +124,7 @@ const PassTradePost = () => {
     setSelectedPost(null);
     setPrefillUserPassId(null); // [추가] 모달 닫을 때 초기화 → 다음에 일반 등록 버튼 눌렀을 때 자동 선택 안 되는 것 보장
     // 🔥 location.state 초기화
-  navigate(location.pathname, { replace: true });
+    navigate(location.pathname, { replace: true });
   };
 
 
@@ -145,7 +145,7 @@ const PassTradePost = () => {
       console.log('🔥 axios 이후');
 
       alert('구매가 완료되었습니다.');
-       await reloadPosts(); // 거래 후 게시글 재조회
+      await reloadPosts(); // 거래 후 게시글 재조회
       closeModal();
     } catch (e) {
       console.error('거래 완료 실패', e);
@@ -191,6 +191,11 @@ const PassTradePost = () => {
     const [unitPrice, setUnitPrice] = useState('');
     const [sellCount, setSellCount] = useState('');
     const [sellReason, setSellReason] = useState(''); // 🔥 판매 사유
+
+    // 등록 입력 검증 에러 메시지
+    const [priceError, setPriceError] = useState('');
+    const [qtyTooltip, setQtyTooltip] = useState(false);
+
 
     useEffect(() => {
       const fetchUserPasses = async () => {
@@ -244,10 +249,11 @@ const PassTradePost = () => {
           title: selectedPass.sportNm + ' 이용권',
           content: sellReason,
         });
+        alert('이용권이 등록되었습니다.');
 
         // 등록 후 반드시 재조회
-        await reloadPosts();
-        closeModal();
+        await reloadPosts(); // 목록 최신화
+        closeModal();         // 모달 닫기
       } catch (e) {
         console.error(e);
         alert('게시글 등록 실패');
@@ -272,19 +278,62 @@ const PassTradePost = () => {
             ))}
           </select>
 
-          <input
-            type="number"
-            placeholder="단가"
-            value={unitPrice}
-            onChange={(e) => setUnitPrice(e.target.value)}
-          />
 
-          <input
-            type="number"
-            placeholder="판매 수량"
-            value={sellCount}
-            onChange={(e) => setSellCount(e.target.value)}
-          />
+          <div className="input-wrapper">
+            <input
+              type="text"
+              placeholder="단가"
+              value={unitPrice}
+              onChange={(e) => {
+                // 🔥 숫자만 남기기 (정수)
+                const onlyNumber = e.target.value.replace(/[^0-9]/g, '');
+                setUnitPrice(onlyNumber);
+              }}
+              onBlur={() => {
+                // 🔥 1 이상 검증
+                if (!unitPrice || Number(unitPrice) < 1) {
+                  setPriceError(true);
+                  setTimeout(() => setPriceError(false), 2000);
+                }
+              }}
+            />
+
+            {priceError && (
+              <div className="input-tooltip">
+                1 이상의 정수만 입력하세요
+              </div>
+            )}
+          </div>
+
+
+          <div className="input-wrapper">
+            <input
+              type="text"
+              placeholder="판매 수량"
+              value={sellCount}
+              onChange={(e) => {
+                const onlyNumber = e.target.value.replace(/[^0-9]/g, '');
+                setSellCount(onlyNumber);
+              }}
+              onBlur={() => {
+                if (!sellCount || Number(sellCount) < 1) {
+                  setQtyTooltip(true);
+                  setTimeout(() => setQtyTooltip(false), 2000);
+                }
+              }}
+            />
+
+            {qtyTooltip && (
+              <div className="input-tooltip">
+                1 이상의 정수만 입력하세요
+              </div>
+            )}
+          </div>
+
+
+
+
+
           <input type="number" value={totalPrice} readOnly />
 
           <textarea
