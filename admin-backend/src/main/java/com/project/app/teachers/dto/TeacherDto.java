@@ -27,7 +27,7 @@ public class TeacherDto {
             @NotNull LocalDate hireDt,
 
             @Size(max = 255) String intro,
-            @Size(max = 500) String profileImgUrl,
+            String profileImgUrl,
 
             // 수정자(등록자) ID (USERS_ADMIN.user_id). 없으면 null로 저장
             @Size(max = 50) String updUserId,
