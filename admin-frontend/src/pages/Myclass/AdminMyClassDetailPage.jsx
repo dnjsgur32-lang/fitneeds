@@ -4,6 +4,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import "../Teachers/css/AdminTeachers.css";
 import { getMyScheduleDetail, getMyScheduleReservations } from "../../api/myclass";
 
+function unwrapList(res) {
+    const x = res?.data ?? res;
+    if (Array.isArray(x)) return x;
+    return x?.items ?? x?.list ?? x?.reservations ?? [];
+}
+
 const SCHEDULE_STATUS_LABEL = {
     OPEN: "오픈",
     CLOSED: "마감",
@@ -23,32 +29,10 @@ function fmtTime(v) {
     return String(v);
 }
 
-function unwrapList(res) {
-    const x = res?.data ?? res;
-    if (Array.isArray(x)) return x;
-    return x?.items ?? x?.list ?? x?.reservations ?? [];
-}
-
-function normalizeSchedule(d) {
-    const s = d || {};
-    return {
-        progNm: s.progNm ?? s.prog_nm ?? "-",
-        brchNm: s.brchNm ?? s.brch_nm ?? "-",
-        teacherName: s.teacherName ?? s.teacher_name ?? "-",
-        date: s.strtDt ?? s.strt_dt ?? "-",
-        strtTm: s.strtTm ?? s.strt_tm,
-        endTm: s.endTm ?? s.end_tm,
-        max: s.maxNopCnt ?? s.max_nop_cnt ?? "-",
-        rsv: s.rsvCnt ?? s.rsv_cnt ?? 0,
-        sttsCd: s.sttsCd ?? s.stts_cd,
-        desc: s.description ?? s.DESCRIPTION ?? "",
-    };
-}
-
 export default function AdminMyClassDetailPage() {
     const navigate = useNavigate();
-    const { schdId: p1, id: p2, scheduleId: p3 } = useParams();
-    const schdId = p1 ?? p2 ?? p3;
+    const params = useParams();
+    const schdId = params.schdId ?? params.id ?? params.scheduleId;
 
     const [detail, setDetail] = useState(null);
     const [reservations, setReservations] = useState([]);
@@ -56,7 +40,7 @@ export default function AdminMyClassDetailPage() {
     const [errMsg, setErrMsg] = useState("");
 
     useEffect(() => {
-        if (!schdId) return;
+        let alive = true;
 
         const load = async () => {
             setLoading(true);
@@ -64,39 +48,65 @@ export default function AdminMyClassDetailPage() {
 
             try {
                 const d = await getMyScheduleDetail(schdId);
-                const dObj = d?.data ?? d ?? null;
-                setDetail(dObj);
-
-                const rs = await getMyScheduleReservations(schdId);
-                setReservations(unwrapList(rs));
+                if (!alive) return;
+                setDetail(d?.data ?? d ?? null);
             } catch (e) {
+                if (!alive) return;
                 setDetail(null);
                 setReservations([]);
-
-                const status = e?.response?.status ?? "";
-                const msg = e?.response?.data?.message || e?.message || "조회 실패";
-                setErrMsg(`[${status}] ${msg}`.trim());
-            } finally {
+                setErrMsg(
+                    `[상세] ${e?.response?.status ?? ""} ` +
+                    (e?.response?.data?.message || e?.message || "상세 조회 실패")
+                );
                 setLoading(false);
+                return;
+            }
+
+            try {
+                const rs = await getMyScheduleReservations(schdId);
+                if (!alive) return;
+                const list = unwrapList(rs);
+                setReservations(list);
+            } catch (e) {
+                if (!alive) return;
+                setReservations([]);
+                setErrMsg(
+                    `[예약자] ${e?.response?.status ?? ""} ` +
+                    (e?.response?.data?.message || e?.message || "예약자 조회 실패")
+                );
+            } finally {
+                if (alive) setLoading(false);
             }
         };
 
         load();
+        return () => {
+            alive = false;
+        };
     }, [schdId]);
 
     const vm = useMemo(() => {
-        const s = normalizeSchedule(detail);
+        const d = detail || {};
+        const strtTm = d.strtTm ?? d.strt_tm;
+        const endTm = d.endTm ?? d.end_tm;
+
+        const progNm = d.progNm ?? d.prog_nm;
+        const brchNm = d.brchNm ?? d.brch_nm;
+        const teacherName = d.teacherName ?? d.teacher_name;
+
+        const sttsCd = d.sttsCd ?? d.stts_cd;
+        const sttsLabel = SCHEDULE_STATUS_LABEL[sttsCd] || sttsCd || "-";
 
         return {
-            progNm: s.progNm,
-            brchNm: s.brchNm,
-            teacherName: s.teacherName,
-            date: s.date,
-            time: `${fmtTime(s.strtTm)} ~ ${fmtTime(s.endTm)}`,
-            max: s.max,
-            rsv: s.rsv,
-            sttsLabel: SCHEDULE_STATUS_LABEL[s.sttsCd] || s.sttsCd || "-",
-            desc: s.desc,
+            progNm: progNm || "-",
+            brchNm: brchNm || "-",
+            teacherName: teacherName || "-",
+            date: d.strtDt ?? d.strt_dt,
+            time: `${fmtTime(strtTm)} ~ ${fmtTime(endTm)}`,
+            max: d.maxNopCnt ?? d.max_nop_cnt,
+            rsv: d.rsvCnt ?? d.rsv_cnt,
+            sttsLabel,
+            desc: d.description ?? d.DESCRIPTION ?? "",
         };
     }, [detail]);
 
@@ -129,7 +139,6 @@ export default function AdminMyClassDetailPage() {
                     <div className="detail-grid">
                         <div className="panel">
                             <div className="panel-title">수업(스케줄) 정보</div>
-
                             <div className="kv">
                                 <div className="kv-row">
                                     <div className="kv-k">수업명</div>
@@ -195,8 +204,8 @@ export default function AdminMyClassDetailPage() {
                                         </tr>
                                     ) : (
                                         reservations.map((r, idx) => {
-                                            const userName = r.userName ?? r.user_name ?? "-";
-                                            const rsvDt = r.rsvDt ?? r.rsv_dt ?? "-";
+                                            const userName = r.userName ?? r.user_name;
+                                            const rsvDt = r.rsvDt ?? r.rsv_dt;
                                             const rsvTime = fmtTime(r.rsvTime ?? r.rsv_time);
 
                                             const sttsCd = r.sttsCd ?? r.stts_cd;
@@ -204,18 +213,14 @@ export default function AdminMyClassDetailPage() {
 
                                             const atnd = r.atndYn ?? r.atnd_yn;
                                             const atndLabel =
-                                                atnd === 1 || atnd === true
-                                                    ? "출석"
-                                                    : atnd === 0 || atnd === false
-                                                        ? "미출석"
-                                                        : "-";
+                                                atnd === 1 || atnd === true ? "출석" : atnd === 0 || atnd === false ? "미출석" : "-";
 
                                             const checkinAt = r.checkinAt ?? r.checkin_at ?? "-";
 
                                             return (
                                                 <tr key={(r.rsvId ?? r.rsv_id) ?? idx}>
-                                                    <td style={{ maxWidth: 260, wordBreak: "break-all" }}>{userName}</td>
-                                                    <td>{rsvDt}</td>
+                                                    <td style={{ maxWidth: 260, wordBreak: "break-all" }}>{userName || "-"}</td>
+                                                    <td>{rsvDt || "-"}</td>
                                                     <td>{rsvTime}</td>
                                                     <td>{sttsLabel}</td>
                                                     <td>{atndLabel}</td>

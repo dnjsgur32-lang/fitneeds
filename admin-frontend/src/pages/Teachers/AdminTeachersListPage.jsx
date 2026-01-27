@@ -7,11 +7,8 @@ import { branchApi, sportTypeApi } from "../../api"; // 필요 시 "../../api/in
 
 /**
  * 백엔드: GET /api/teachers?branchId&sportId&status
- * - status: ACTIVE | LEAVE | RESIGNED (null이면 ACTIVE로 정규화됨)
- * - "전체(ALL)"는 백엔드에서 단일 호출로 지원하지 않아서, 프론트에서 3번 호출해서 합친다.
- *
- * ✅ 현재 구조에서는 서버사이드 페이징을 붙이기 어렵기 때문에
- *    1차는 "클라이언트 페이징"으로 구현한다.
+ * - status: ACTIVE | LEAVE | RESIGNED | ALL
+ * - ALL이면 TEACHER_PROFILE 없는 강사까지 포함해서 "USERS_ADMIN의 TEACHER 전체"를 내려줌
  */
 
 const STATUS_OPTIONS = [
@@ -152,36 +149,39 @@ export default function AdminTeachersListPage() {
         loadFilters();
     }, []);
 
-    const fetchByStatus = async (stts) => {
-        const params = {
-            status: stts,
-            branchId: branchId ? Number(branchId) : undefined,
-            sportId: sportId ? Number(sportId) : undefined,
-        };
-        const data = await getTeacherList(params);
-        return safeArr(data).map(normalizeRow);
-    };
+    // const fetchByStatus = async (stts) => {
+    //     const params = {
+    //         status: stts,
+    //         branchId: branchId ? Number(branchId) : undefined,
+    //         sportId: sportId ? Number(sportId) : undefined,
+    //     };
+    //     const data = await getTeacherList(params);
+    //     return safeArr(data).map(normalizeRow);
+    // };
 
     const fetchList = async () => {
         setLoading(true);
         setErrMsg("");
         try {
-            if (status === "ALL") {
-                const [a, l, r] = await Promise.all([
-                    fetchByStatus("ACTIVE"),
-                    fetchByStatus("LEAVE"),
-                    fetchByStatus("RESIGNED"),
-                ]);
-                const map = new Map();
-                [...a, ...l, ...r].forEach((x) => {
-                    if (x?.userId && !map.has(x.userId)) map.set(x.userId, x);
-                });
-                setRows(Array.from(map.values()));
-            } else {
-                const one = await fetchByStatus(status);
-                setRows(one);
-            }
-            // ✅ 검색(fetchList) 새로 하면 1페이지로
+            const params = {
+                branchId: branchId ? Number(branchId) : undefined,
+                sportId: sportId ? Number(sportId) : undefined,
+// ✅ 핵심: ALL이면 ALL로 한 번만 호출
+                status: status === "ALL" ? "ALL" : status,
+            };
+
+
+            const data = await getTeacherList(params);
+
+
+// 혹시 중복 방지(원칙상 중복 없지만 안전하게)
+            const map = new Map();
+            safeArr(data).map(normalizeRow).forEach((x) => {
+                if (x?.userId && !map.has(x.userId)) map.set(x.userId, x);
+            });
+
+
+            setRows(Array.from(map.values()));
             setPage(1);
         } catch (e) {
             setErrMsg(e?.response?.data?.message || e?.message || "목록 조회 중 오류가 발생했습니다.");
