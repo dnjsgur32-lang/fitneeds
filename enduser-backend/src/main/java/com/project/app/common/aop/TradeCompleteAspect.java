@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 public class TradeCompleteAspect {
 
     /**
-     * 🎯 거래 완료 유스케이스 진입점
+     *거래 완료 유스케이스 진입점
      */
     @Pointcut(
             "execution(* com.project.app.pass_trade.service.PassTradeCompleteService.completeTrade(..))"
