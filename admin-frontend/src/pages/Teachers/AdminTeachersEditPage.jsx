@@ -1,9 +1,9 @@
 // file: src/pages/Teachers/AdminTeachersEditPage.jsx
-import React, { useEffect, useMemo, useState, useRef } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import React, {useEffect, useMemo, useRef, useState} from "react";
+import {useNavigate, useParams} from "react-router-dom";
 import "./css/AdminTeachers.css";
-import { getTeacherDetail, updateTeacher } from "../../api/teachers";
-import { branchApi, sportTypeApi } from "../../api"; // 필요 시 "../../api/index"로 변경
+import {createTeacherProfile, getTeacherDetail, updateTeacher} from "../../api/teachers";
+import {branchApi, sportTypeApi} from "../../api"; // 필요 시 "../../api/index"로 변경
 
 function safeArr(v) {
     return Array.isArray(v) ? v : [];
@@ -68,6 +68,7 @@ export default function AdminTeachersEditPage() {
 
     const [loading, setLoading] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [creatingProfile, setCreatingProfile] = useState(false);
     const [errMsg, setErrMsg] = useState("");
 
     const [userName, setUserName] = useState("");
@@ -285,6 +286,25 @@ export default function AdminTeachersEditPage() {
             setErrMsg(e?.response?.data?.message || e?.message || "상세 조회 중 오류가 발생했습니다.");
         } finally {
             setLoading(false);
+        }
+    };
+
+    const onCreateProfile = async () => {
+        if (!userId) return;
+
+        const ok = window.confirm("프로필이 없는 경우에만 생성됩니다. 생성하시겠습니까?");
+        if (!ok) return;
+
+        setCreatingProfile(true);
+        setErrMsg("");
+        try {
+            await createTeacherProfile(userId);
+            await loadDetail();
+            alert("프로필이 생성되었습니다.");
+        } catch (e) {
+            setErrMsg(e?.response?.data?.message || e?.message || "프로필 생성 중 오류가 발생했습니다.");
+        } finally {
+            setCreatingProfile(false);
         }
     };
 
@@ -610,6 +630,9 @@ export default function AdminTeachersEditPage() {
                                     </button>
                                     <button type="button" className="btn-sm" onClick={clearProfileImg} disabled={!profileImgUrl}>
                                         제거
+                                    </button>
+                                    <button type="button" className="btn-sm" onClick={onCreateProfile} disabled={creatingProfile || loading}>
+                                        {creatingProfile ? "생성 중..." : "프로필 생성"}
                                     </button>
                                 </div>
                             </div>

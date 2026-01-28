@@ -4,20 +4,20 @@ import api from "./index";
 /**
  * 목록 조회
  * @param {Object} params
- * @param {string} [params.status="ACTIVE"] - ACTIVE | LEAVE | RESIGNED
+ * @param {string} [params.status] - ACTIVE | LEAVE | RESIGNED | ALL (미지정/ALL이면 전체)
  * @param {number} [params.branchId]
  * @param {number} [params.sportId]
  */
 export async function getTeacherList(params = {}) {
-    const { status = "ACTIVE", branchId, sportId } = params;
+    const { status, branchId, sportId } = params;
 
-    const res = await api.get("/teachers", {
-        params: {
-            status,
-            branchId: branchId ?? undefined,
-            sportId: sportId ?? undefined,
-        },
-    });
+    const qp = {
+        branchId: branchId ?? undefined,
+        sportId: sportId ?? undefined,
+    };
+    if (status && status !== "ALL") qp.status = status;
+
+    const res = await api.get("/teachers", { params: qp });
     return res.data; // TeacherResp[]
 }
 
@@ -48,6 +48,15 @@ export async function updateTeacher(userId, payload) {
 /**
  * 퇴직 처리
  */
+
+
+// 프로필이 없는 강사에 대해 프로필 생성(사용자 동의 후 호출)
+export async function createTeacherProfile(userId) {
+    if (!userId) throw new Error("userId is required");
+    const res = await api.post(`/teachers/${encodeURIComponent(userId)}/profile`);
+    return res.data;
+}
+
 export async function retireTeacher(userId, payload) {
     const res = await api.patch(`/teachers/${userId}/retire`, payload);
     return res.data; // (204이면 undefined)

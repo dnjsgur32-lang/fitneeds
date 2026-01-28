@@ -12,6 +12,7 @@ import com.project.app.sportTypes.entity.SportType;
 import com.project.app.sportTypes.repository.SportTypeRepository;
 import com.project.app.teachers.dto.TeacherDto;
 import com.project.app.teachers.dto.TeacherStatusUpdateReq;
+import com.project.app.teachers.exception.TeacherProfileMissingException;
 import com.project.app.teachers.entity.*;
 import com.project.app.teachers.mapper.TeacherMapper;
 import com.project.app.userAdmin.entity.UserAdmin;
@@ -261,6 +262,53 @@ public class TeacherService {
         return detail(requesterId, userId);
     }
 
+
+
+    /**
+     * 프로필이 없는 기존 TEACHER에 대해 TEACHER_PROFILE을 생성한다.
+     * - 프론트에서 '프로필 생성 필요' 안내 후 사용자가 동의했을 때만 호출하는 용도
+     * POST /api/teachers/{userId}/profile
+     */
+    @Transactional
+    public void createProfile(String requesterId, String targetUserId) {
+        UserAdmin requester = requireRequester(requesterId);
+        String role = safe(requester.getRole());
+        requireKnownRole(role);
+
+        if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot create teacher profile");
+
+        UserAdmin targetUa = userAdminRepo.findByUserId(targetUserId)
+                .orElseThrow(() -> new IllegalArgumentException("UserAdmin not found: " + targetUserId));
+
+        if (!"TEACHER".equalsIgnoreCase(safe(targetUa.getRole()))) {
+            throw new IllegalArgumentException("Target is not TEACHER: " + targetUserId);
+        }
+
+        Long targetBrchId = targetUa.getBrchId();
+        enforceAccessToTarget(role, requester, targetUserId, targetBrchId);
+
+        // 이미 있으면 그대로 종료(idempotent)
+        TeacherProfile exists = teacherMapper.findById(targetUserId);
+        if (exists != null) return;
+
+        if (targetBrchId == null) throw new IllegalArgumentException("Target teacher has no brchId: " + targetUserId);
+        requireBranch(targetBrchId);
+
+        TeacherProfile profile = TeacherProfile.builder()
+                .userId(targetUserId)
+                .brchId(targetBrchId)
+                .sttsCd("ACTIVE")
+                .hireDt(null)
+                .leaveRsn("")
+                .intro("")
+                .profileImgUrl("")
+                .regDt(LocalDateTime.now())
+                .updDt(LocalDateTime.now())
+                .updUserId(requesterId)
+                .build();
+        teacherMapper.insert(profile);
+    }
+
     @Transactional
     public TeacherDto.Resp update(String requesterId, String targetUserId, TeacherDto.UpdateReq req) {
         UserAdmin requester = requireRequester(requesterId);
@@ -276,7 +324,7 @@ public class TeacherService {
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
         if (targetProfile == null) {
-            throw new IllegalArgumentException("TeacherProfile not found: " + targetUserId);
+            throw new TeacherProfileMissingException(targetUserId);
         }
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
@@ -362,7 +410,7 @@ public class TeacherService {
         if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot retire teachers");
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
-        if (targetProfile == null) throw new IllegalArgumentException("TeacherProfile not found: " + targetUserId);
+        if (targetProfile == null) throw new TeacherProfileMissingException(targetUserId);
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
 
@@ -388,7 +436,7 @@ public class TeacherService {
         if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot change status");
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
-        if (targetProfile == null) throw new IllegalArgumentException("TeacherProfile not found: " + targetUserId);
+        if (targetProfile == null) throw new TeacherProfileMissingException(targetUserId);
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
 
