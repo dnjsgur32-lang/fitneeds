@@ -171,7 +171,10 @@ function AdminFaqPage() {
                 <tr>
                   <td colSpan="5" style={{ background: "#f8f8f8", padding: "15px" }}>
                     <strong>답변</strong>
-                    <div style={{ marginTop: "10px" }}>{f.content}</div>
+                    <div style={{
+                      marginTop: "10px", whiteSpace: "pre-line",
+                      lineHeight: "1.6"
+                    }}>{f.content}</div>
                   </td>
                 </tr>
               )}

@@ -26,6 +26,10 @@
   /* ✅ section-container와 동일 */
   padding: 0 1.5rem;
   /* ✅ section-container와 동일 */
+  max-width: 1200px;
+  /* ✅ section-container와 동일 */
+  padding: 0 1.5rem;
+  /* ✅ section-container와 동일 */
 }
 
 .faq-page-header .page-title {
@@ -150,4 +154,8 @@
 /* 제목 영역 안의 텍스트까지 확실히 왼쪽 기준으로 */
 .faq-title {
   text-align: left;
+}
+
+.faq-answer p {
+  white-space: pre-line;
 }
