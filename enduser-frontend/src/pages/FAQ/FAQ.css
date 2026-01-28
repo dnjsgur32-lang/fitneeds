@@ -151,3 +151,7 @@
 .faq-title {
   text-align: left;
 }
+
+.faq-answer p {
+  white-space: pre-line;
+}
