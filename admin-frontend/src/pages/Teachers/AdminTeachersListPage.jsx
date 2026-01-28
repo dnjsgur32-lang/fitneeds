@@ -18,7 +18,7 @@ const STATUS_OPTIONS = [
     { value: "RESIGNED", label: "퇴사" },
 ];
 
-const PAGE_SIZE = 25; // 원하는 페이지 당 건수로 조절
+const PAGE_SIZE = 15; // 원하는 페이지 당 건수로 조절
 
 function statusLabel(sttsCd) {
     switch (sttsCd) {
@@ -101,9 +101,11 @@ export default function AdminTeachersListPage() {
     const [rows, setRows] = useState([]);
     const [loading, setLoading] = useState(false);
     const [errMsg, setErrMsg] = useState("");
+    const [totalCount, setTotalCount] = useState(0);
 
     // ✅ 페이징 상태
     const [page, setPage] = useState(1);
+    const [query, setQuery] = useState({ status: "ALL", branchId: "", sportId: "", keyword: "" });
 
     // 지점/종목 옵션: 공용 API로 로딩
     const [branchOptions, setBranchOptions] = useState([{ value: "", label: "전체 지점" }]);
@@ -159,30 +161,32 @@ export default function AdminTeachersListPage() {
     //     return safeArr(data).map(normalizeRow);
     // };
 
-    const fetchList = async () => {
+    const fetchList = async (nextPage = page, nextQuery = query) => {
         setLoading(true);
         setErrMsg("");
         try {
             const params = {
-                branchId: branchId ? Number(branchId) : undefined,
-                sportId: sportId ? Number(sportId) : undefined,
-// ✅ 핵심: ALL이면 ALL로 한 번만 호출
-                status: status === "ALL" ? "ALL" : status,
+                branchId: nextQuery.branchId ? Number(nextQuery.branchId) : undefined,
+                sportId: nextQuery.sportId ? Number(nextQuery.sportId) : undefined,
+                // ✅ 핵심: ALL이면 ALL로 한 번만 호출
+                status: nextQuery.status === "ALL" ? "ALL" : nextQuery.status,
+                keyword: nextQuery.keyword,
+                page: nextPage,
+                size: PAGE_SIZE,
             };
 
-
             const data = await getTeacherList(params);
+            const list = Array.isArray(data) ? data : (data?.items ?? data?.list ?? []);
 
-
-// 혹시 중복 방지(원칙상 중복 없지만 안전하게)
+            // 혹시 중복 방지(원칙상 중복 없지만 안전하게)
             const map = new Map();
-            safeArr(data).map(normalizeRow).forEach((x) => {
+            safeArr(list).map(normalizeRow).forEach((x) => {
                 if (x?.userId && !map.has(x.userId)) map.set(x.userId, x);
             });
 
-
             setRows(Array.from(map.values()));
-            setPage(1);
+            setTotalCount(data?.total ?? list.length);
+            setPage(data?.page ?? nextPage);
         } catch (e) {
             setErrMsg(e?.response?.data?.message || e?.message || "목록 조회 중 오류가 발생했습니다.");
         } finally {
@@ -191,22 +195,11 @@ export default function AdminTeachersListPage() {
     };
 
     useEffect(() => {
-        fetchList();
+        fetchList(page, query);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    const filteredRows = useMemo(() => {
-        const kw = keyword.trim().toLowerCase();
-        if (!kw) return rows;
-        return rows.filter((r) => {
-            const name = (r.userName || "").toLowerCase();
-            const phone = (r.phoneNumber || "").toLowerCase();
-            return name.includes(kw) || phone.includes(kw);
-        });
-    }, [rows, keyword]);
+    }, [page, query]);
 
     // ✅ 페이징 계산 (클라이언트)
-    const totalCount = filteredRows.length;
     const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
     useEffect(() => {
@@ -216,12 +209,14 @@ export default function AdminTeachersListPage() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [totalPages]);
 
-    const pagedRows = useMemo(() => {
-        const start = (page - 1) * PAGE_SIZE;
-        return filteredRows.slice(start, start + PAGE_SIZE);
-    }, [filteredRows, page]);
+    const pagedRows = useMemo(() => rows, [rows]);
 
     const pageNumbers = useMemo(() => buildPageNumbers(page, totalPages, 2), [page, totalPages]);
+
+    const goToPage = (nextPage) => {
+        setQuery({ status, branchId, sportId, keyword });
+        setPage(nextPage);
+    };
 
     const onClickRetire = async (userId) => {
         if (!userId) return;
@@ -278,7 +273,6 @@ export default function AdminTeachersListPage() {
                                 value={branchId}
                                 onChange={(e) => {
                                     setBranchId(e.target.value);
-                                    setPage(1);
                                 }}
                             >
                                 {branchOptions.map((o) => (
@@ -295,7 +289,6 @@ export default function AdminTeachersListPage() {
                                 value={sportId}
                                 onChange={(e) => {
                                     setSportId(e.target.value);
-                                    setPage(1);
                                 }}
                             >
                                 {sportOptions.map((o) => (
@@ -312,7 +305,6 @@ export default function AdminTeachersListPage() {
                                 value={status}
                                 onChange={(e) => {
                                     setStatus(e.target.value);
-                                    setPage(1);
                                 }}
                             >
                                 {STATUS_OPTIONS.map((o) => (
@@ -329,14 +321,20 @@ export default function AdminTeachersListPage() {
                                 value={keyword}
                                 onChange={(e) => {
                                     setKeyword(e.target.value);
-                                    setPage(1);
                                 }}
                                 placeholder="강사명 또는 연락처"
                             />
                         </div>
 
                         <div className="filter-item filter-btn">
-                            <button className="btn-primary" onClick={fetchList} disabled={loading}>
+                            <button
+                                className="btn-primary"
+                                onClick={() => {
+                                    setPage(1);
+                                    setQuery({ status, branchId, sportId, keyword });
+                                }}
+                                disabled={loading}
+                            >
                                 검색
                             </button>
                         </div>
@@ -405,7 +403,7 @@ export default function AdminTeachersListPage() {
                     <div className="teachers-pagination">
                         <button
                             className="page-btn"
-                            onClick={() => setPage(1)}
+                            onClick={() => goToPage(1)}
                             disabled={page === 1 || loading}
                             title="처음"
                         >
@@ -413,7 +411,7 @@ export default function AdminTeachersListPage() {
                         </button>
                         <button
                             className="page-btn"
-                            onClick={() => setPage((p) => Math.max(1, p - 1))}
+                            onClick={() => goToPage(Math.max(1, page - 1))}
                             disabled={page === 1 || loading}
                             title="이전"
                         >
@@ -423,7 +421,7 @@ export default function AdminTeachersListPage() {
                         {/* 앞쪽 생략 표시 */}
                         {pageNumbers[0] > 1 && (
                             <>
-                                <button className="page-btn" onClick={() => setPage(1)} disabled={loading}>
+                                <button className="page-btn" onClick={() => goToPage(1)} disabled={loading}>
                                     1
                                 </button>
                                 {pageNumbers[0] > 2 && <span className="page-ellipsis">...</span>}
@@ -434,7 +432,7 @@ export default function AdminTeachersListPage() {
                             <button
                                 key={p}
                                 className={`page-btn ${p === page ? "active" : ""}`}
-                                onClick={() => setPage(p)}
+                                onClick={() => goToPage(p)}
                                 disabled={loading}
                             >
                                 {p}
@@ -445,7 +443,7 @@ export default function AdminTeachersListPage() {
                         {pageNumbers[pageNumbers.length - 1] < totalPages && (
                             <>
                                 {pageNumbers[pageNumbers.length - 1] < totalPages - 1 && <span className="page-ellipsis">...</span>}
-                                <button className="page-btn" onClick={() => setPage(totalPages)} disabled={loading}>
+                                <button className="page-btn" onClick={() => goToPage(totalPages)} disabled={loading}>
                                     {totalPages}
                                 </button>
                             </>
@@ -453,23 +451,16 @@ export default function AdminTeachersListPage() {
 
                         <button
                             className="page-btn"
-                            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                            onClick={() => goToPage(Math.min(totalPages, page + 1))}
                             disabled={page === totalPages || loading}
                             title="다음"
                         >
                             {">"}
                         </button>
-                        <button
-                            className="page-btn"
-                            onClick={() => setPage(totalPages)}
-                            disabled={page === totalPages || loading}
-                            title="마지막"
-                        >
+                        <button className="page-btn" onClick={() => goToPage(totalPages)} disabled={page === totalPages || loading} title="마지막">
                             {">>"}
                         </button>
                     </div>
-
-                    <div className="teachers-paging-hint">페이징은 추후 서버 연동 가능</div>
                 </div>
             </div>
         </div>

@@ -32,13 +32,16 @@ public class TeacherController {
      * - alias: brchId, sttsCd (기존 컬럼 기반 호출도 허용)
      */
     @GetMapping
-    public ResponseEntity<List<TeacherDto.Resp>> list(
+    public ResponseEntity<?> list(
             Authentication authentication,
             @RequestParam(required = false) Long branchId,
             @RequestParam(required = false) Long brchId,
             @RequestParam(required = false) Long sportId,
             @RequestParam(required = false) String status,
-            @RequestParam(required = false) String sttsCd
+            @RequestParam(required = false) String sttsCd,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size
     ) {
         try {
             String requesterId = requireRequester(authentication);
@@ -46,7 +49,20 @@ public class TeacherController {
             Long resolvedBranchId = (branchId != null) ? branchId : brchId;
             String resolvedStatus = (status != null) ? status : sttsCd;
 
-            List<TeacherDto.Resp> result = teacherService.list(requesterId, resolvedBranchId, sportId, resolvedStatus);
+            if (page != null || size != null) {
+                TeacherDto.ListResp result = teacherService.listPaged(
+                        requesterId,
+                        resolvedBranchId,
+                        sportId,
+                        resolvedStatus,
+                        keyword,
+                        page,
+                        size
+                );
+                return ResponseEntity.ok(result);
+            }
+
+            List<TeacherDto.Resp> result = teacherService.list(requesterId, resolvedBranchId, sportId, resolvedStatus, keyword);
             return ResponseEntity.ok(result);
         } catch (AccessDeniedException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();

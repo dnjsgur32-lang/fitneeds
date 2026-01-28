@@ -9,13 +9,16 @@ import api from "./index";
  * @param {number} [params.sportId]
  */
 export async function getTeacherList(params = {}) {
-    const { status, branchId, sportId } = params;
+    const { status, branchId, sportId, keyword, page, size } = params;
 
     const qp = {
         branchId: branchId ?? undefined,
         sportId: sportId ?? undefined,
     };
     if (status && status !== "ALL") qp.status = status;
+    if (keyword && keyword.trim()) qp.keyword = keyword.trim();
+    if (page != null) qp.page = page;
+    if (size != null) qp.size = size;
 
     const res = await api.get("/teachers", { params: qp });
     return res.data; // TeacherResp[]

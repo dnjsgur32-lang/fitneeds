@@ -26,7 +26,7 @@ public class MyClassService {
     @Transactional(readOnly = true)
     public List<MyClassDto.ScheduleResp> listSchedules(String requesterId, ScheduleListQuery q) {
         UserAdmin requester = requireRequester(requesterId);
-        String role = safe(requester.getRole());
+        String role = safe(requester.getRole()).toUpperCase();
 
         // 권한 강제
         if ("TEACHER".equals(role)) {
@@ -45,9 +45,45 @@ public class MyClassService {
     }
 
     @Transactional(readOnly = true)
+    public MyClassDto.ListResp listSchedulesPaged(String requesterId, ScheduleListQuery q) {
+        UserAdmin requester = requireRequester(requesterId);
+        String role = safe(requester.getRole()).toUpperCase();
+
+        int safePage = (q.getPage() == null || q.getPage() < 1) ? 1 : q.getPage();
+        int safeSize = (q.getSize() == null || q.getSize() < 1) ? 25 : Math.min(q.getSize(), 200);
+        int offset = (safePage - 1) * safeSize;
+
+        q.setPage(safePage);
+        q.setSize(safeSize);
+        q.setOffset(offset);
+
+        // 권한 강제
+        if ("TEACHER".equals(role)) {
+            q.setTeacherId(requesterId);
+        } else if ("MANAGER".equals(role)) {
+            if (requester.getBrchId() == null) throw new IllegalStateException("MANAGER has no brchId");
+            q.setBrchId(requester.getBrchId());
+        } else if (!"ADMIN".equals(role)) {
+            throw new AccessDeniedException("Unknown role: " + role);
+        }
+
+        long total = myClassMapper.countScheduleList(q);
+        if (total == 0) {
+            return new MyClassDto.ListResp(List.of(), safePage, safeSize, 0);
+        }
+
+        List<MyClassDto.ScheduleResp> items = myClassMapper.selectScheduleListPaged(q).stream()
+                .filter(Objects::nonNull)
+                .map(this::toScheduleResp)
+                .toList();
+
+        return new MyClassDto.ListResp(items, safePage, safeSize, total);
+    }
+
+    @Transactional(readOnly = true)
     public MyClassDto.ScheduleResp getSchedule(String requesterId, Long schdId) {
         UserAdmin requester = requireRequester(requesterId);
-        String role = safe(requester.getRole());
+        String role = safe(requester.getRole()).toUpperCase();
 
         MyClassScheduleRow row = myClassMapper.selectScheduleDetail(schdId);
         if (row == null) throw new IllegalArgumentException("Schedule not found: " + schdId);
@@ -59,7 +95,7 @@ public class MyClassService {
     @Transactional(readOnly = true)
     public List<MyClassDto.ReservationResp> getReservations(String requesterId, Long schdId) {
         UserAdmin requester = requireRequester(requesterId);
-        String role = safe(requester.getRole());
+        String role = safe(requester.getRole()).toUpperCase();
 
         MyClassScheduleRow schedule = myClassMapper.selectScheduleDetail(schdId);
         if (schedule == null) throw new IllegalArgumentException("Schedule not found: " + schdId);

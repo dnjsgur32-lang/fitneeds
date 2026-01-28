@@ -16,4 +16,7 @@ public class ScheduleListQuery {
     private LocalDate fromDt;   // 시작일 from
     private LocalDate toDt;     // 시작일 to
     private String keyword;
+    private Integer page;
+    private Integer size;
+    private Integer offset;
 }

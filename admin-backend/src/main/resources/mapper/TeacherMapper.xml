@@ -96,6 +96,92 @@
         ORDER BY user_id
     </select>
 
+    <select id="findTeacherAdminsByFilters" resultType="com.project.app.userAdmin.entity.UserAdmin">
+        SELECT DISTINCT
+            ua.user_id AS userId,
+            ua.email AS email,
+            ua.user_name AS userName,
+            ua.phone_number AS phoneNumber,
+            ua.role AS role,
+            ua.is_active AS isActive,
+            ua.brch_id AS brchId
+        FROM USERS_ADMIN ua
+        LEFT JOIN TEACHER_PROFILE tp ON tp.user_id = ua.user_id
+        LEFT JOIN TEACHER_SPORT ts ON ts.user_id = ua.user_id
+        WHERE ua.role = 'TEACHER'
+        <if test="brchId != null">
+            AND ua.brch_id = #{brchId}
+        </if>
+        <if test="sportId != null">
+            AND ts.sport_id = #{sportId}
+        </if>
+        <if test="sttsCd != null">
+            AND tp.stts_cd = #{sttsCd}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                ua.user_name LIKE CONCAT('%', #{keyword}, '%')
+                OR ua.phone_number LIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+        ORDER BY ua.user_name, ua.user_id
+    </select>
+
+    <select id="findTeacherAdminsByFiltersPaged" resultType="com.project.app.userAdmin.entity.UserAdmin">
+        SELECT DISTINCT
+            ua.user_id AS userId,
+            ua.email AS email,
+            ua.user_name AS userName,
+            ua.phone_number AS phoneNumber,
+            ua.role AS role,
+            ua.is_active AS isActive,
+            ua.brch_id AS brchId
+        FROM USERS_ADMIN ua
+        LEFT JOIN TEACHER_PROFILE tp ON tp.user_id = ua.user_id
+        LEFT JOIN TEACHER_SPORT ts ON ts.user_id = ua.user_id
+        WHERE ua.role = 'TEACHER'
+        <if test="brchId != null">
+            AND ua.brch_id = #{brchId}
+        </if>
+        <if test="sportId != null">
+            AND ts.sport_id = #{sportId}
+        </if>
+        <if test="sttsCd != null">
+            AND tp.stts_cd = #{sttsCd}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                ua.user_name LIKE CONCAT('%', #{keyword}, '%')
+                OR ua.phone_number LIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+        ORDER BY ua.user_name, ua.user_id
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countTeacherAdminsByFilters" resultType="long">
+        SELECT COUNT(DISTINCT ua.user_id)
+        FROM USERS_ADMIN ua
+        LEFT JOIN TEACHER_PROFILE tp ON tp.user_id = ua.user_id
+        LEFT JOIN TEACHER_SPORT ts ON ts.user_id = ua.user_id
+        WHERE ua.role = 'TEACHER'
+        <if test="brchId != null">
+            AND ua.brch_id = #{brchId}
+        </if>
+        <if test="sportId != null">
+            AND ts.sport_id = #{sportId}
+        </if>
+        <if test="sttsCd != null">
+            AND tp.stts_cd = #{sttsCd}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+                ua.user_name LIKE CONCAT('%', #{keyword}, '%')
+                OR ua.phone_number LIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+    </select>
+
     <insert id="insert">
         INSERT INTO TEACHER_PROFILE (
             user_id, brch_id, stts_cd, hire_dt, leave_dt, leave_rsn,
