@@ -130,7 +130,7 @@ const PassTradeTransaction = () => {
 
       {/* 거래 상세 모달 */}
       {isDetailOpen && selectedTx && (
-        <div className="transaction-modal-content" onClick={() => setIsDetailOpen(false)}>
+        <div className="transaction-modal-content">
           <div
             className="transaction-modal"
             onClick={(e) => e.stopPropagation()}

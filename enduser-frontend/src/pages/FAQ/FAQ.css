@@ -26,6 +26,10 @@
   /* ✅ section-container와 동일 */
   padding: 0 1.5rem;
   /* ✅ section-container와 동일 */
+  max-width: 1200px;
+  /* ✅ section-container와 동일 */
+  padding: 0 1.5rem;
+  /* ✅ section-container와 동일 */
 }
 
 .faq-page-header .page-title {
