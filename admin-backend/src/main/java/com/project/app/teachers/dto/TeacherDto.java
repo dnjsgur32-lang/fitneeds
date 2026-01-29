@@ -90,6 +90,13 @@ public class TeacherDto {
             String updUserId
     ) {}
 
+    public record ListResp(
+            List<Resp> items,
+            int page,
+            int size,
+            long total
+    ) {}
+
     public record SportReq(
             @NotNull Long sportId,
             Boolean mainYn,

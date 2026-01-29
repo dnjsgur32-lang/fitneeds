@@ -6,6 +6,7 @@ import { getMySchedules } from "../../api/myclass";
 
 const SCHEDULE_STATUS_LABEL = { OPEN: "진행", CLOSED: "마감", CANCELED: "취소" };
 const fmtTime = (t) => (t ? String(t).slice(0, 5) : "-");
+const PAGE_SIZE = 25;
 
 function toYmd(d) {
     const yy = d.getFullYear();
@@ -21,6 +22,20 @@ function lastDayOfMonth(d) {
 }
 function safeArr(v) {
     return Array.isArray(v) ? v : [];
+}
+
+function isInvalidRange(fromDt, toDt) {
+    return Boolean(fromDt && toDt && fromDt > toDt);
+}
+
+/** 페이지 번호 묶음 생성 (현재페이지 기준 앞뒤로 n개) */
+function buildPageNumbers(current, total, windowSize = 2) {
+    if (total <= 1) return [1];
+    const start = Math.max(1, current - windowSize);
+    const end = Math.min(total, current + windowSize);
+    const pages = [];
+    for (let p = start; p <= end; p++) pages.push(p);
+    return pages;
 }
 
 function normalizeRow(r) {
@@ -61,13 +76,31 @@ export default function AdminMyClassListPage() {
     const [rows, setRows] = useState([]);
     const [loading, setLoading] = useState(false);
     const [errMsg, setErrMsg] = useState("");
+    const [totalCount, setTotalCount] = useState(0);
 
     // ✅ 옵션 전용 데이터 (기간 전체 기준)
     const [optionRows, setOptionRows] = useState([]);
     const [optionsLoading, setOptionsLoading] = useState(false);
 
+    // ✅ 페이징 상태
+    const [page, setPage] = useState(1);
+    const [query, setQuery] = useState({
+        fromDt,
+        toDt,
+        progId: "",
+        brchId: "",
+        teacherId: "",
+        sttsCd: "",
+        keyword: "",
+    });
+
     // ✅ 옵션 최신화: 기간만 반영해서 전체 옵션 후보를 확보
     const ensureOptions = async (nextFromDt = fromDt, nextToDt = toDt) => {
+        if (isInvalidRange(nextFromDt, nextToDt)) {
+            setErrMsg("시작일은 종료일보다 늦을 수 없습니다.");
+            return;
+        }
+
         setOptionsLoading(true);
         try {
             const data = await getMySchedules({
@@ -92,36 +125,50 @@ export default function AdminMyClassListPage() {
     }, [fromDt, toDt]);
 
     // 목록 조회(필터 포함)
-    const load = async () => {
+    const load = async (nextPage = page, nextQuery = query) => {
         setLoading(true);
         setErrMsg("");
+
+        if (isInvalidRange(nextQuery.fromDt, nextQuery.toDt)) {
+            setErrMsg("시작일은 종료일보다 늦을 수 없습니다.");
+            setRows([]);
+            setTotalCount(0);
+            setLoading(false);
+            return;
+        }
+
         try {
             const params = {
-                fromDt,
-                toDt,
-                ...(progId ? { progId: Number(progId) } : {}),
-                ...(brchId ? { brchId: Number(brchId) } : {}),
-                ...(teacherId ? { teacherId } : {}),
-                ...(sttsCd ? { sttsCd } : {}),
-                ...(keyword.trim() ? { keyword: keyword.trim() } : {}),
+                fromDt: nextQuery.fromDt,
+                toDt: nextQuery.toDt,
+                ...(nextQuery.progId ? { progId: Number(nextQuery.progId) } : {}),
+                ...(nextQuery.brchId ? { brchId: Number(nextQuery.brchId) } : {}),
+                ...(nextQuery.teacherId ? { teacherId: nextQuery.teacherId } : {}),
+                ...(nextQuery.sttsCd ? { sttsCd: nextQuery.sttsCd } : {}),
+                ...(nextQuery.keyword?.trim() ? { keyword: nextQuery.keyword.trim() } : {}),
+                page: nextPage,
+                size: PAGE_SIZE,
             };
 
             const data = await getMySchedules(params);
             const list = Array.isArray(data) ? data : (data?.items ?? data?.list ?? []);
             setRows(safeArr(list).map(normalizeRow));
+            setTotalCount(data?.total ?? list.length);
+            setPage(data?.page ?? nextPage);
         } catch (e) {
             setErrMsg(e?.response?.data?.message || e?.message || "목록 조회 중 오류가 발생했습니다.");
             setRows([]);
+            setTotalCount(0);
         } finally {
             setLoading(false);
         }
     };
 
-    // 초기 1회 목록 로딩
+    // 목록 로딩
     useEffect(() => {
-        load();
+        load(page, query);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [page, query]);
 
     // ✅ 옵션은 rows가 아니라 optionRows 기반으로 생성 (필터 걸어도 옵션이 줄지 않음)
     const options = useMemo(() => {
@@ -156,6 +203,8 @@ export default function AdminMyClassListPage() {
     }, [options]);
 
     const filteredRows = useMemo(() => rows, [rows]);
+    const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+    const pageNumbers = useMemo(() => buildPageNumbers(page, totalPages, 2), [page, totalPages]);
 
     return (
         <div className="teachers-page">
@@ -268,14 +317,25 @@ export default function AdminMyClassListPage() {
                                 placeholder="강남점, 강남강사A, 빈야사, 스피닝"
                                 onChange={(e) => setKeyword(e.target.value)}
                                 onKeyDown={(e) => {
-                                    if (e.key === "Enter") load();
+                                    if (e.key === "Enter") {
+                                        setPage(1);
+                                        setQuery({ fromDt, toDt, progId, brchId, teacherId, sttsCd, keyword });
+                                    }
                                 }}
                                 style={{ width: "50%" }}
                             />
                         </div>
 
                         <div style={{ display: "flex", alignItems: "end", gap: 8 }}>
-                            <button className="btn-sm" onClick={load} disabled={loading} style={{ width: "100%" }}>
+                            <button
+                                className="btn-sm"
+                                onClick={() => {
+                                    setPage(1);
+                                    setQuery({ fromDt, toDt, progId, brchId, teacherId, sttsCd, keyword });
+                                }}
+                                disabled={loading}
+                                style={{ width: "100%" }}
+                            >
                                 조회
                             </button>
                         </div>
@@ -326,6 +386,55 @@ export default function AdminMyClassListPage() {
                             ))}
                             </tbody>
                         </table>
+                        <div className="teachers-pagination" style={{ marginTop: 12 }}>
+                            <button className="page-btn" onClick={() => setPage(1)} disabled={page === 1 || loading} title="처음">
+                                {"<<"}
+                            </button>
+                            <button className="page-btn" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1 || loading} title="이전">
+                                {"<"}
+                            </button>
+
+                            {pageNumbers[0] > 1 && (
+                                <>
+                                    <button className="page-btn" onClick={() => setPage(1)} disabled={loading}>
+                                        1
+                                    </button>
+                                    {pageNumbers[0] > 2 && <span className="page-ellipsis">...</span>}
+                                </>
+                            )}
+
+                            {pageNumbers.map((p) => (
+                                <button
+                                    key={p}
+                                    className={`page-btn ${p === page ? "active" : ""}`}
+                                    onClick={() => setPage(p)}
+                                    disabled={loading}
+                                >
+                                    {p}
+                                </button>
+                            ))}
+
+                            {pageNumbers[pageNumbers.length - 1] < totalPages && (
+                                <>
+                                    {pageNumbers[pageNumbers.length - 1] < totalPages - 1 && <span className="page-ellipsis">...</span>}
+                                    <button className="page-btn" onClick={() => setPage(totalPages)} disabled={loading}>
+                                        {totalPages}
+                                    </button>
+                                </>
+                            )}
+
+                            <button
+                                className="page-btn"
+                                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                                disabled={page === totalPages || loading}
+                                title="다음"
+                            >
+                                {">"}
+                            </button>
+                            <button className="page-btn" onClick={() => setPage(totalPages)} disabled={page === totalPages || loading} title="마지막">
+                                {">>"}
+                            </button>
+                        </div>
                     </div>
                 )}
             </div>

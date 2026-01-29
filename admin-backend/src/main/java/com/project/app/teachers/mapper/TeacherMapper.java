@@ -4,6 +4,7 @@ import com.project.app.teachers.entity.TeacherProfile;
 import com.project.app.teachers.entity.TeacherSport;
 import com.project.app.teachers.entity.TeacherCertificate;
 import com.project.app.teachers.entity.TeacherCareer;
+import com.project.app.userAdmin.entity.UserAdmin;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -18,6 +19,26 @@ public interface TeacherMapper {
     List<TeacherProfile> findBySttsCd(@Param("sttsCd") String sttsCd);
     List<TeacherProfile> findByBrchIdAndSttsCd(@Param("brchId") Long brchId, @Param("sttsCd") String sttsCd);
     List<TeacherProfile> findByUserIdInAndFilters(@Param("userIds") List<String> userIds, @Param("brchId") Long brchId, @Param("sttsCd") String sttsCd);
+    List<UserAdmin> findTeacherAdminsByFilters(
+            @Param("brchId") Long brchId,
+            @Param("sportId") Long sportId,
+            @Param("sttsCd") String sttsCd,
+            @Param("keyword") String keyword
+    );
+    List<UserAdmin> findTeacherAdminsByFiltersPaged(
+            @Param("brchId") Long brchId,
+            @Param("sportId") Long sportId,
+            @Param("sttsCd") String sttsCd,
+            @Param("keyword") String keyword,
+            @Param("offset") int offset,
+            @Param("limit") int limit
+    );
+    long countTeacherAdminsByFilters(
+            @Param("brchId") Long brchId,
+            @Param("sportId") Long sportId,
+            @Param("sttsCd") String sttsCd,
+            @Param("keyword") String keyword
+    );
     int insert(TeacherProfile profile);
     int update(TeacherProfile profile);
     int delete(@Param("userId") String userId);

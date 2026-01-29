@@ -13,6 +13,8 @@ import java.util.List;
 public interface MyClassMapper {
 
     List<MyClassScheduleRow> selectScheduleList(ScheduleListQuery q);
+    List<MyClassScheduleRow> selectScheduleListPaged(ScheduleListQuery q);
+    long countScheduleList(ScheduleListQuery q);
 
     MyClassScheduleRow selectScheduleDetail(@Param("schdId") Long schdId);
 

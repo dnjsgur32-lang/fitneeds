@@ -24,12 +24,15 @@ public class MyClassController {
     private final MyClassService myClassService;
 
     @GetMapping("/schedules")
-    public ResponseEntity<List<MyClassDto.ScheduleResp>> listSchedules(
+    public ResponseEntity<?> listSchedules(
             Authentication authentication,
             @Valid ScheduleListQuery q
     ) {
         try {
             String requesterId = requireRequester(authentication);
+            if (q.getPage() != null || q.getSize() != null) {
+                return ResponseEntity.ok(myClassService.listSchedulesPaged(requesterId, q));
+            }
             return ResponseEntity.ok(myClassService.listSchedules(requesterId, q));
         } catch (AccessDeniedException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();

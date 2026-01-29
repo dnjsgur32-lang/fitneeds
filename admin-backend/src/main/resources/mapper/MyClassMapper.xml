@@ -98,6 +98,98 @@
         ORDER BY s.strt_dt DESC, s.strt_tm DESC, s.schd_id DESC
     </select>
 
+    <select id="selectScheduleListPaged" parameterType="com.project.app.myclass.dto.ScheduleListQuery" resultMap="ScheduleRowMap">
+        SELECT
+        s.schd_id,
+        s.prog_id,
+        p.prog_nm AS prog_nm,
+        s.user_id      AS teacher_id,
+        ua.user_name   AS teacher_name,
+        s.brch_id,
+        b.brch_nm,
+        s.strt_dt,
+        s.strt_tm,
+        s.end_tm,
+        s.max_nop_cnt,
+        (
+        SELECT COUNT(*)
+        FROM RESERVATION rr
+        WHERE rr.schd_id = s.schd_id
+        AND rr.stts_cd != 'CANCELED'
+        ) AS rsv_cnt,
+        s.stts_cd,
+        s.description
+        FROM SCHEDULE s
+        INNER JOIN PROGRAM p      ON p.prog_id = s.prog_id
+        INNER JOIN USERS_ADMIN ua ON ua.user_id = s.user_id
+        INNER JOIN BRANCH b       ON b.brch_id = s.brch_id
+        WHERE 1=1
+        <if test="teacherId != null and teacherId != ''">
+            AND s.user_id = #{teacherId}
+        </if>
+        <if test="brchId != null">
+            AND s.brch_id = #{brchId}
+        </if>
+        <if test="progId != null">
+            AND s.prog_id = #{progId}
+        </if>
+        <if test="sttsCd != null and sttsCd != ''">
+            AND s.stts_cd = #{sttsCd}
+        </if>
+        <if test="fromDt != null">
+            AND s.strt_dt &gt;= #{fromDt}
+        </if>
+        <if test="toDt != null">
+            AND s.strt_dt &lt;= #{toDt}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+            p.prog_nm LIKE CONCAT('%', #{keyword}, '%')
+            OR b.brch_nm LIKE CONCAT('%', #{keyword}, '%')
+            OR ua.user_name LIKE CONCAT('%', #{keyword}, '%')
+            OR s.description LIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+
+        ORDER BY s.strt_dt DESC, s.strt_tm DESC, s.schd_id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="countScheduleList" parameterType="com.project.app.myclass.dto.ScheduleListQuery" resultType="long">
+        SELECT COUNT(*)
+        FROM SCHEDULE s
+        INNER JOIN PROGRAM p      ON p.prog_id = s.prog_id
+        INNER JOIN USERS_ADMIN ua ON ua.user_id = s.user_id
+        INNER JOIN BRANCH b       ON b.brch_id = s.brch_id
+        WHERE 1=1
+        <if test="teacherId != null and teacherId != ''">
+            AND s.user_id = #{teacherId}
+        </if>
+        <if test="brchId != null">
+            AND s.brch_id = #{brchId}
+        </if>
+        <if test="progId != null">
+            AND s.prog_id = #{progId}
+        </if>
+        <if test="sttsCd != null and sttsCd != ''">
+            AND s.stts_cd = #{sttsCd}
+        </if>
+        <if test="fromDt != null">
+            AND s.strt_dt &gt;= #{fromDt}
+        </if>
+        <if test="toDt != null">
+            AND s.strt_dt &lt;= #{toDt}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (
+            p.prog_nm LIKE CONCAT('%', #{keyword}, '%')
+            OR b.brch_nm LIKE CONCAT('%', #{keyword}, '%')
+            OR ua.user_name LIKE CONCAT('%', #{keyword}, '%')
+            OR s.description LIKE CONCAT('%', #{keyword}, '%')
+            )
+        </if>
+    </select>
+
     <!-- =========================
          스케줄 상세(기본정보)
          - rsv_cnt: CANCELED 제외 실제 예약건수로 계산 (A 기준)

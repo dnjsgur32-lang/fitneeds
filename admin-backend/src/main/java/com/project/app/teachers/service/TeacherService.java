@@ -12,6 +12,7 @@ import com.project.app.sportTypes.entity.SportType;
 import com.project.app.sportTypes.repository.SportTypeRepository;
 import com.project.app.teachers.dto.TeacherDto;
 import com.project.app.teachers.dto.TeacherStatusUpdateReq;
+import com.project.app.teachers.exception.TeacherProfileMissingException;
 import com.project.app.teachers.entity.*;
 import com.project.app.teachers.mapper.TeacherMapper;
 import com.project.app.userAdmin.entity.UserAdmin;
@@ -56,7 +57,7 @@ public class TeacherService {
      * - 허용: ACTIVE / LEAVE / RESIGNED / ALL
      */
     @Transactional(readOnly = true)
-    public List<TeacherDto.Resp> list(String requesterId, Long requestedBranchId, Long sportId, String status) {
+    public List<TeacherDto.Resp> list(String requesterId, Long requestedBranchId, Long sportId, String status, String keyword) {
         UserAdmin requester = requireRequester(requesterId);
         String role = safe(requester.getRole());
         requireKnownRole(role);
@@ -74,63 +75,14 @@ public class TeacherService {
             effectiveBranchId = requester.getBrchId();
         } else {
             effectiveBranchId = requestedBranchId;
-        }
-
-        // 1) USERS_ADMIN(role=TEACHER) 로드
-        List<UserAdmin> teacherAdmins = userAdminRepo.findAll().stream()
-                .filter(Objects::nonNull)
-                .filter(ua -> "TEACHER".equalsIgnoreCase(safe(ua.getRole())))
-                .toList();
-
-        // 2) branch 필터(USERS_ADMIN 기준)
-        if (effectiveBranchId != null) {
-            teacherAdmins = teacherAdmins.stream()
-                    .filter(ua -> Objects.equals(ua.getBrchId(), effectiveBranchId))
-                    .toList();
-        }
-
-        // 3) sport 필터(TEACHER_SPORT 기준)
-        if (sportId != null) {
-            List<String> sportUserIds = teacherMapper.findUserIdsBySportId(sportId);
-            if (sportUserIds == null || sportUserIds.isEmpty()) return List.of();
-
-            Set<String> allow = new HashSet<>(sportUserIds);
-            teacherAdmins = teacherAdmins.stream()
-                    .filter(ua -> allow.contains(ua.getUserId()))
-                    .toList();
-        }
-
-        if (teacherAdmins.isEmpty()) return List.of();
-
-        // 정렬(원하면 바꿔도 됨)
-        teacherAdmins = teacherAdmins.stream()
-                .sorted(Comparator.comparing(UserAdmin::getUserName, Comparator.nullsLast(String::compareToIgnoreCase)))
-                .toList();
-
-        // 4) profile 한번에 조회(있을 수도/없을 수도)
         List<String> userIds = teacherAdmins.stream()
                 .map(UserAdmin::getUserId)
                 .filter(Objects::nonNull)
                 .toList();
 
-        // status가 null(ALL)이면 조건 없이, status가 있으면 해당 상태만
-        List<TeacherProfile> profiles = teacherMapper.findByUserIdInAndFilters(userIds, null, resolvedStatus);
-
         Map<String, TeacherProfile> profileMap = (profiles == null ? List.<TeacherProfile>of() : profiles).stream()
                 .filter(Objects::nonNull)
                 .collect(Collectors.toMap(TeacherProfile::getUserId, p -> p, (a, b) -> a));
-
-        // 5) status 필터가 걸려있으면(= resolvedStatus != null) 프로필 있는 강사만 남김
-        if (resolvedStatus != null) {
-            teacherAdmins = teacherAdmins.stream()
-                    .filter(ua -> profileMap.containsKey(ua.getUserId()))
-                    .toList();
-        }
-
-        // 6) 응답
-        return teacherAdmins.stream()
-                .map(ua -> toSummaryResp(ua, profileMap.get(ua.getUserId())))
-                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -261,6 +213,53 @@ public class TeacherService {
         return detail(requesterId, userId);
     }
 
+
+
+    /**
+     * 프로필이 없는 기존 TEACHER에 대해 TEACHER_PROFILE을 생성한다.
+     * - 프론트에서 '프로필 생성 필요' 안내 후 사용자가 동의했을 때만 호출하는 용도
+     * POST /api/teachers/{userId}/profile
+     */
+    @Transactional
+    public void createProfile(String requesterId, String targetUserId) {
+        UserAdmin requester = requireRequester(requesterId);
+        String role = safe(requester.getRole());
+        requireKnownRole(role);
+
+        if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot create teacher profile");
+
+        UserAdmin targetUa = userAdminRepo.findByUserId(targetUserId)
+                .orElseThrow(() -> new IllegalArgumentException("UserAdmin not found: " + targetUserId));
+
+        if (!"TEACHER".equalsIgnoreCase(safe(targetUa.getRole()))) {
+            throw new IllegalArgumentException("Target is not TEACHER: " + targetUserId);
+        }
+
+        Long targetBrchId = targetUa.getBrchId();
+        enforceAccessToTarget(role, requester, targetUserId, targetBrchId);
+
+        // 이미 있으면 그대로 종료(idempotent)
+        TeacherProfile exists = teacherMapper.findById(targetUserId);
+        if (exists != null) return;
+
+        if (targetBrchId == null) throw new IllegalArgumentException("Target teacher has no brchId: " + targetUserId);
+        requireBranch(targetBrchId);
+
+        TeacherProfile profile = TeacherProfile.builder()
+                .userId(targetUserId)
+                .brchId(targetBrchId)
+                .sttsCd("ACTIVE")
+                .hireDt(null)
+                .leaveRsn("")
+                .intro("")
+                .profileImgUrl("")
+                .regDt(LocalDateTime.now())
+                .updDt(LocalDateTime.now())
+                .updUserId(requesterId)
+                .build();
+        teacherMapper.insert(profile);
+    }
+
     @Transactional
     public TeacherDto.Resp update(String requesterId, String targetUserId, TeacherDto.UpdateReq req) {
         UserAdmin requester = requireRequester(requesterId);
@@ -276,7 +275,7 @@ public class TeacherService {
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
         if (targetProfile == null) {
-            throw new IllegalArgumentException("TeacherProfile not found: " + targetUserId);
+            throw new TeacherProfileMissingException(targetUserId);
         }
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
@@ -362,7 +361,6 @@ public class TeacherService {
         if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot retire teachers");
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
-        if (targetProfile == null) throw new IllegalArgumentException("TeacherProfile not found: " + targetUserId);
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
 
@@ -388,7 +386,6 @@ public class TeacherService {
         if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot change status");
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
-        if (targetProfile == null) throw new IllegalArgumentException("TeacherProfile not found: " + targetUserId);
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
 

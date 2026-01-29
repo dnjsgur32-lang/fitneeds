@@ -1,9 +1,9 @@
 // file: src/pages/Teachers/AdminTeachersEditPage.jsx
-import React, { useEffect, useMemo, useState, useRef } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import React, {useEffect, useMemo, useRef, useState} from "react";
+import {useNavigate, useParams} from "react-router-dom";
 import "./css/AdminTeachers.css";
-import { getTeacherDetail, updateTeacher } from "../../api/teachers";
-import { branchApi, sportTypeApi } from "../../api"; // 필요 시 "../../api/index"로 변경
+import {getTeacherDetail, updateTeacher} from "../../api/teachers";
+import {branchApi, sportTypeApi} from "../../api"; // 필요 시 "../../api/index"로 변경
 
 function safeArr(v) {
     return Array.isArray(v) ? v : [];
@@ -287,6 +287,7 @@ export default function AdminTeachersEditPage() {
             setLoading(false);
         }
     };
+
 
     useEffect(() => {
         loadDetail();

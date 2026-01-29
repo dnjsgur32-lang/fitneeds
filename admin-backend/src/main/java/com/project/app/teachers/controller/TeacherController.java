@@ -5,6 +5,7 @@ import com.project.app.myclass.dto.MyClassDto;
 import com.project.app.myclass.dto.ScheduleListQuery;
 import com.project.app.teachers.dto.TeacherDto;
 import com.project.app.teachers.dto.TeacherStatusUpdateReq;
+import com.project.app.teachers.exception.TeacherProfileMissingException;
 import com.project.app.teachers.service.TeacherService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,13 +32,16 @@ public class TeacherController {
      * - alias: brchId, sttsCd (기존 컬럼 기반 호출도 허용)
      */
     @GetMapping
-    public ResponseEntity<List<TeacherDto.Resp>> list(
+    public ResponseEntity<?> list(
             Authentication authentication,
             @RequestParam(required = false) Long branchId,
             @RequestParam(required = false) Long brchId,
             @RequestParam(required = false) Long sportId,
             @RequestParam(required = false) String status,
-            @RequestParam(required = false) String sttsCd
+            @RequestParam(required = false) String sttsCd,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer page,
+            @RequestParam(required = false) Integer size
     ) {
         try {
             String requesterId = requireRequester(authentication);
@@ -45,7 +49,20 @@ public class TeacherController {
             Long resolvedBranchId = (branchId != null) ? branchId : brchId;
             String resolvedStatus = (status != null) ? status : sttsCd;
 
-            List<TeacherDto.Resp> result = teacherService.list(requesterId, resolvedBranchId, sportId, resolvedStatus);
+            if (page != null || size != null) {
+                TeacherDto.ListResp result = teacherService.listPaged(
+                        requesterId,
+                        resolvedBranchId,
+                        sportId,
+                        resolvedStatus,
+                        keyword,
+                        page,
+                        size
+                );
+                return ResponseEntity.ok(result);
+            }
+
+            List<TeacherDto.Resp> result = teacherService.list(requesterId, resolvedBranchId, sportId, resolvedStatus, keyword);
             return ResponseEntity.ok(result);
         } catch (AccessDeniedException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
@@ -125,10 +142,35 @@ public class TeacherController {
             return ResponseEntity.ok(result);
         } catch (AccessDeniedException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        } catch (TeacherProfileMissingException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         } catch (Exception e) {
             log.error("Error updating teacher", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+
+
+    /**
+     * POST /api/teachers/{userId}/profile
+     * - 프로필이 없는 강사에 대해서만 TEACHER_PROFILE 생성
+     * - 프론트에서 사용자 동의(confirm) 후 호출하도록 사용
+     */
+    @PostMapping("/{userId}/profile")
+    public ResponseEntity<Void> createProfile(Authentication authentication, @PathVariable String userId) {
+        try {
+            String requesterId = requireRequester(authentication);
+            teacherService.createProfile(requesterId, userId);
+            return ResponseEntity.noContent().build();
+        } catch (AccessDeniedException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Error creating teacher profile", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
@@ -151,6 +193,8 @@ public class TeacherController {
             return ResponseEntity.noContent().build();
         } catch (AccessDeniedException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        } catch (TeacherProfileMissingException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.notFound().build();
         } catch (Exception e) {
@@ -171,6 +215,8 @@ public class TeacherController {
             return ResponseEntity.noContent().build();
         } catch (AccessDeniedException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        } catch (TeacherProfileMissingException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
         } catch (Exception e) {

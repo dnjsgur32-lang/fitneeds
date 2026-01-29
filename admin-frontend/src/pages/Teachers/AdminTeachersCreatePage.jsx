@@ -203,8 +203,12 @@ export default function AdminTeachersCreatePage() {
     };
 
     const validate = () => {
+        const emailVal = email.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         if (!userName.trim()) return "강사명은 필수입니다.";
-        if (!email.trim()) return "이메일은 필수입니다.";
+        if (!emailVal) return "이메일은 필수입니다.";
+        if (!emailRegex.test(emailVal)) return "이메일 형식이 올바르지 않습니다.";
         if (!password.trim()) return "비밀번호는 필수입니다.";
         if (password !== password2) return "비밀번호 확인이 일치하지 않습니다.";
         if (!hireDt) return "입사일은 필수입니다.";

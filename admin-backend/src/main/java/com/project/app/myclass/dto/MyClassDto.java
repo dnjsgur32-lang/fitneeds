@@ -48,4 +48,11 @@ public class MyClassDto {
             ScheduleResp schedule,
             List<ReservationResp> reservations
     ) {}
+
+    public record ListResp(
+            List<ScheduleResp> items,
+            int page,
+            int size,
+            long total
+    ) {}
 }
