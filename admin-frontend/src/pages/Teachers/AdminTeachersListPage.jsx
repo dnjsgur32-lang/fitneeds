@@ -160,11 +160,32 @@ export default function AdminTeachersListPage() {
     //     const data = await getTeacherList(params);
     //     return safeArr(data).map(normalizeRow);
     // };
-
+    const fetchList = async (nextPage = page, nextQuery = query) => {
         setLoading(true);
         setErrMsg("");
         try {
             const params = {
+                branchId: nextQuery.branchId ? Number(nextQuery.branchId) : undefined,
+                sportId: nextQuery.sportId ? Number(nextQuery.sportId) : undefined,
+                // ✅ 핵심: ALL이면 ALL로 한 번만 호출
+                status: nextQuery.status === "ALL" ? "ALL" : nextQuery.status,
+                keyword: nextQuery.keyword,
+                page: nextPage,
+                size: PAGE_SIZE,
+            };
+
+            const data = await getTeacherList(params);
+            const list = Array.isArray(data) ? data : (data?.items ?? data?.list ?? []);
+
+            // 혹시 중복 방지(원칙상 중복 없지만 안전하게)
+            const map = new Map();
+            safeArr(list).map(normalizeRow).forEach((x) => {
+                if (x?.userId && !map.has(x.userId)) map.set(x.userId, x);
+            });
+
+            setRows(Array.from(map.values()));
+            setTotalCount(data?.total ?? list.length);
+            setPage(data?.page ?? nextPage);
         } catch (e) {
             setErrMsg(e?.response?.data?.message || e?.message || "목록 조회 중 오류가 발생했습니다.");
         } finally {

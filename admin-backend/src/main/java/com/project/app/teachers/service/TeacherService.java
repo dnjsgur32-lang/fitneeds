@@ -63,6 +63,7 @@ public class TeacherService {
         requireKnownRole(role);
 
         String resolvedStatus = normalizeStatusOrNull(status); // ALL이면 null
+        String resolvedKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
 
         // 권한별 스코프
         if ("TEACHER".equalsIgnoreCase(role)) {
@@ -75,14 +76,110 @@ public class TeacherService {
             effectiveBranchId = requester.getBrchId();
         } else {
             effectiveBranchId = requestedBranchId;
+        }
+
+        List<UserAdmin> teacherAdmins = teacherMapper.findTeacherAdminsByFilters(
+                effectiveBranchId,
+                sportId,
+                resolvedStatus,
+                resolvedKeyword
+        );
+
+        if (teacherAdmins == null || teacherAdmins.isEmpty()) return List.of();
+
         List<String> userIds = teacherAdmins.stream()
                 .map(UserAdmin::getUserId)
                 .filter(Objects::nonNull)
                 .toList();
 
+        List<TeacherProfile> profiles = teacherMapper.findByUserIdInAndFilters(userIds, null, resolvedStatus);
         Map<String, TeacherProfile> profileMap = (profiles == null ? List.<TeacherProfile>of() : profiles).stream()
                 .filter(Objects::nonNull)
                 .collect(Collectors.toMap(TeacherProfile::getUserId, p -> p, (a, b) -> a));
+
+        if (resolvedStatus != null) {
+            teacherAdmins = teacherAdmins.stream()
+                    .filter(ua -> profileMap.containsKey(ua.getUserId()))
+                    .toList();
+        }
+
+        return teacherAdmins.stream()
+                .map(ua -> toSummaryResp(ua, profileMap.get(ua.getUserId())))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public TeacherDto.ListResp listPaged(
+            String requesterId,
+            Long requestedBranchId,
+            Long sportId,
+            String status,
+            String keyword,
+            Integer page,
+            Integer size
+    ) {
+        UserAdmin requester = requireRequester(requesterId);
+        String role = safe(requester.getRole());
+        requireKnownRole(role);
+
+        int safePage = (page == null || page < 1) ? 1 : page;
+        int safeSize = (size == null || size < 1) ? 25 : Math.min(size, 200);
+        int offset = (safePage - 1) * safeSize;
+
+        String resolvedStatus = normalizeStatusOrNull(status); // ALL이면 null
+        String resolvedKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
+
+        if ("TEACHER".equalsIgnoreCase(role)) {
+            List<TeacherDto.Resp> items = listAsTeacher(requesterId, sportId, resolvedStatus);
+            return new TeacherDto.ListResp(items, 1, safeSize, items.size());
+        }
+
+        Long effectiveBranchId;
+        if ("MANAGER".equalsIgnoreCase(role)) {
+            if (requester.getBrchId() == null) throw new IllegalStateException("MANAGER has no brchId");
+            effectiveBranchId = requester.getBrchId();
+        } else {
+            effectiveBranchId = requestedBranchId;
+        }
+
+        long total = teacherMapper.countTeacherAdminsByFilters(
+                effectiveBranchId,
+                sportId,
+                resolvedStatus,
+                resolvedKeyword
+        );
+        if (total == 0) {
+            return new TeacherDto.ListResp(List.of(), safePage, safeSize, 0);
+        }
+
+        List<UserAdmin> teacherAdmins = teacherMapper.findTeacherAdminsByFiltersPaged(
+                effectiveBranchId,
+                sportId,
+                resolvedStatus,
+                resolvedKeyword,
+                offset,
+                safeSize
+        );
+        if (teacherAdmins == null || teacherAdmins.isEmpty()) {
+            return new TeacherDto.ListResp(List.of(), safePage, safeSize, total);
+        }
+
+        List<String> userIds = teacherAdmins.stream()
+                .map(UserAdmin::getUserId)
+                .filter(Objects::nonNull)
+                .toList();
+
+        List<TeacherProfile> profiles = teacherMapper.findByUserIdInAndFilters(userIds, null, resolvedStatus);
+        Map<String, TeacherProfile> profileMap = (profiles == null ? List.<TeacherProfile>of() : profiles).stream()
+                .filter(Objects::nonNull)
+                .collect(Collectors.toMap(TeacherProfile::getUserId, p -> p, (a, b) -> a));
+
+        List<TeacherDto.Resp> items = teacherAdmins.stream()
+                .filter(ua -> resolvedStatus == null || profileMap.containsKey(ua.getUserId()))
+                .map(ua -> toSummaryResp(ua, profileMap.get(ua.getUserId())))
+                .toList();
+
+        return new TeacherDto.ListResp(items, safePage, safeSize, total);
     }
 
     @Transactional(readOnly = true)
