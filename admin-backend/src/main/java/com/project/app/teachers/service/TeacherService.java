@@ -63,7 +63,6 @@ public class TeacherService {
         requireKnownRole(role);
 
         String resolvedStatus = normalizeStatusOrNull(status); // ALL이면 null
-        String resolvedKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
 
         // 권한별 스코프
         if ("TEACHER".equalsIgnoreCase(role)) {
@@ -76,118 +75,14 @@ public class TeacherService {
             effectiveBranchId = requester.getBrchId();
         } else {
             effectiveBranchId = requestedBranchId;
-        }
-
-        // 1) USERS_ADMIN(role=TEACHER) + 필터를 DB에서 처리
-        List<UserAdmin> teacherAdmins = teacherMapper.findTeacherAdminsByFilters(
-                effectiveBranchId,
-                sportId,
-                resolvedStatus,
-                resolvedKeyword
-        );
-
-        if (teacherAdmins == null || teacherAdmins.isEmpty()) return List.of();
-
-        // 4) profile 한번에 조회(있을 수도/없을 수도)
         List<String> userIds = teacherAdmins.stream()
                 .map(UserAdmin::getUserId)
                 .filter(Objects::nonNull)
                 .toList();
 
-        // status가 null(ALL)이면 조건 없이, status가 있으면 해당 상태만
-        List<TeacherProfile> profiles = teacherMapper.findByUserIdInAndFilters(userIds, null, resolvedStatus);
-
         Map<String, TeacherProfile> profileMap = (profiles == null ? List.<TeacherProfile>of() : profiles).stream()
                 .filter(Objects::nonNull)
                 .collect(Collectors.toMap(TeacherProfile::getUserId, p -> p, (a, b) -> a));
-
-        // 5) status 필터가 걸려있으면(= resolvedStatus != null) 프로필 있는 강사만 남김
-        if (resolvedStatus != null) {
-            teacherAdmins = teacherAdmins.stream()
-                    .filter(ua -> profileMap.containsKey(ua.getUserId()))
-                    .toList();
-        }
-
-        // 6) 응답
-        return teacherAdmins.stream()
-                .map(ua -> toSummaryResp(ua, profileMap.get(ua.getUserId())))
-                .toList();
-    }
-
-    @Transactional(readOnly = true)
-    public TeacherDto.ListResp listPaged(
-            String requesterId,
-            Long requestedBranchId,
-            Long sportId,
-            String status,
-            String keyword,
-            Integer page,
-            Integer size
-    ) {
-        UserAdmin requester = requireRequester(requesterId);
-        String role = safe(requester.getRole());
-        requireKnownRole(role);
-
-        int safePage = (page == null || page < 1) ? 1 : page;
-        int safeSize = (size == null || size < 1) ? 25 : Math.min(size, 200);
-        int offset = (safePage - 1) * safeSize;
-
-        String resolvedStatus = normalizeStatusOrNull(status); // ALL이면 null
-        String resolvedKeyword = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
-
-        // TEACHER는 본인 1건만 반환
-        if ("TEACHER".equalsIgnoreCase(role)) {
-            List<TeacherDto.Resp> items = listAsTeacher(requesterId, sportId, resolvedStatus);
-            long total = items.size();
-            return new TeacherDto.ListResp(items, 1, safeSize, total);
-        }
-
-        Long effectiveBranchId;
-        if ("MANAGER".equalsIgnoreCase(role)) {
-            if (requester.getBrchId() == null) throw new IllegalStateException("MANAGER has no brchId");
-            effectiveBranchId = requester.getBrchId();
-        } else {
-            effectiveBranchId = requestedBranchId;
-        }
-
-        long total = teacherMapper.countTeacherAdminsByFilters(
-                effectiveBranchId,
-                sportId,
-                resolvedStatus,
-                resolvedKeyword
-        );
-        if (total == 0) {
-            return new TeacherDto.ListResp(List.of(), safePage, safeSize, 0);
-        }
-
-        List<UserAdmin> teacherAdmins = teacherMapper.findTeacherAdminsByFiltersPaged(
-                effectiveBranchId,
-                sportId,
-                resolvedStatus,
-                resolvedKeyword,
-                offset,
-                safeSize
-        );
-        if (teacherAdmins == null || teacherAdmins.isEmpty()) {
-            return new TeacherDto.ListResp(List.of(), safePage, safeSize, total);
-        }
-
-        List<String> userIds = teacherAdmins.stream()
-                .map(UserAdmin::getUserId)
-                .filter(Objects::nonNull)
-                .toList();
-
-        List<TeacherProfile> profiles = teacherMapper.findByUserIdInAndFilters(userIds, null, resolvedStatus);
-        Map<String, TeacherProfile> profileMap = (profiles == null ? List.<TeacherProfile>of() : profiles).stream()
-                .filter(Objects::nonNull)
-                .collect(Collectors.toMap(TeacherProfile::getUserId, p -> p, (a, b) -> a));
-
-        List<TeacherDto.Resp> items = teacherAdmins.stream()
-                .filter(ua -> resolvedStatus == null || profileMap.containsKey(ua.getUserId()))
-                .map(ua -> toSummaryResp(ua, profileMap.get(ua.getUserId())))
-                .toList();
-
-        return new TeacherDto.ListResp(items, safePage, safeSize, total);
     }
 
     @Transactional(readOnly = true)
@@ -466,7 +361,6 @@ public class TeacherService {
         if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot retire teachers");
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
-        if (targetProfile == null) throw new TeacherProfileMissingException(targetUserId);
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
 
@@ -492,7 +386,6 @@ public class TeacherService {
         if ("TEACHER".equalsIgnoreCase(role)) throw new AccessDeniedException("TEACHER cannot change status");
 
         TeacherProfile targetProfile = teacherMapper.findById(targetUserId);
-        if (targetProfile == null) throw new TeacherProfileMissingException(targetUserId);
 
         enforceAccessToTarget(role, requester, targetUserId, targetProfile.getBrchId());
 

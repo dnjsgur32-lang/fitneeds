@@ -27,7 +27,7 @@
 /* 테이블 헤더 */
 .transaction-header {
   display: grid;
-  grid-template-columns: 80px 1fr 120px 80px 120px 100px 120px;
+  grid-template-columns: 80px 1fr 120px 90px 140px 100px 120px;
   padding: 12px;
   font-weight: 600;
   background: #f8f9fa;
@@ -43,10 +43,16 @@
 
 .transaction-item {
   display: grid;
-  grid-template-columns: 80px 1fr 120px 80px 120px 100px 120px;
+   grid-template-columns: 80px 1fr 120px 80px 140px 100px 120px;
   padding: 12px;
   align-items: center;
   border-bottom: 1px solid #eee;
+   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.transaction-item:hover {
+  background-color: #e7f1ff;
 }
 
 /* 거래 타입 */

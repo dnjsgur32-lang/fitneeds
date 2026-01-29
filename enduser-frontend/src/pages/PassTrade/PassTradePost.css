@@ -306,3 +306,31 @@
     transform: translateY(0);
   }
 }
+
+
+/* ===============================
+   입력 오류 툴팁
+   =============================== */
+/* input 감싸는 wrapper */
+.input-wrapper {
+  position: relative;
+}
+
+/* 말풍선 */
+.input-tooltip {
+  position: absolute;
+
+  /* 🔥 오른쪽 위에 배치 */
+  top: -8px;
+  right: 6px;
+
+  padding: 4px 8px;
+  background: #dc3545;
+  color: #fff;
+
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+
+  z-index: 20;
+}
